@@ -1,6 +1,6 @@
 # DevChat — PQS-02: handoff, обновлён 04.12.2026
 
-**CURRENT 04.12:** работа возобновлена по прямому поручению. LOCAL ACCEPTANCE GATE PASS. Code commit d1fd1cf опубликован, PR2 в dev открыт, remote push CI всех5 jobs PASS. Merge/release запрещены. Ранние STOP/FAIL/BLOCKED записи ниже — история, итоговые сведения в последних разделах.
+**CURRENT 05.12:** PQS-02 implementation и локальная/удалённая приёмка завершены; PR открыт для developer review. LOCAL ACCEPTANCE GATE PASS. Code commit d1fd1cf опубликован, PR2 в dev открыт, remote push CI всех5 jobs PASS. Merge/release запрещены. Ранние STOP/FAIL/BLOCKED записи ниже — история, итоговые сведения в последних разделах.
 
 > Восстановлено из текста отклонённой команды Codex. Состояние проекта передано по его отчёту; локальные файлы и процессы независимо не проверены. Автоматическая инвентаризация в конце не выполнялась.
 
@@ -244,3 +244,11 @@ scripts/check_production.py
 - Dedicated PostgreSQL pgdata (port55432) корректно остановлен pg_ctl fast; Linux Redis56379 остановлен supervisor через stop-redis, session77780 завершилась0. Данные/lock evidence/.pqs-test сохранены. Реальная DB/Redis не затронуты.
 - Локальная и remote code приёмка завершены. Продолжать код/аудит с нуля не требуется. Остатки: review PR разработчиком, отдельное совмещение его незакоммиченных changes, real deployment checklist и browser/device QA. E2EE/PQC не реализованы. Plaintext invite codes остаются переходным ограничением.
 - Для возможного нового поручения использовать docs/security/pqs-02-hardening-review.md и deployment-checklist.md. AGENTS не включать в main. Не merge/release без отдельного разрешения.
+
+## 05.12 — итог: PQS-02 готов к review, без merge/release
+
+Проверен документационный head cef17fd60b97e01726f1465b7af43ff160900f59: push run47413836637 и PR run47413845750 завершили все5 jobs SUCCESS. PR2 open, merged=false, mergeable=true; base dev по-прежнему a1c3ea0d3aaa3517829c142f713f87485f50d1c7. Последующий commit этого handoff содержит только запись результата, runtime неизменён; актуальный head смотреть git rev-parse HEAD и PR Checks.
+
+Финальная проверка сохранности исходного DevChat:85/85 SHA-256, точный status и HEAD совпали со snapshot. Security worktree перед этим итоговым обновлением чист. Тестовый PostgreSQL остановлен (pg_ctl no server running — ожидаемый exit1), Redis supervisor завершён0; данные не удалены. Два runtime additions — channels-redis/redis; новых frontend libraries нет, Glisse/themes сохранены и проверены только в isolated overlay, не присвоены security commit.
+
+Не продолжать аудит/реализацию без нового задания. Остатки находятся за границами закрытого code gate: review PR, отдельная интеграция пользовательского dirty кода, реальные browser/device и deployment проверки из checklist. Никакого E2EE/PQC, merge или release не выполнено. Подробный отчёт: docs/security/pqs-02-hardening-review.md.
