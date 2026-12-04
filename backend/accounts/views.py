@@ -9,6 +9,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 from django.http import FileResponse, Http404, JsonResponse
 from django.middleware.csrf import get_token
 from django.shortcuts import render
@@ -16,7 +17,7 @@ from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from PIL import Image, UnidentifiedImageError
 
-from .models import InviteCode, UserProfile
+from .models import InviteCode, UserProfile, invite_digest
 from .serializers import LoginSerializer, ProfileUpdateSerializer, RegisterSerializer
 from .throttling import (
     login_ip_identity,
@@ -29,6 +30,14 @@ logger = logging.getLogger(__name__)
 MAX_AVATAR_SIZE = 5 * 1024 * 1024
 MAX_AVATAR_PIXELS = 20_000_000
 ALLOWED_AVATAR_FORMATS = {"JPEG", "PNG", "WEBP"}
+
+
+def _shares_conversation(viewer_id, other_id):
+    from messaging.models import Conversation
+    return Conversation.objects.filter(
+        Q(member_one_id=viewer_id, member_two_id=other_id)
+        | Q(member_one_id=other_id, member_two_id=viewer_id)
+    ).exists()
 
 
 def dev_registration_page(request):
@@ -95,7 +104,7 @@ def _delete_avatar_file(storage, name):
     try:
         storage.delete(name)
     except Exception:
-        logger.exception("Could not remove obsolete avatar file")
+        logger.warning("Could not remove obsolete avatar file")
 
 
 def _request_user_profile(request):
@@ -133,9 +142,8 @@ def register(request):
 
     try:
         with transaction.atomic():
-            invite = InviteCode.objects.select_for_update().get(
-                code=invite_code,
-                is_used=False,
+            invite = InviteCode.objects.select_for_update().available().get(
+                code_digest=invite_digest(invite_code),
             )
 
             user = User.objects.create_user(
@@ -327,6 +335,8 @@ def user_avatar(request, user_id):
             {"detail": "Authentication credentials were not provided."},
             status=401,
         )
+    if user_id != request.user.pk and not _shares_conversation(request.user.pk, user_id):
+        raise Http404
     try:
         profile = UserProfile.objects.select_related("user").get(
             user_id=user_id,
@@ -362,6 +372,8 @@ def public_profile(request, user_id):
             {"detail": "Authentication credentials were not provided."},
             status=401,
         )
+    if user_id != request.user.pk and not _shares_conversation(request.user.pk, user_id):
+        raise Http404
     try:
         profile = UserProfile.objects.select_related("user").get(
             user_id=user_id,

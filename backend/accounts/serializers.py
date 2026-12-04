@@ -5,7 +5,7 @@ from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
-from .models import InviteCode, UserProfile
+from .models import InviteCode, UserProfile, invite_digest
 
 
 class RegisterSerializer(serializers.Serializer):
@@ -41,9 +41,8 @@ class RegisterSerializer(serializers.Serializer):
         return value
 
     def validate_invite_code(self, value):
-        if not InviteCode.objects.filter(
-            code=value,
-            is_used=False,
+        if not InviteCode.objects.available().filter(
+            code_digest=invite_digest(value),
         ).exists():
             raise serializers.ValidationError(
                 "Invalid or already used invite code."

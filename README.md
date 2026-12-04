@@ -6,9 +6,9 @@
 
 > **Project status:** Django invite registration, session authentication, temporary auth request limits, user profiles and avatars, private one-to-one conversations, persistent text messages, authenticated WebSocket delivery, typing indicators, read cursors, unread counts, editing, soft deletion, replies, and reactions are implemented. Attachments and manual browser verification remain incomplete.
 
-> **Development wave status:** The foundation, accounts, profiles and private messaging work is implemented. Active clients receive messages and message-operation updates over authenticated WebSockets; typing and read events are temporary/live, while message history and read cursors persist in PostgreSQL. Attachments and production cache/proxy configuration remain future work.
+> **Development wave status:** The foundation, accounts, profiles and private messaging work is implemented. Active clients receive messages and message-operation updates over authenticated WebSockets; typing and read events are temporary/live, while message history and read cursors persist in PostgreSQL. Attachments and production deployment/proxy verification remain open; shared Redis configuration is implemented.
 
-> Статус разработки: реализованы основа, аккаунты, профили и приватная переписка. Активные клиенты получают новые сообщения и обновления по WebSocket; индикаторы набора, курсоры прочтения, непрочитанные сообщения, редактирование, мягкое удаление, ответы и реакции реализованы. Вложения, production-cache и настройка proxy остаются будущими задачами.
+> Статус разработки: реализованы основа, аккаунты, профили и приватная переписка. Активные клиенты получают новые сообщения и обновления по WebSocket; индикаторы набора, курсоры прочтения, непрочитанные сообщения, редактирование, мягкое удаление, ответы и реакции реализованы. Вложения и проверка production/proxy остаются открытыми; конфигурация общего Redis реализована.
 
 > **Статус проекта:** реализованы регистрация по приглашениям, сессионная авторизация, профили и аватары, приватные диалоги, сохранение и WebSocket-доставка сообщений, набор текста, статусы прочтения и непрочитанные счётчики, редактирование, мягкое удаление, ответы и реакции. Интерфейс на Next.js поддерживает английский и русский языки. Вложения и ручная проверка в браузере пока не завершены.
 
@@ -38,7 +38,7 @@ The application is not intended to be a public social network. Features should b
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 16.4.3, React 19.3.0, JavaScript |
+| Frontend | Next.js 16.4.6, React 19.3.0, JavaScript |
 | Styling | CSS Modules, global CSS |
 | Backend | Python, Django 5.2.18, Django REST Framework 3.18.3, Django Channels 4.3.2 |
 | Database | PostgreSQL 18 |
@@ -166,11 +166,11 @@ The current implementation uses a small in-repository dictionary and React state
 
 The Next.js frontend provides `/login` and `/register`. Registration requires a one-time invitation and creates the account without automatically starting a session; the user then signs in. Authenticated sessions are restored through `/api/accounts/me/`, and the chat redirects anonymous users to sign-in. The session cookie remains HttpOnly; no password or auth token is stored in browser local storage.
 
-Authenticated users can read and update their own display name, description, and preferred language using `GET /api/accounts/profile/` and `PATCH /api/accounts/profile/update/`. `GET /api/accounts/users/` lists active users and `GET /api/accounts/users/<id>/` returns public profile details. Owners upload/replace an avatar with `POST /api/accounts/profile/avatar/` and remove it with `DELETE` on the same endpoint. Authenticated users retrieve active users’ avatars through `GET /api/accounts/users/<id>/avatar/`.
+Authenticated users can read and update their own display name, description, and preferred language using `GET /api/accounts/profile/` and `PATCH /api/accounts/profile/update/`. `GET /api/accounts/users/` lists active users and `GET /api/accounts/users/<id>/` returns public profile details. Owners upload/replace an avatar with `POST /api/accounts/profile/avatar/` and remove it with `DELETE` on the same endpoint. Owners or shared-conversation members retrieve active users’ avatars through `GET /api/accounts/users/<id>/avatar/`.
 
 Пользователь после входа может читать и менять собственное отображаемое имя, описание и язык через `GET /api/accounts/profile/` и `PATCH /api/accounts/profile/update/`. `GET /api/accounts/users/` возвращает список активных пользователей, а `GET /api/accounts/users/<id>/` — публичные данные профиля. Загрузка аватаров не реализована.
 
-Authentication endpoints apply fixed-window request limits: login allows 10 attempts per minute for an IP and username pair and 30 attempts per minute per IP; registration allows 5 attempts per hour per IP. Excess requests receive `429` and `Retry-After`. The default Django cache is process-local, so production deployments with multiple workers must configure a shared cache backend. Limits use `REMOTE_ADDR`; behind a reverse proxy this may be the proxy address for every visitor and cause them to share one limit. Configure trusted client-address handling at the deployment boundary before exposing the service. Forwarded headers are not trusted by this code.
+Authentication endpoints apply fixed-window request limits: login allows 10 attempts per minute for an IP and username pair and 30 attempts per minute per IP; registration allows 5 attempts per hour per IP. Excess requests receive `429` and `Retry-After`. Development cache is process-local; production startup requires shared Redis for cache and Channels. Limits use `REMOTE_ADDR`; behind a reverse proxy this may be the proxy address for every visitor and cause them to share one limit. Configure trusted client-address handling at the deployment boundary before exposing the service. Forwarded headers are not trusted by this code.
 
 Фронтенд Next.js предоставляет страницы `/login` и `/register`. Для регистрации нужен одноразовый код приглашения; после создания аккаунта пользователь входит отдельно. Сессия восстанавливается через `/api/accounts/me/`, а неавторизованный пользователь перенаправляется со страницы прототипа чата на вход. Cookie сессии остаётся HttpOnly; пароль и токен авторизации не сохраняются в localStorage.
 
@@ -340,6 +340,8 @@ From the repository root in PowerShell:
 
 ```powershell
 .\backend\.venv\Scripts\Activate.ps1
+$env:DJANGO_ENV='development'
+$env:DJANGO_LOAD_DOTENV='true'
 python backend\manage.py runserver
 ```
 
@@ -348,13 +350,16 @@ If the virtual environment does not exist yet, create it and install dependencie
 ```powershell
 python -m venv backend\.venv
 .\backend\.venv\Scripts\Activate.ps1
-python -m pip install -r backend\requirements.txt
+python -m pip install --require-hashes --only-binary=:all: -r backend\requirements.txt
 ```
 
 Create `backend/.env` from `backend/.env.example` and configure local database credentials before running migrations or starting Django.
 
 ```powershell
-Copy-Item backend\.env.example backend\.env
+if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+$env:DJANGO_ENV='development'
+$env:DJANGO_LOAD_DOTENV='true'
+# Review DB target and explicitly approve migrations first.
 python backend\manage.py migrate
 python backend\manage.py check
 ```
@@ -447,8 +452,10 @@ From the repository root, in Terminal 1:
 ```powershell
 if (-not (Test-Path backend\.venv\Scripts\Activate.ps1)) { python -m venv backend\.venv }
 .\backend\.venv\Scripts\Activate.ps1
-python -m pip install -r backend\requirements.txt
+python -m pip install --require-hashes --only-binary=:all: -r backend\requirements.txt
 if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+$env:DJANGO_ENV='development'
+$env:DJANGO_LOAD_DOTENV='true'
 # Review backend\.env and confirm DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT.
 python backend\manage.py showmigrations accounts messaging
 python backend\manage.py migrate --plan
@@ -575,7 +582,7 @@ The order can change when a dependency requires it, but each stage should have c
 - Profile fields and an optional avatar file reference are stored per account; uploaded images are normalized and served only through the authenticated avatar endpoint.
 - Localization covers current interface labels; dates, backend responses, and future screens are not fully localized.
 - The frontend uses local storage for language preference before sign-in; the authenticated profile preference is synchronized after login.
-- Local development defaults to `DEBUG=True`; production must set `DJANGO_DEBUG=False`, a secret `DJANGO_SECRET_KEY`, allowed hosts, exact CORS/CSRF frontend origins, and HTTPS.
+- Explicit `DJANGO_ENV=development` defaults to `DEBUG=True`; production must set `DJANGO_DEBUG=False`, a secret `DJANGO_SECRET_KEY`, allowed hosts, exact CORS/CSRF frontend origins, and HTTPS.
 - Attachments and device-delivery receipts remain planned.
 - End-to-end encryption is not implemented or promised.
 - Production hosting and storage have not yet been selected.
@@ -583,3 +590,20 @@ The order can change when a dependency requires it, but each stage should have c
 ## 14. License
 
 No license has been selected yet. Do not assume that the project is open-source or add a license without the owner's decision.
+
+
+## PQS-02 security hardening / Усиление безопасности
+
+Production now defaults to fail-closed. Local development must explicitly set DJANGO_ENV=development and DJANGO_LOAD_DOTENV=true to load backend/.env. Install Python dependencies with --require-hashes --only-binary=:all:. Shared authenticated TLS Redis is mandatory in production; remote PostgreSQL requires verify-full and a trusted CA. Forwarding headers are not trusted automatically.
+
+Production-конфигурация закрывается при отсутствии обязательных настроек. Локально явно задайте DJANGO_ENV=development и DJANGO_LOAD_DOTENV=true; существующий .env не менялся. accounts.0004_invitation_lifecycle сохраняет legacy invitations и добавляет digest/expiry/revocation; новые invitations действуют 7 дней. Plaintext code пока сохранён. Не применять миграцию к пользовательской БД без разрешения.
+
+WebSocket access is rechecked server-side every 30s and before sensitive events without client ping. Profile/avatar reads require ownership or shared conversation. The clean baseline retains its authenticated directory; unfinished exact discovery and Glisse/themes stay in the developer's separate checkout and must be preserved during integration.
+
+WebSocket проверяет доступ сервером каждые 30 секунд и перед чувствительными событиями. Профили/аватары выдаются владельцу либо участнику общего диалога. Незавершённые пользовательские Glisse/темы и exact discovery автоматически в security commit не включаются. Дизайн не переписывался.
+
+See [SECURITY](SECURITY.md), [deployment checklist](docs/security/deployment-checklist.md), [PQS-02 evidence](docs/security/pqs-02-hardening-review.md), [CBOM](docs/security/crypto-inventory.md), [PQC roadmap](docs/security/pqc-roadmap.md). CI uses synthetic services only. Production readiness, browser verification, E2EE and PQC implementation are not claimed.
+
+Проверки/ограничения в документах выше; production и ручной browser QA требуют отдельного подтверждения. E2EE/PQC в приложение не внедрялись.
+
+The dotenv opt-in must be set in the launching process, before Django imports settings; setting it only inside an unread .env cannot enable loading. Флаг загрузки .env задавайте в запускающем PowerShell заранее.

@@ -1,4 +1,4 @@
-# DevChat — Agent Instructions
+# DevChat â€” Agent Instructions
 
 ## Project rules
 
@@ -29,3 +29,13 @@
 - Preserve existing user changes.
 - `main` is stable; use `dev` for integration.
 - Never commit directly to `main` or run destructive Git commands without approval.
+
+## PQS-02 safety and verification
+
+- Use an isolated worktree; preserve developer changes, Glisse and themes. Do not copy their work into a security commit automatically.
+- Use config.test_settings and synthetic PostgreSQL/Redis only; no user DB migrations without explicit permission.
+- Keep fail-closed production, verified TLS, explicit hosts/origins and standard Django sessions/hashers. Do not trust forwarding headers without a reviewed boundary.
+- Run lockfiles/production/advisory checks and relevant tests; distinguish local results from remote CI/browser/production evidence.
+- Follow SECURITY.md and docs/security/deployment-checklist.md. No E2EE/PQC/destructive retention implementation in this scope.
+- Do not merge/release. Keep AGENTS.md on dev; exclude it from future main integration by a reviewed plan without deleting the developer's file.
+- Сохраняйте пользовательские изменения; тестируйте на синтетических данных. Не объявляйте непроверенное завершённым.

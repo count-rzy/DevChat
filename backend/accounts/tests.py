@@ -339,6 +339,9 @@ class ProfileEndpointTests(TestCase):
         self.assertIn("preferred_language", response.json())
 
     def test_public_profile_only_exposes_safe_fields_to_authenticated_users(self):
+        from messaging.models import Conversation
+        first, second = sorted((self.user, self.other_user), key=lambda user: user.pk)
+        Conversation.objects.create(member_one=first, member_two=second)
         response = self.client.get(
             f"/api/accounts/users/{self.other_user.pk}/"
         )
@@ -398,6 +401,9 @@ class AvatarManagementTests(TestCase):
 
         viewer = Client()
         viewer.force_login(self.other)
+        from messaging.models import Conversation
+        first_member, second_member = sorted((self.user, self.other), key=lambda user: user.pk)
+        Conversation.objects.create(member_one=first_member, member_two=second_member)
         image_response = viewer.get(first.json()["profile"]["avatar_url"])
         self.assertEqual(image_response.status_code, 200)
         self.assertEqual(image_response["Content-Type"], "image/webp")

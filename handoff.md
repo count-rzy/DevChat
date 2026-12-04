@@ -1,0 +1,233 @@
+# DevChat — PQS-02: handoff, обновлён 04.12.2026
+
+**CURRENT 04.12:** работа возобновлена по прямому поручению. LOCAL ACCEPTANCE GATE PASS; commit/push/PR в dev разрешены, merge/release запрещены. Ранние STOP/FAIL/BLOCKED записи ниже — история, итоговые сведения в последних разделах.
+
+> Восстановлено из текста отклонённой команды Codex. Состояние проекта передано по его отчёту; локальные файлы и процессы независимо не проверены. Автоматическая инвентаризация в конце не выполнялась.
+
+## Статус и границы продолжения
+
+Работа ОСТАНОВЛЕНА по прямому запросу пользователя для сохранения контекста. PQS-02 НЕ завершён. Не расширять scope, не реализовывать новые функции и не запускать проверки до нового поручения продолжить. Последний ответ о прогрессе: ориентировочно 55%, не acceptance gate.
+
+Текущий запрос разрешает сохранить изменения и этот handoff; локальный WIP commit допустим при необходимости. Commit не создан: все изменения уже сохранены в отдельном worktree, staged пуст. Push, merge, release запрещены текущим запросом. Старое поручение о PR не считать разрешением на публикацию после этой остановки.
+
+Полный исходный запрос PQS-02: `C:\Users\HP\.codex\attachments\b437dc6e-0d66-4233-821f-075ee003f9c9\Pasted text.txt` (читать UTF-8). Он заменил первоначальный READ-ONLY аудит PQS-01 и разрешил изолированную реализацию F-01–F-07. Не повторять аудит с нуля. Не применять миграции к пользовательской БД. Не раскрывать реальные секреты/переписку. Не внедрять E2EE, ML-KEM/ML-DSA, собственную криптографию. Не менять дизайн, не удалять Glisse и темы.
+
+## Ветки и защита пользовательской работы
+
+- Исходный checkout: `C:\Users\HP\Desktop\DevChat`, ветка `dev`.
+- Рабочий checkout hardening: `C:\Users\HP\Desktop\DevChat-pqs02`, ветка `feature/pqs-02-security-hardening`.
+- HEAD обоих: `a1c3ea0d3aaa3517829c142f713f87485f50d1c7`.
+- Удалённый dev ранее проверен через `git ls-remote origin refs/heads/dev`: тот же SHA. При остановке сеть повторно не проверялась.
+- Исходный checkout содержит 20 modified tracked и 6 untracked пользовательских файлов; staged пуст. Они НЕ переносились в security-ветку.
+- Снимок до начала: `C:\Users\HP\AppData\Local\Temp\devchat-pqs02-noqqk0v3\workspace-before.json`.
+- При подготовке handoff повторно сверены 85 файлов по SHA-256, HEAD и точный porcelain status: полное совпадение, изменённых файлов 0. Это проверка сохранности, не повторный тест приложения.
+- Снимок доступен обычному sandbox-пользователю; elevated-процесс ранее не мог читать этот temp-каталог из-за ACL. Не менять ACL.
+- Все правки PQS-02 находятся только в sibling worktree. Для его записи требуется разрешённый elevated exec, поскольку writable root — исходный DevChat.
+
+Пересечения с незавершённым пользовательским кодом: `backend/accounts/{serializers,tests,views}.py`, `frontend/{package.json,package-lock.json}`; будущие изменения AGENTS/README/TASK также пересекутся. Пользовательский checkout дополнительно содержит exact-username discovery, ограничения приватности, UI/темы/Glisse и изменения messaging. Clean dev, от которого создана security-ветка, НЕ содержит Glisse и тем; их отсутствие в этой ветке не является удалением пользовательских файлов. Требуется отдельная интеграционная проверка, а не коммит чужих изменений.
+
+## Что уже реализовано, но ещё не принято
+
+### F-01 — WebSocket authorization
+
+`backend/messaging/consumers.py`:
+- Свежая загрузка Django SessionStore при проверке, текущий пользователь/is_active, session auth hash и fallback hashes, членство в диалоге.
+- Проверка при connect, перед входящим действием и перед чувствительным исходящим событием; положительный результат не кэшируется.
+- Серверная периодическая проверка каждые 30 секунд без зависимости от ping.
+- Таймер и dispatch синхронизированы asyncio.Lock; revoked выставляется до закрытия; send_json подавляет отправку после отзыва.
+- Fail-closed при ошибке/таймауте авторизации; ограниченные ожидания group_add/group_discard; отмена/ожидание фоновой задачи и очистка группы в finally.
+- Проверка message + conversation + membership при загрузке сериализуемого сообщения.
+- Лимит входящих кадров 20/сек на соединение; отдельный дополнительный тест лимита ещё не написан. Это не глобальный rate limiter.
+- Стандартная архитектура Django sessions сохранена.
+
+`backend/messaging/tests_security.py`: WebsocketCommunicator, logout/expiry/password/deactivation/membership без ping; message/edit/delete/reaction/typing/read после logout; входящий typing после logout; отказ авторизации; бюджет 3 SQL-запроса; fanout 12 сокетов × 5 событий и cleanup watcher tasks.
+
+Остаточные точки ревью: конкурентность timer/dispatch в специально управляемой гонке, Redis failure/group cleanup, malformed JSON и reconnect при SECRET_KEY rotation. Channels AuthMiddleware может не поддерживать fallback так же, как новая проверка активного сокета: Django HTTP refresh перед reconnect может быть нужен. Это потенциальный риск, не подтверждённый отдельным тестом. Не объявлять ротацию полностью проверенной.
+
+### F-03/F-04 — Production и инфраструктура
+
+Новый `backend/config/security.py` валидирует deployment_settings:
+- production по умолчанию, development только явно; DEBUG в production запрещён;
+- сильный обязательный SECRET_KEY, JSON fallback-массив до 2 различных ключей, без вывода значений в ошибках;
+- явные ALLOWED_HOSTS, HTTPS CORS/CSRF origins, отсутствие localhost/wildcards в production;
+- HTTPS redirect, Secure cookies, HSTS 3600 по умолчанию; preload/subdomains только opt-in с валидацией;
+- два Redis URL обязательны в production, rediss/password, разные cache/channel DB, проверка TLS hostname/CA, ограниченные socket timeouts;
+- удалённый PostgreSQL требует verify-full и CA; явное loopback-исключение для локального тестирования;
+- нет автоматического доверия X-Forwarded-*.
+
+`settings.py` подключает валидатор, dotenv только через явный DJANGO_LOAD_DOTENV, безопасные DB options. InMemory/локальный cache остаются только development. Добавлен синтетический `config.test_settings`, исключающий пользовательский .env. `.env.example` частично обновлён; HSTS и инструкции ещё дописать.
+
+`core.middleware.PrivateAPIMiddleware` задаёт private,no-store и Vary: Cookie для accounts/conversations API, включая ошибки. `scripts/check_production.py` запускает deploy-check с синтетическим полным production-профилем (HSTS 1 год, subdomains/preload). Это не проверка реального deployment и не обещание нулевых warnings для стартового HSTS=3600.
+
+Документировать trusted proxy boundary: при обычном HTTP upstream и SSL redirect возможен цикл, пока ASGI scheme не передаётся доверенным проверенным способом либо TLS не доходит до backend. Не добавлять SECURE_PROXY_SSL_HEADER вслепую.
+
+### F-05 — Invitations и privacy
+
+Добавлены SHA-256 digest высокоэнтропийного invite, expiry новых приглашений 7 дней, revocation, available queryset; регистрация использует digest с select_for_update. Admin больше не показывает код в списке, есть revoke action, безопасный __str__.
+
+Миграция `accounts/0004_invitation_lifecycle.py` аддитивная: nullable unique digest, expires_at/revoked_at, backfill digest, затем default expiry только новых записей. Старые коды и бессрочная валидность сохранены. Plaintext code намеренно пока остаётся — это переходная фаза, а не завершённое digest-only хранение. Не удалять поле и не инвалидировать приглашения без отдельного решения.
+
+Добавлены owner/shared-conversation проверки profile/avatar; generic logging для ошибок удаления аватара. В clean baseline список пользователей ещё шире, чем в пользовательских незакоммиченных изменениях; не терять их при интеграции.
+
+Новая миграция выполнялась только автоматически в изолированной test DB, включая migration regression test. Пользовательская БД не затрагивалась. Production migration drift/план ещё не проверены. Для отката предпочесть откат приложения с сохранением аддитивных колонок; обратная миграция удаляет новые метаданные, не выполнять автоматически.
+
+## Три проваленных теста: причины и внесённые исправления
+
+Единственный завершённый полный прогон: `python -B backend/manage.py test accounts messaging core --settings=config.test_settings --noinput` 67 тестов, примерно 119 секунд, 64 PASS, 3 FAIL.
+
+1. `accounts.tests.ProfileEndpointTests.test_public_profile_only_exposes_safe_fields_to_authenticated_users`: ожидание 200, получен 404. Старая fixture не создавала общий диалог; новая проверка приватности корректно требует членство. В тест добавлен Conversation для разрешённого чтения.
+2. `accounts.tests.AvatarManagementTests.test_avatar_upload_replace_read_and_remove`: ожидание 200, получен 404 по той же причине. Добавлен общий Conversation перед чтением аватара другим пользователем.
+3. `messaging.tests_security.WebSocketAuthorizationTests.test_outgoing_message_edit_delete_reaction_typing_read_after_logout`: HTTP reaction возвращал 400. При генерации теста PowerShell pipe заменил emoji на `??`, невалидную реакцию. Исправлено на Python escape `"\U0001f44d"` (thumbs-up).
+
+Исправления сохранены, но НЕ перепроверены: последующая команда остановилась на ошибке uv resolver до запуска тестов. Не считать эти три теста PASS. Первые две правки делались после загрузки модуля уже запущенным тестовым процессом, поэтому тот прогон их не учитывал. Fanout тест в завершённом прогоне прошёл: 60 доставок примерно за 1.09 секунды, watcher leaks не обнаружены. Это маленький синтетический тест, не production нагрузочный benchmark.
+
+## F-02 — Зависимости: точное промежуточное состояние
+
+Frontend:
+- Next и eslint-config-next закреплены на 16.4.6; React/DOM 19.3.0 сохранены.
+- После первого audit (8 findings, включая critical cross-spawn) выполнено целевое обновление cross-spawn и typescript-eslint/@typescript-eslint транзитивных пакетов. Не использовался npm audit fix или массовый major upgrade.
+- Последний сохранённый npm audit: 0 vulnerabilities, `.pqs-test/npm-audit.json`.
+- Peer ranges Next/React и Glisse 1.0.1 (React >=18) просмотрены; реальная совместимость Glisse/тем НЕ проверена.
+
+Python:
+- `.venv`: Python 3.14.5, создана uv 0.11.19, pip отсутствует (uv-managed).
+- `requirements.in`: прямые версии Django 5.2.18, DRF 3.18.3, channels[daphne] 4.3.2, Pillow 13.0.0, psycopg[binary] 3.3.6, cors-headers 4.9.0, dotenv 1.2.4; новые channels-redis>=4.3,<5 и redis>=6.4,<8.
+- `requirements.txt` уже содержит universal hash lock; он установлен через uv sync --require-hashes --only-binary :all:.
+- Однако первоначальный resolver поднял несколько существовавших транзитивных пакетов. Этот lock НЕ финализирован: нужно избежать непрошенных массовых обновлений.
+- Сейчас в lock: autobahn 26.11.2, cryptography 51.0.0, pyopenssl 26.5.1, packaging 26.4, sqlparse 0.6.1, txaio 26.11.1, tzdata 2026.6; новые channels-redis 4.3.0, redis 7.4.1. Полный список в lock.
+- Исходные версии сохранены в `.pqs-test/original-python-constraints.txt` (сняты read-only из исходного backend/.venv). Например autobahn 26.11.1, cryptography 50.0.2, pyOpenSSL 26.4.0.
+- Попытка пересобрать lock с constraints дважды провалилась на universal PyPy/cbor2 split. Текущая строка constraints: `cbor2==6.3.0; implementation_name == "cpython"`. Resolver допускает сочетание с platform_python_implementation=PyPy и конфликтует с autobahn, требующим cbor2 5.9.0 на PyPy.
+- Следующий минимальный шаг: заменить marker в ЭТОМ временном constraints на `platform_python_implementation != "PyPy"`, совпадающий с marker зависимости; затем повторить compile. Это ещё НЕ сделано. Не исправлять runtime код ради resolver.
+- Последняя неудачная compile не изменила установленное окружение и не запустила следующие тесты.
+
+`scripts/audit_dependencies.py` проверяет OSV querybatch для Python/npm pins, PyPI advisories и соответствие lock SHA-256 upstream files; npm integrity sha512; fail-closed при неполном ответе/ошибке сети. Первоначальная ошибка regex устранена. Последний сохранённый результат `.pqs-test/dependency-audit.json`: 36 Python entries, 395 npm versions, OSV/PyPI findings пусты, hashes verified true. Результат относится к текущему первоначальному lock; после его изменения требуется новый audit.
+
+Команды, использованные ранее (не запускать в режиме остановки):
+
+```powershell
+uv pip compile backend/requirements.in --constraint .pqs-test/original-python-constraints.txt --universal --python-version 3.14 --generate-hashes --no-header --quiet --output-file backend/requirements.txt
+uv pip sync --python .venv/Scripts/python.exe --require-hashes --only-binary :all: backend/requirements.txt
+```
+
+## Изолированная инфраструктура и артефакты
+
+- PostgreSQL 18 binaries: `C:\Program Files\PostgreSQL\18\bin`.
+- Только тестовый кластер: `C:\Users\HP\Desktop\DevChat-pqs02\.pqs-test\pgdata`.
+- Повторная elevated status-проверка при handoff: RUNNING, PID 6288, bind 127.0.0.1, port 55432. Обычный sandbox ошибочно сообщал no server running из-за доступа; доверять elevated status. PID может измениться.
+- Синтетические DB/user и тестовый пароль определены в `backend/config/test_settings.py`; реальные credentials не используются. База `pqs02_synthetic`, Django test DB `test_pqs02_synthetic`.
+- Кластер оставлен работающим для продолжения; не трогать другие postgres процессы. Без удаления данных можно остановить ТОЛЬКО его:
+
+```powershell
+& 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe' -D 'C:\Users\HP\Desktop\DevChat-pqs02\.pqs-test\pgdata' -m fast -w stop
+```
+- WSL Ubuntu: пакеты redis-server/redis-tools/libjemalloc2/liblzf1 скачаны apt-get download и распакованы dpkg-deb -x в `/tmp/devchat-pqs02/root`, без установки системной службы. Redis 8.0.5-1. `ldd` требует liblzf из распакованного дерева.
+- Redis НЕ запускался; integration profile НЕ прогонялся. Будущий запуск с `LD_LIBRARY_PATH=/tmp/devchat-pqs02/root/usr/lib/x86_64-linux-gnu`, loopback port 56379, persistence disabled, отдельные pid/log файлы. Проверить localhost forwarding из Windows, затем PQS_TEST_REDIS=1 использует DB14 cache и DB15 channels. Не открывать порт публично, не использовать общий Redis.
+- `.pqs-test/` добавлен в .gitignore; .venv и node_modules также не коммитить. `.pqs-test/synthetic-password.txt` содержит только тестовый пароль, всё равно не включать в Git.
+- UTF-8 PowerShell pipe: перед Python here-string задать `$OutputEncoding = [System.Text.UTF8Encoding]::new()`; иначе кириллица/emoji повреждаются.
+
+## Acceptance: состояние на остановке
+
+- PASS: сохранность исходного дерева (85 SHA-256 + HEAD/status).
+- FAIL: последний полный Django run 64/67; исправления трёх причин ещё не проверены.
+- PASS в предыдущем прогоне: остальные тесты, включая no-ping revocations, migration preservation, небольшой fanout/query budget.
+- PASS ранее: синтетический `scripts/check_production.py` без warnings; это не реальное production окружение и не полный gate после всех правок.
+- PASS для текущего промежуточного lock: npm/OSV/PyPI audit, PyPI hashes.
+- BLOCKED до исправления resolver constraints: финальный минимальный Python lock.
+- NOT RUN: повтор тестов после исправлений, Redis integration, итоговый migration drift, frontend tests/lint/build, browser/UI Glisse/themes, повторяемая установка Windows/Linux, remote CI.
+- NOT IMPLEMENTED: F-06 GitHub Actions workflow; F-07 SECURITY.md и docs/security/*, обновления AGENTS/README/TASK. Скрипты аудита/production уже есть, workflow ещё нет.
+- NOT VERIFIED: реальные CDN/reverse proxy/hosting/KMS/Redis/PostgreSQL TLS/backups/WAL, retention, logs production, TLS/PQC. Не объявлять production ready.
+
+## Точный порядок продолжения после нового разрешения
+
+1. Прочитать этот handoff и исходный PQS-02; проверить только HEAD/status обоих worktrees, не повторять PQS-01. Не переносить пользовательские правки. Сверить snapshot при необходимости.
+2. Исправить только marker constraints, получить минимальный hashed lock, установить его в isolated .venv. Сверить версии/uv pip check; аудит повторить только для финального lock. Не менять пакеты без причины, advisories объяснять.
+3. Запустить сначала только три исправленных теста по полным dotted names выше с `--settings=config.test_settings --noinput`. Затем один полный accounts/messaging/core run при успехе. Не использовать реальные .env/DB. Добавочные проверки только для выявленной неопределённости F-01 (rotation/race/failure), без новых функций.
+4. Запустить изолированный Redis и соответствующий тестовый профиль; проверить shared cache/channel layer и cleanup. Проверить migration drift через `makemigrations --check --dry-run --settings=config.test_settings`. Не применять миграцию к пользовательской БД.
+5. В frontend security worktree выполнить `npm test`, `npm run lint`, `npm run build`. Воспроизводимость npm ci и Python hash install проверить в новых изолированных Windows/Linux окружениях, не заменять исходные зависимости.
+6. Отдельно подготовить временный integration overlay исходного пользовательского дерева и security-патча. Конфликтующие файлы перечислены выше. Допустим read-only `git merge-file -p` для трёхстороннего сравнения dirty/base/security; результат сохранять только в overlay и вручную разрешать. Не делать git apply/checkout/stage в исходном дереве. Glisse/themes сохранить, обновить только версии/lock overlay и прогнать соответствующие frontend/backend тесты. Не включать пользовательские изменения в security commit.
+7. Завершить только уже заказанный F-06: workflow с contents:read, persist-credentials:false, без pull_request_target, synthetic PostgreSQL/Redis, frontend test/lint/build, backend/migration/deploy/lock/audit checks, Windows/Linux install. Ранее проверенные SHA: checkout v4.2.2 `11bd71901bbe5b1630ceea73d27597364c9af683`; setup-node v4.4.0 `49933ea5288caeca8642d1e84afbd3f7d6820020`; setup-python v5.6.0 `a26af69be951a213d495a4c3e4e4022e16d87065`. Python 3.14; Node 24. Не путать локальную проверку YAML с remote CI PASS.
+8. Завершить F-07: SECURITY.md, docs/security/{crypto-inventory,pqc-roadmap,threat-model,pqs-02-hardening-review,deployment-checklist}.md; точечно AGENTS/README/TASK. Описать proxy trust, секреты/fallback removal, HSTS rollout, Redis/Postgres TLS, invite migration/rollback, retention/soft delete/backups/WAL; не обещать E2EE/PQC. Документировать существующие пробелы, не реализовывать новые системы хранения/шифрования.
+9. Составить итоговую матрицу PASS/FAIL/BLOCKED/NOT RUN и release blockers, проверить diff/secrets/generated files и сохранность оригинала. Commit/PR/push только по новому разрешению после текущего запрета, никаких merge/release.
+
+Официальные источники, уже использованные (не повторять общий аудит):
+- https://nextjs.org/blog/november-2026-security-release
+- https://github.com/vercel/next.js/releases/tag/v16.4.6
+- https://github.com/advisories/GHSA-ghv9-86vm-4v8m (cross-spawn)
+- https://github.com/advisories/GHSA-c859-jr93-m5j4 (minimatch)
+- https://osv.dev/docs/ (API)
+- Django 5.2 cache/settings/auth docs и channels_redis README; установленная Next 16 документация `frontend/node_modules/next/dist/docs/01-app/02-guides/upgrading/version-16.md`.
+- PQS-01 ранее опирался на NIST IR 8547, IETF RFC 10024 и NSA update 02.12.2026; точные официальные страницы/редакции для будущих ссылок восстановить из предыдущего отчёта, не придумывать URL/содержание по этому краткому указателю.
+
+## Инвентаризация файлов (не выполнена)
+
+Автоматическое добавление `git status`, списка untracked и SHA-256 собственных правок не состоялось: команда записи handoff была отклонена до выполнения, затем исчерпан лимит Codex. Не считать эти сведения полученными. В начале следующей сессии выполнить в изолированном worktree `git status --short`, `git diff --name-only`, `git ls-files --others --exclude-standard`, при необходимости собрать SHA-256 изменённых файлов без вывода содержимого секретов.
+
+## Возобновление 04.12.2026 — Stage 0
+
+Пользователь поручил продолжить; commit/push/PR разрешены только после acceptance gate, merge/release запрещены. Восстановленный handoff прочитан. HEAD обоих worktrees прежний; исходный status по-прежнему 20 modified + 6 untracked. Security-правки сохранены unstaged. Исправлен только временный constraint marker cbor2; выполняется финализация lock.
+
+## 04.12 — F-02/три исправления/frontend baseline
+
+Минимальный universal hash lock успешно пересобран после исправления cbor2 marker; исходные 7 транзитивных версий восстановлены, uv sync/check PASS. OSV/PyPI/hash audit финального lock PASS. Три ранее упавших теста теперь PASS (3/3, 6.14s). Frontend clean security baseline: test 4/4, lint PASS, Next 16.4.6 production build PASS. Glisse overlay пока NOT RUN. Следом полный backend и Redis profile.
+
+## 04.12 — F-01 baseline и config review
+
+Полный baseline backend: 67/67 PASS (175.477s), fanout 1.44s без watcher leaks. Добавлены targeted race/rotation/cleanup-failure regressions; ещё требуют запуска. Исправлены Redis normalized DB separation (credentials/leading zero не обходят проверку), socket timeouts channels, dotenv default false и повреждённый BOM .env.example. Это уточнение существующих F-01/F-03/F-04, не расширение scope.
+
+## 04.12 — F-06/F-07 и acceptance evidence
+
+Создан .github/workflows/security.yml; F-07 SECURITY.md и пять docs/security файлов, README/TASK/AGENTS обновлены. Messaging/core18/18, drift, deploy PASS; full Redis/PostgreSQL70/70 PASS. Windows34/Linux33 hash-install и lock checks PASS. Fresh npm ci lock unchanged +4 tests/lint/build PASS. Overlay Glisse/themes8 tests/lint/build/audit0 PASS; overlay backend ещё выполняется. Remote CI NOT RUN до разрешённой публикации после локального gate.
+
+## 04.12 — overlay acceptance
+
+Overlay backend75/75 PASS (252.763s), Glisse/themes frontend8/8/lint/build/audit0 PASS. Исходный snapshot повторно:85 SHA-256 совпали, status/HEAD совпали. Actionlint1.7.12 checksum verified обнаружил YAML quoting colon в pip --only-binary; run command заключена в quotes, выполняется повторная static validation. Ни commit, ни push/PR ещё не выполнялись.
+
+## 04.12 — LOCAL ACCEPTANCE GATE PASS перед commit
+
+- Backend clean baseline67/67, focused18/18, final Redis/PostgreSQL70/70; isolated user overlay75/75.
+- Clean frontend4/4 + lint/build; fresh npm ci lock unchanged и повтор4/4/lint/build. Overlay Glisse/themes8/8/lint/build/npm audit0.
+- Windows CPython3.14.5 fresh hash/wheel install34 packages; Linux CPython3.14.4 —33 packages; dependency/lock checks PASS.
+- OSV/PyPI/hash и npm audit PASS для финального lock. Production synthetic/deploy и migrations drift PASS.
+- Actionlint1.7.12 checksum verified PASS, diff --check PASS, Python AST/doc links/pattern scan PASS. Source preservation85 hashes +status/HEAD PASS.
+- Документы F-07 и workflow F-06 завершены. Никаких активных локальных FAIL/BLOCKED. Реальный deployment/browser/external checklist остаётся NOT RUN; это не blocker публикации PR, но blocker production readiness.
+- Commit/push/PR ещё не выполнены на момент этой записи. Пользователь прямо разрешил их после gate; merge/release по-прежнему запрещены. Исходный DevChat не менять.
+- Dedicated PostgreSQL и Linux Redis пока работают; остановить только их после завершения, без удаления данных. Linux Redis supervisor session77780 останавливается созданием .pqs-test/linux/stop-redis; PG exact path выше.
+
+### Полный собственный file inventory перед фиксацией
+
+```text
+.github/workflows/security.yml
+.gitignore
+AGENTS.md
+README.md
+SECURITY.md
+TASK.md
+backend/.env.example
+backend/accounts/admin.py
+backend/accounts/migrations/0004_invitation_lifecycle.py
+backend/accounts/models.py
+backend/accounts/serializers.py
+backend/accounts/tests.py
+backend/accounts/tests_security.py
+backend/accounts/views.py
+backend/config/security.py
+backend/config/settings.py
+backend/config/test_settings.py
+backend/core/middleware.py
+backend/core/tests_security.py
+backend/messaging/consumers.py
+backend/messaging/tests_security.py
+backend/requirements.in
+backend/requirements.txt
+docs/security/crypto-inventory.md
+docs/security/deployment-checklist.md
+docs/security/pqc-roadmap.md
+docs/security/pqs-02-hardening-review.md
+docs/security/threat-model.md
+frontend/package-lock.json
+frontend/package.json
+handoff.md
+scripts/audit_dependencies.py
+scripts/check_lockfiles.py
+scripts/check_production.py
+```

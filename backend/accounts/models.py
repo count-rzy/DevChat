@@ -1,15 +1,35 @@
 
+import hashlib
 import secrets
+from datetime import timedelta
 import uuid
 
 from django.contrib.auth.models import User
 from django.db import models
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from django.utils import timezone
+from django.db.models import Q
 
 
 def generate_invite_code():
     return secrets.token_urlsafe(12)
+
+
+def invite_digest(code):
+    # High-entropy bearer tokens, not user passwords. No custom cryptography.
+    return hashlib.sha256(code.encode("utf-8")).hexdigest()
+
+
+def default_invite_expiry():
+    return timezone.now() + timedelta(days=7)
+
+
+class InviteCodeQuerySet(models.QuerySet):
+    def available(self):
+        return self.filter(is_used=False, revoked_at__isnull=True).filter(
+            Q(expires_at__isnull=True) | Q(expires_at__gt=timezone.now())
+        )
 
 
 def avatar_upload_to(instance, filename):
@@ -22,6 +42,10 @@ class InviteCode(models.Model):
         unique=True,
         default=generate_invite_code,
     )
+    code_digest = models.CharField(max_length=64, unique=True, null=True, editable=False)
+    expires_at = models.DateTimeField(null=True, blank=True, default=default_invite_expiry)
+    revoked_at = models.DateTimeField(null=True, blank=True, editable=False)
+    objects = InviteCodeQuerySet.as_manager()
     is_used = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -30,7 +54,13 @@ class InviteCode(models.Model):
 
     def __str__(self):
         status = "used" if self.is_used else "available"
-        return f"{self.code} ({status})"
+        return f"Invite #{self.pk} ({status})"
+
+    def save(self, *args, **kwargs):
+        self.code_digest = invite_digest(self.code)
+        if kwargs.get("update_fields") is not None:
+            kwargs["update_fields"] = set(kwargs["update_fields"]) | {"code_digest"}
+        super().save(*args, **kwargs)
 
 
 class UserProfile(models.Model):

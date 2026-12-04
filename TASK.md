@@ -64,3 +64,20 @@
 - Язык аккаунта синхронизируется с языком интерфейса, локальные настройки браузера используются для анонимного/первого посещения.
 - Лимиты запросов используют конфигурацию Django cache; локальный cache не обеспечивает общий лимит между production workers.
 - End-to-end encryption не реализовано и не заявляется.
+
+
+## PQS-02 — 04.12.2026
+
+- [x] Изолировать hardening от20 modified/6 untracked пользовательских файлов.
+- [x] WebSocket authorization без ping, race/rotation/cleanup regressions.
+- [x] Next/eslint-config-next16.4.6, минимальный Python hash lock, advisory/hash checks, Windows/Linux install.
+- [x] Production fail-closed config и shared Redis/verified DB TLS support.
+- [x] Additive invite lifecycle с legacy validity; no-store и profile/avatar membership.
+- [x] Full Redis/PostgreSQL70-test profile и frontend test/lint/build после npm ci.
+- [x] Подготовить SHA-pinned GitHub Actions и security documentation.
+- [x] Overlay backend75/75 и Glisse/themes frontend8/8; финальный локальный acceptance gate PASS.
+- [ ] Remote Actions на опубликованном точном SHA.
+- [ ] Отдельный review интеграции пользовательского exact-discovery/Glisse/themes.
+- [ ] Реальный deployment checklist: proxy/TLS/KMS/retention/backups/media.
+
+E2EE/PQC implementation, merge и release не выполняются. Evidence: [PQS-02 review](docs/security/pqs-02-hardening-review.md). Старые ручные browser tasks остаются открытыми.
