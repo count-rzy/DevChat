@@ -1,6 +1,6 @@
 # DevChat — PQS-02: handoff, обновлён 04.12.2026
 
-**CURRENT 04.12:** работа возобновлена по прямому поручению. LOCAL ACCEPTANCE GATE PASS; commit/push/PR в dev разрешены, merge/release запрещены. Ранние STOP/FAIL/BLOCKED записи ниже — история, итоговые сведения в последних разделах.
+**CURRENT 04.12:** работа возобновлена по прямому поручению. LOCAL ACCEPTANCE GATE PASS. Code commit d1fd1cf опубликован, PR2 в dev открыт, remote push CI всех5 jobs PASS. Merge/release запрещены. Ранние STOP/FAIL/BLOCKED записи ниже — история, итоговые сведения в последних разделах.
 
 > Восстановлено из текста отклонённой команды Codex. Состояние проекта передано по его отчёту; локальные файлы и процессы независимо не проверены. Автоматическая инвентаризация в конце не выполнялась.
 
@@ -231,3 +231,16 @@ scripts/audit_dependencies.py
 scripts/check_lockfiles.py
 scripts/check_production.py
 ```
+
+## 04.12 — публикация после local gate
+
+Создан и опубликован commit d1fd1cf1b481fd8703395648fd90c84b6c419e28 (34 собственных файла). PR https://github.com/count-rzy/DevChat/pull/2 открыт в dev; dev остался a1c3ea0d3aaa3517829c142f713f87485f50d1c7. Merge/release не выполнялись. Remote Security acceptance выполняется: push run47413488266, pull_request run47413546757. На первой проверке frontend/advisories/Linux hash jobs PASS, backend/Windows ещё in_progress. Окончательный outcome ещё не объявляется.
+
+## 04.12 — Remote acceptance PASS и финальная передача
+
+- Code commit d1fd1cf1b481fd8703395648fd90c84b6c419e28 опубликован. Remote push workflow47413488266 SUCCESS, все5 jobs PASS: backend, frontend, advisories, Windows/Linux hash installs.
+- PR https://github.com/count-rzy/DevChat/pull/2 открыт в dev. Исходный dev не изменён. Pull_request run47413546757 стартовал отдельно; итоговые проверки документационного follow-up смотреть в PR Checks по текущему head SHA (git rev-parse HEAD). Code scope после d1fd1cf не расширяется.
+- Этот docs-only follow-up обновляет handoff/review/TASK результатами. В нём нет runtime правок; после публикации проверить Actions на его SHA и оставить PR без merge/release.
+- Dedicated PostgreSQL pgdata (port55432) корректно остановлен pg_ctl fast; Linux Redis56379 остановлен supervisor через stop-redis, session77780 завершилась0. Данные/lock evidence/.pqs-test сохранены. Реальная DB/Redis не затронуты.
+- Локальная и remote code приёмка завершены. Продолжать код/аудит с нуля не требуется. Остатки: review PR разработчиком, отдельное совмещение его незакоммиченных changes, real deployment checklist и browser/device QA. E2EE/PQC не реализованы. Plaintext invite codes остаются переходным ограничением.
+- Для возможного нового поручения использовать docs/security/pqs-02-hardening-review.md и deployment-checklist.md. AGENTS не включать в main. Не merge/release без отдельного разрешения.

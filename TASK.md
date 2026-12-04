@@ -76,7 +76,7 @@
 - [x] Full Redis/PostgreSQL70-test profile и frontend test/lint/build после npm ci.
 - [x] Подготовить SHA-pinned GitHub Actions и security documentation.
 - [x] Overlay backend75/75 и Glisse/themes frontend8/8; финальный локальный acceptance gate PASS.
-- [ ] Remote Actions на опубликованном точном SHA.
+- [x] Remote Actions code commit d1fd1cf: все5 jobs PASS, run47413488266; documentation follow-up проверяется отдельно.
 - [ ] Отдельный review интеграции пользовательского exact-discovery/Glisse/themes.
 - [ ] Реальный deployment checklist: proxy/TLS/KMS/retention/backups/media.
 

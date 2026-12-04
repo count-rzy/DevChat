@@ -1,6 +1,6 @@
 # PQS-02 hardening review — 04.12.2026
 
-Статус: **LOCAL ACCEPTANCE GATE PASS**. Публикация разрешена пользователем только после этого gate; remote CI будет проверен на опубликованном SHA. Merge/release запрещены. База a1c3ea0d3aaa3517829c142f713f87485f50d1c7, isolated DevChat-pqs02, feature/pqs-02-security-hardening. Исходный DevChat/dev с20 modified +6 untracked пользовательских файлов не редактируется. История/точка продолжения: [handoff](../../handoff.md).
+Статус: **LOCAL ACCEPTANCE GATE PASS**. Публикация разрешена пользователем только после этого gate; Remote CI опубликованного code commit прошёл все jobs; ссылки ниже. Merge/release запрещены. База a1c3ea0d3aaa3517829c142f713f87485f50d1c7, isolated DevChat-pqs02, feature/pqs-02-security-hardening. Исходный DevChat/dev с20 modified +6 untracked пользовательских файлов не редактируется. История/точка продолжения: [handoff](../../handoff.md).
 
 ## F-01–F-07
 
@@ -21,7 +21,7 @@
 - PASS: npm и OSV/PyPI audit текущего lock, Python upstream hashes. Evidence действует на момент проверки.
 - PASS: Glisse/themes overlay frontend8/8, lint, Next16.4.6 production build, npm audit0.
 - PASS: overlay backend75/75 (252.763s), включая пользовательские discovery/privacy regressions; исходные UI/theme файлы overlay сохранены. Actionlint1.7.12 (checksum verified), git diff --check, Python AST, local documentation links и pattern review собственных файлов PASS.
-- NOT RUN до публикации: remote Actions на финальном commit; локальная проверка не равна remote CI PASS.
+- PASS: remote push workflow для code commit d1fd1cf1b481fd8703395648fd90c84b6c419e28, все5 jobs (backend, frontend, advisories, Windows/Linux hash installs). [Run47413488266](https://github.com/count-rzy/DevChat/actions/runs/47413488266).
 - NOT RUN: реальный CDN/TLS/WSS browser matrix, wrong-CA/hostname production tests, KMS, backup restore, environment/branch protection. Это внешняя приёмка deployment.
 
 ## Причины трёх прежних падений
@@ -43,6 +43,11 @@ Glisse1.0.1 и темы — незакоммиченный код исходно
 
 **PASS:** все обязательные локальные frontend/backend/Redis/lock/audit/deploy/drift/install checks, isolated overlay (75 backend +8 frontend tests), actionlint и source preservation snapshot85/85. 34 собственных файла; frontend app/public не менялись. Никакие пользовательские fixtures/design не включаются в commit.
 
-**FAIL:** активных локальных падений нет; три исторических падения исправлены и перепроверены. **BLOCKED:** внутренних blockers локального gate нет. **NOT RUN:** remote Actions до публикации; browser/device/реальный deployment и внешние компоненты checklist. Локальный gate даёт право опубликовать PR для review, не право на production release или merge.
+**FAIL:** активных локальных падений нет; три исторических падения исправлены и перепроверены. **BLOCKED:** внутренних blockers локального gate нет. **NOT RUN:** browser/device/реальный deployment и внешние компоненты checklist. Локальный gate даёт право опубликовать PR для review, не право на production release или merge.
 
 Новых runtime dependencies2: channels-redis и redis, нужны shared channel layer/cache. Остальные существующие Python версии сохранены; universal lock включает platform markers/wheels. npm выводит maintenance warning для eslint9; major upgrade не выполнялся из-за scope/совместимости, advisory audit0 на дату проверки.
+
+
+## Публикация
+
+[PR2 → dev](https://github.com/count-rzy/DevChat/pull/2), code commit d1fd1cf1b481fd8703395648fd90c84b6c419e28. Dev остался на исходном SHA; merge/release не выполнялись. Этот documentation follow-up фиксирует результаты; его Actions также проверяются после push. Созданные локальные synthetic PostgreSQL/Redis остановлены без удаления данных. Исходный пользовательский checkout не изменён.
