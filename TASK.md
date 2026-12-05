@@ -156,6 +156,18 @@ English: design only; implementation selection BLOCKED. No E2EE/PWA/deployment/s
 
 [MAINT-01 review](docs/security/maint-01-next-upgrade.md). No E2EE/design/main/merge/release/user migration. English: maintenance preparation only; December15 patched release and user-DB migration remain separate gates.
 
+## MAINT-02 — Workspace & Database Readiness / 2026-12-06
+
+- [x] Permanent `DevChat-maint01` synchronized to fetched `origin/dev` `63982fb5a136a3ba1b413c69db38f66da8eb9561` on `maintenance/maint-02`; original dirty checkout unchanged.
+- [x] Original 88 files/HEAD/status and previous backup verified; workspace `.env`/media and all user database rows preserved. Previous database backup matches current data.
+- [x] Fresh private custom PostgreSQL backup: SHA-256/TOC and full isolated restore verified; no local data or secrets published.
+- [x] Django system check and migration drift check PASS; initial plan contained only `accounts.0004_invitation_lifecycle`. Restored-copy rehearsal PASS, preserving all legacy rows and validating invite digest backfill; existing expiry/revocation remain NULL.
+- [x] Isolated PostgreSQL18 + Daphne + Next16.5 dev + installed headless Edge smoke PASS: EN/RU UI login, send201, peer WebSocket receipt, reload persistence, unauthenticated401, missing-CSRF403, pageErrors0. Synthetic data only; services stopped. Full suite/build/audits not repeated; physical-device and production checks not claimed.
+- [x] Separate owner approval received; `accounts.0004_invitation_lifecycle` applied to user database. Every legacy row/field preserved, invite digests validated, `.env`/media unchanged; system check and `migrate --check` PASS, no pending migrations.
+- [ ] Owner-managed branch protection remains deferred; no remote settings changed.
+
+Русский: worktree и backup готовы; вход и обмен сообщением проверены через настоящий UI/backend на синтетической БД. После отдельного разрешения миграция пользовательской БД применена; сохранность всех прежних строк/полей подтверждена, digest корректны, неприменённых миграций нет. Branch protection отложена. Дизайн и зависимости не менялись; E2EE, main, merge и release не затрагивались. PR #4 merged и post-merge CI5/5 PASS — исходные сведения пользователя для этого этапа, повторный аудит CI не выполнялся.
+
 ## MOB-01 — Mobile First Experience / 2026-12-06
 
 - [x] Full-screen mobile list/chat, Back/Forward/deep link, per-chat in-memory draft/history/scroll, accessible search/profile/settings; desktop preserved.
@@ -168,3 +180,7 @@ English: design only; implementation selection BLOCKED. No E2EE/PWA/deployment/s
 English: drafts/history are memory-only; reload/tab discard loses them. No offline outbox, persistent plaintext cache, E2EE, Service Worker or push. Runtime details and evidence boundaries: [mobile-first architecture](docs/architecture/mobile-first.md). PR #5 was still open/unmerged when MOB-01 began; base is actual remote dev63982fb5. MAINT-02 user migration was already separately approved/applied in the previous task; MOB-01 does not migrate or mutate user data.
 
 Публикация разрешена после этого local gate: commit `feat: implement mobile-first messaging experience (MOB-01)`, feature push и PR→dev, без merge/main/release. Точный опубликованный SHA и5 remote job outcomes фиксируются в PR Checks и private final handoff после создания коммита, чтобы не приписывать результаты будущему SHA. [CI этой ветки](https://github.com/count-rzy/DevChat/actions?query=branch%3Afeature%2Fmob-01-mobile-first).
+
+## MOB-01 ? PR #6 branch synchronization / 2026-12-06
+
+PR #5 is now merged into dev (`96ea40c`). At the owner's explicit request, current `origin/dev` was merged into `feature/mob-01-mobile-first`, preserving the complete MAINT-02 and MOB-01 records above. Earlier statements that PR #5 was open describe the original MOB-01 acceptance only. Application code and dependencies are unchanged by this synchronization. Branch protection and physical-device QA remain deferred. PR #6 remains open; no PR merge, main change or release is authorized. New commit CI is verified separately after publication.
