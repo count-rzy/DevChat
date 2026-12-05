@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { GlassButton, GlassInput, GlassSurface } from "./lib/glass-controls";
+import { GlassButton, GlassInput, GlassSurface, GlassLens } from "./lib/glass-controls";
 import { ThemeControls } from "./lib/theme-controls";
 import { registerAccount } from "./lib/auth";
 import { conversationIdFromSearch, conversationUrl } from "./lib/mobile-chat.mjs";
@@ -54,9 +54,23 @@ function AuthFrame({ children }) {
         </Link>
         <div className={styles.topbarControls}><ThemeControls compact /><LanguagePicker language={language} t={t} /></div>
       </header>
-      <GlassSurface className={styles.card} aria-labelledby="auth-title">
-        {children({ language, t })}
-      </GlassSurface>
+      <div className={styles.authLayout}>
+        <section className={styles.story} aria-label="DevChat">
+          <p className={styles.eyebrow}>DEVCHAT / {t.privateInviteOnly}</p>
+          <h2>{t.authHeadline}</h2>
+          <p className={styles.storyCopy}>{t.authStory}</p>
+          <div className={styles.sculpture} aria-hidden="true">
+            <div className={styles.orbit} /><div className={styles.orbitInner} />
+            <GlassLens className={styles.lens} />
+            <div className={styles.sculptureMark}>d<span>c</span><i /></div>
+          </div>
+          <span className={styles.storyCaption}>{t.authCaption}</span>
+        </section>
+        <GlassSurface className={styles.card} aria-labelledby="auth-title">
+          <span className={styles.cardMark} aria-hidden="true">↗</span>
+          {children({ language, t })}
+        </GlassSurface>
+      </div>
       <p className={styles.footer} title={t.proprietaryNotice}>DevChat · {t.privateInviteOnly} · {t.copyrightNotice}</p>
     </main>
   );

@@ -41,3 +41,6 @@ htmlcov/
 
 # Isolated PQS verification artifacts (never publish).
 .pqs-test/
+# Local development signing key; never publish or rotate on normal restart.
+backend/.development-secret-key
+.devchat-local/
