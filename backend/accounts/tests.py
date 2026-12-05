@@ -19,6 +19,7 @@ from django.test import (
 from PIL import Image
 
 from .models import InviteCode, UserProfile
+from messaging.models import Conversation
 
 
 VALID_PASSWORD = "R0bust!Passphrase-2026"
@@ -123,6 +124,7 @@ class AccountEndpointTests(TestCase):
 
         self.assertEqual(response.status_code, 400)
         self.assertIn("username", response.json())
+        self.assertEqual(self.register("ALICE").status_code, 400)
 
     def test_django_password_validation_is_applied(self):
         response = self.register(password="password")
@@ -339,6 +341,7 @@ class ProfileEndpointTests(TestCase):
         self.assertIn("preferred_language", response.json())
 
     def test_public_profile_only_exposes_safe_fields_to_authenticated_users(self):
+        Conversation.objects.create(member_one=self.user, member_two=self.other_user)
         response = self.client.get(
             f"/api/accounts/users/{self.other_user.pk}/"
         )
@@ -349,16 +352,80 @@ class ProfileEndpointTests(TestCase):
         self.assertNotIn("preferred_language", profile)
         self.assertNotIn("date_joined", profile)
 
-    def test_public_user_list_excludes_self_and_requires_authentication(self):
+    def test_user_directory_is_unavailable_and_requires_authentication(self):
         response = self.client.get("/api/accounts/users/")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(
-            [user["username"] for user in response.json()["users"]],
-            ["profile-contact"],
-        )
+        self.assertEqual(response.json(), {"user": None})
+        self.assertEqual(self.client.get(
+            f"/api/accounts/users/{self.other_user.pk}/"
+        ).status_code, 404)
 
         anonymous = Client().get("/api/accounts/users/")
         self.assertEqual(anonymous.status_code, 401)
+
+
+class UsernameDiscoveryTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.viewer = User.objects.create_user("viewer", password=VALID_PASSWORD)
+        self.target = User.objects.create_user(
+            "count-rzy", password=VALID_PASSWORD, email="private@example.test",
+        )
+        self.target.profile.display_name = "Public Alias"
+        self.target.profile.description = "Private description"
+        self.target.profile.save(update_fields=["display_name", "description"])
+        self.client.force_login(self.viewer)
+
+    def tearDown(self):
+        cache.clear()
+        super().tearDown()
+
+    def lookup(self, username=None):
+        query = {} if username is None else {"username": username}
+        return self.client.get("/api/accounts/users/", query)
+
+    def test_anonymous_and_empty_queries_do_not_reveal_accounts(self):
+        self.assertEqual(Client().get("/api/accounts/users/", {"username": "count-rzy"}).status_code, 401)
+        for query in (None, "", "   "):
+            with self.subTest(query=query):
+                self.assertEqual(self.lookup(query).json(), {"user": None})
+
+    def test_only_exact_username_matches_and_response_is_minimal(self):
+        for query in ("count", "rzy", "co", "Public Alias", "private@example.test", "viewer"):
+            with self.subTest(query=query):
+                self.assertEqual(self.lookup(query).json(), {"user": None})
+        for query in ("count-rzy", "COUNT-RZY"):
+            with self.subTest(query=query):
+                self.assertEqual(self.lookup(query).json(), {"user": {
+                    "id": self.target.pk,
+                    "username": "count-rzy",
+                    "display_name": "Public Alias",
+                }})
+
+    def test_case_equivalent_duplicates_fail_closed(self):
+        User.objects.create_user("COUNT-RZY", password=VALID_PASSWORD)
+        self.assertEqual(self.lookup("count-rzy").json(), {"user": None})
+        self.assertEqual(self.lookup("COUNT-RZY").json(), {"user": None})
+
+    def test_discovery_is_limited_per_account(self):
+        for _ in range(20):
+            self.assertEqual(self.lookup("missing").status_code, 200)
+        limited = self.lookup("missing")
+        self.assertEqual(limited.status_code, 429)
+        self.assertEqual(limited["Retry-After"], "60")
+        self.assertNotIn("username", limited.json()["detail"].lower())
+
+    def test_profile_and_avatar_by_id_require_existing_conversation(self):
+        self.assertEqual(self.client.get(
+            f"/api/accounts/users/{self.target.pk}/"
+        ).status_code, 404)
+        self.assertEqual(self.client.get(
+            f"/api/accounts/users/{self.target.pk}/avatar/"
+        ).status_code, 404)
+        Conversation.objects.create(member_one=self.viewer, member_two=self.target)
+        self.assertEqual(self.client.get(
+            f"/api/accounts/users/{self.target.pk}/"
+        ).status_code, 200)
 
 
 class AvatarManagementTests(TestCase):
@@ -398,6 +465,8 @@ class AvatarManagementTests(TestCase):
 
         viewer = Client()
         viewer.force_login(self.other)
+        self.assertEqual(viewer.get(first.json()["profile"]["avatar_url"]).status_code, 404)
+        Conversation.objects.create(member_one=self.user, member_two=self.other)
         image_response = viewer.get(first.json()["profile"]["avatar_url"])
         self.assertEqual(image_response.status_code, 200)
         self.assertEqual(image_response["Content-Type"], "image/webp")

@@ -1,14 +1,22 @@
 # DevChat
 
+**Proprietary / All Rights Reserved — Copyright (c) 2026 count-rzy.** Publicly viewable source; DevChat is not offered under an open-source license. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Request written permission: [count-rzy](https://github.com/count-rzy).
+
+**Проприетарное ПО / Все права защищены — Copyright (c) 2026 count-rzy.** Исходный код доступен для ознакомления, но не предоставляется по open-source лицензии. Условия: [LICENSE](LICENSE), сторонние права: [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Разрешения: [count-rzy](https://github.com/count-rzy). Обязательные исключения закона, условия GitHub и лицензии сторонних компонентов сохраняются.
+
 **DevChat** is a private messaging web application for a small, invite-only group of users. The project is developed as a full-stack application and a GitHub portfolio project.
 
 **DevChat** — приватный веб-мессенджер для небольшой группы пользователей с регистрацией по приглашениям. Проект разрабатывается с нуля для личного использования и в качестве full-stack проекта в GitHub-портфолио.
 
 > **Project status:** Django invite registration, session authentication, temporary auth request limits, user profiles and avatars, private one-to-one conversations, persistent text messages, authenticated WebSocket delivery, typing indicators, read cursors, unread counts, editing, soft deletion, replies, and reactions are implemented. Attachments and manual browser verification remain incomplete.
 
-> **Development wave status:** The foundation, accounts, profiles and private messaging work is implemented. Active clients receive messages and message-operation updates over authenticated WebSockets; typing and read events are temporary/live, while message history and read cursors persist in PostgreSQL. Attachments and production cache/proxy configuration remain future work.
+> **Sprint 3 status:** Exact-username discovery and the Adaptive Liquid Glass frontend are implemented in code. Midnight Glass, Crystal Glass, System, and Full/Balanced/Reduced settings are available. Automated checks have run; manual visual and interaction checks in a browser remain incomplete.
 
-> Статус разработки: реализованы основа, аккаунты, профили и приватная переписка. Активные клиенты получают новые сообщения и обновления по WebSocket; индикаторы набора, курсоры прочтения, непрочитанные сообщения, редактирование, мягкое удаление, ответы и реакции реализованы. Вложения, production-cache и настройка proxy остаются будущими задачами.
+> **Статус Sprint 3:** Точный поиск по имени пользователя и интерфейс Adaptive Liquid Glass реализованы в коде. Доступны Midnight Glass, Crystal Glass, системная тема и уровни Full/Balanced/Reduced. Автоматические проверки выполнены; ручная визуальная и функциональная проверка в браузере остаётся незавершённой.
+
+> **Development wave status:** The foundation, accounts, profiles and private messaging work is implemented. Active clients receive messages and message-operation updates over authenticated WebSockets; typing and read events are temporary/live, while message history and read cursors persist in PostgreSQL. Attachments and production deployment/proxy verification remain open; shared Redis configuration is implemented.
+
+> Статус разработки: реализованы основа, аккаунты, профили и приватная переписка. Активные клиенты получают новые сообщения и обновления по WebSocket; индикаторы набора, курсоры прочтения, непрочитанные сообщения, редактирование, мягкое удаление, ответы и реакции реализованы. Вложения и проверка production/proxy остаются открытыми; конфигурация общего Redis реализована.
 
 > **Статус проекта:** реализованы регистрация по приглашениям, сессионная авторизация, профили и аватары, приватные диалоги, сохранение и WebSocket-доставка сообщений, набор текста, статусы прочтения и непрочитанные счётчики, редактирование, мягкое удаление, ответы и реакции. Интерфейс на Next.js поддерживает английский и русский языки. Вложения и ручная проверка в браузере пока не завершены.
 
@@ -38,8 +46,8 @@ The application is not intended to be a public social network. Features should b
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 16.4.3, React 19.3.0, JavaScript |
-| Styling | CSS Modules, global CSS |
+| Frontend | Next.js 16.4.6, React 19.3.0, JavaScript |
+| Styling | CSS Modules, global CSS, Glisse 1.0.1 |
 | Backend | Python, Django 5.2.18, Django REST Framework 3.18.3, Django Channels 4.3.2 |
 | Database | PostgreSQL 18 |
 | Realtime | Django Channels 4.3.2 and authenticated WebSockets |
@@ -166,11 +174,25 @@ The current implementation uses a small in-repository dictionary and React state
 
 The Next.js frontend provides `/login` and `/register`. Registration requires a one-time invitation and creates the account without automatically starting a session; the user then signs in. Authenticated sessions are restored through `/api/accounts/me/`, and the chat redirects anonymous users to sign-in. The session cookie remains HttpOnly; no password or auth token is stored in browser local storage.
 
-Authenticated users can read and update their own display name, description, and preferred language using `GET /api/accounts/profile/` and `PATCH /api/accounts/profile/update/`. `GET /api/accounts/users/` lists active users and `GET /api/accounts/users/<id>/` returns public profile details. Owners upload/replace an avatar with `POST /api/accounts/profile/avatar/` and remove it with `DELETE` on the same endpoint. Authenticated users retrieve active users’ avatars through `GET /api/accounts/users/<id>/avatar/`.
+Authenticated users can read and update their own display name, description, and preferred language using `GET /api/accounts/profile/` and `PATCH /api/accounts/profile/update/`. `GET /api/accounts/users/?username=<exact-name>` returns one minimal account match or `{"user":null}`; an empty query never lists accounts. Lookup is case-insensitive and fails closed if case-equivalent usernames are ambiguous. The search UI submits only on Search or Enter. New conversation creation requires a successful lookup within five minutes; existing conversations remain accessible. `GET /api/accounts/users/<id>/` and the avatar endpoint are available only to the owner or an existing conversation member. Owners upload/replace an avatar with `POST /api/accounts/profile/avatar/` and remove it with `DELETE` on the same endpoint.
 
-Пользователь после входа может читать и менять собственное отображаемое имя, описание и язык через `GET /api/accounts/profile/` и `PATCH /api/accounts/profile/update/`. `GET /api/accounts/users/` возвращает список активных пользователей, а `GET /api/accounts/users/<id>/` — публичные данные профиля. Загрузка аватаров не реализована.
+Пользователь после входа может читать и менять собственное отображаемое имя, описание и язык через `GET /api/accounts/profile/` и `PATCH /api/accounts/profile/update/`. `GET /api/accounts/users/?username=<точное-имя>` возвращает один минимальный результат или `{"user":null}`; пустой запрос не открывает каталог аккаунтов. Поиск не зависит от регистра и не выбирает аккаунт при неоднозначных именах, различающихся только регистром. Интерфейс отправляет запрос только по кнопке «Найти» или Enter. Новый диалог можно создать в течение пяти минут после успешного поиска; существующие диалоги остаются доступны. Профиль и аватар по ID доступны владельцу или участнику существующего диалога. Владелец может загрузить, заменить или удалить свой аватар.
 
-Authentication endpoints apply fixed-window request limits: login allows 10 attempts per minute for an IP and username pair and 30 attempts per minute per IP; registration allows 5 attempts per hour per IP. Excess requests receive `429` and `Retry-After`. The default Django cache is process-local, so production deployments with multiple workers must configure a shared cache backend. Limits use `REMOTE_ADDR`; behind a reverse proxy this may be the proxy address for every visitor and cause them to share one limit. Configure trusted client-address handling at the deployment boundary before exposing the service. Forwarded headers are not trusted by this code.
+Discovery allows 20 requests per minute per authenticated account and 100 requests per hour per server-observed IP (`429` with `Retry-After`). Exact matching, authentication, minimal fields, and request limits reduce casual discovery but do not prevent an authenticated user from guessing usernames. The development cache is process-local; multi-worker deployment requires a shared cache for consistent limits and conversation-creation grants. Django's default username uniqueness on PostgreSQL is case-sensitive; registration checks case-equivalent names, but existing duplicates must be resolved deliberately and a database constraint would be needed to eliminate concurrent registration races.
+
+Поиск допускает 20 запросов в минуту на аккаунт и 100 в час на IP, наблюдаемый сервером (`429` и `Retry-After`). Точное совпадение, авторизация, минимальный ответ и лимиты уменьшают случайное раскрытие, но не исключают перебор имён авторизованным пользователем. Для нескольких процессов нужен общий cache, чтобы лимиты и разрешения на создание диалога работали согласованно. Уникальность стандартного имени Django в PostgreSQL зависит от регистра; регистрация проверяет совпадения без учёта регистра, однако существующие дубликаты требуют отдельного решения, а для защиты от гонки параллельных регистраций нужен constraint в БД.
+
+### Adaptive Liquid Glass / Адаптивное стекло
+
+The frontend supports Midnight Glass (dark), Crystal Glass (light), and System, which follows `prefers-color-scheme`. The theme and glass intensity are stored in browser `localStorage` as `devchat-theme` and `devchat-glass-intensity`. A small early layout script applies saved settings before hydration; the React client uses a stable server snapshot. Full uses Glisse controls and refraction over marked same-origin gradient backdrops. Balanced uses lightweight frosted controls and 12px blur; Reduced removes blur and expensive Glisse controls. CSS provides opaque fallback when backdrop filtering is unsupported and respects reduced motion and transparency preferences. Message bubbles remain simple, readable surfaces. No backend profile field or migration was added for appearance.
+
+Frontend поддерживает Midnight Glass (тёмная), Crystal Glass (светлая) и System с учётом `prefers-color-scheme`. Тема и интенсивность сохраняются в `localStorage` под ключами `devchat-theme` и `devchat-glass-intensity`. Небольшой скрипт в layout применяет настройки до hydration; клиент React использует стабильное серверное начальное значение. Full применяет элементы Glisse и преломление на помеченном фоне; Balanced использует облегчённые матовые элементы и размытие 12 px; Reduced отключает размытие и тяжёлые элементы Glisse. CSS содержит непрозрачный fallback для браузеров без `backdrop-filter` и учитывает предпочтения уменьшенной анимации и прозрачности. Пузырьки сообщений остаются простыми и читаемыми. Для темы не добавлены поле профиля и миграция.
+
+Glisse 1.0.1 is the latest version available from npm at implementation time and supports React 19. Its CSS is imported in the root layout. The current GitHub documentation describes `data-glisse-refraction`, but that attribute is absent from the published 1.0.1 bundle; the three intensity modes therefore switch between Glisse and lighter native controls rather than relying on that unpublished API.
+
+На момент реализации в npm опубликована Glisse 1.0.1, совместимая с React 19; её CSS импортируется в корневом layout. Текущая документация GitHub описывает `data-glisse-refraction`, но в опубликованном пакете 1.0.1 атрибут отсутствует. Поэтому режимы интенсивности переключают Glisse и облегчённые нативные элементы, не опираясь на неопубликованный API.
+
+Authentication endpoints apply fixed-window request limits: login allows 10 attempts per minute for an IP and username pair and 30 attempts per minute per IP; registration allows 5 attempts per hour per IP. Excess requests receive `429` and `Retry-After`. Development cache is process-local; production startup requires shared Redis for cache and Channels. Limits use `REMOTE_ADDR`; behind a reverse proxy this may be the proxy address for every visitor and cause them to share one limit. Configure trusted client-address handling at the deployment boundary before exposing the service. Forwarded headers are not trusted by this code.
 
 Фронтенд Next.js предоставляет страницы `/login` и `/register`. Для регистрации нужен одноразовый код приглашения; после создания аккаунта пользователь входит отдельно. Сессия восстанавливается через `/api/accounts/me/`, а неавторизованный пользователь перенаправляется со страницы прототипа чата на вход. Cookie сессии остаётся HttpOnly; пароль и токен авторизации не сохраняются в localStorage.
 
@@ -340,6 +362,8 @@ From the repository root in PowerShell:
 
 ```powershell
 .\backend\.venv\Scripts\Activate.ps1
+$env:DJANGO_ENV='development'
+$env:DJANGO_LOAD_DOTENV='true'
 python backend\manage.py runserver
 ```
 
@@ -348,13 +372,16 @@ If the virtual environment does not exist yet, create it and install dependencie
 ```powershell
 python -m venv backend\.venv
 .\backend\.venv\Scripts\Activate.ps1
-python -m pip install -r backend\requirements.txt
+python -m pip install --require-hashes --only-binary=:all: -r backend\requirements.txt
 ```
 
 Create `backend/.env` from `backend/.env.example` and configure local database credentials before running migrations or starting Django.
 
 ```powershell
-Copy-Item backend\.env.example backend\.env
+if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+$env:DJANGO_ENV='development'
+$env:DJANGO_LOAD_DOTENV='true'
+# Review DB target and explicitly approve migrations first.
 python backend\manage.py migrate
 python backend\manage.py check
 ```
@@ -447,8 +474,10 @@ From the repository root, in Terminal 1:
 ```powershell
 if (-not (Test-Path backend\.venv\Scripts\Activate.ps1)) { python -m venv backend\.venv }
 .\backend\.venv\Scripts\Activate.ps1
-python -m pip install -r backend\requirements.txt
+python -m pip install --require-hashes --only-binary=:all: -r backend\requirements.txt
 if (-not (Test-Path backend\.env)) { Copy-Item backend\.env.example backend\.env }
+$env:DJANGO_ENV='development'
+$env:DJANGO_LOAD_DOTENV='true'
 # Review backend\.env and confirm DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT.
 python backend\manage.py showmigrations accounts messaging
 python backend\manage.py migrate --plan
@@ -575,11 +604,32 @@ The order can change when a dependency requires it, but each stage should have c
 - Profile fields and an optional avatar file reference are stored per account; uploaded images are normalized and served only through the authenticated avatar endpoint.
 - Localization covers current interface labels; dates, backend responses, and future screens are not fully localized.
 - The frontend uses local storage for language preference before sign-in; the authenticated profile preference is synchronized after login.
-- Local development defaults to `DEBUG=True`; production must set `DJANGO_DEBUG=False`, a secret `DJANGO_SECRET_KEY`, allowed hosts, exact CORS/CSRF frontend origins, and HTTPS.
+- Explicit `DJANGO_ENV=development` defaults to `DEBUG=True`; production must set `DJANGO_DEBUG=False`, a secret `DJANGO_SECRET_KEY`, allowed hosts, exact CORS/CSRF frontend origins, and HTTPS.
 - Attachments and device-delivery receipts remain planned.
 - End-to-end encryption is not implemented or promised.
 - Production hosting and storage have not yet been selected.
 
 ## 14. License
 
-No license has been selected yet. Do not assume that the project is open-source or add a license without the owner's decision.
+DevChat is proprietary, All Rights Reserved, under the custom [DevChat Proprietary Software License v1.0](LICENSE), not an OSI-approved license. Third-party materials retain their licenses and notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license does not revoke applicable statutory exceptions, GitHub platform rights or third-party rights. For licensing review, provenance limitations and any unresolved blockers, see [LIC-01](docs/security/lic-01-license-review.md).
+
+
+## PQS-02 security hardening / Усиление безопасности
+
+Production now defaults to fail-closed. Local development must explicitly set DJANGO_ENV=development and DJANGO_LOAD_DOTENV=true to load backend/.env. Install Python dependencies with --require-hashes --only-binary=:all:. Shared authenticated TLS Redis is mandatory in production; remote PostgreSQL requires verify-full and a trusted CA. Forwarding headers are not trusted automatically.
+
+Production-конфигурация закрывается при отсутствии обязательных настроек. Локально явно задайте DJANGO_ENV=development и DJANGO_LOAD_DOTENV=true; существующий .env не менялся. accounts.0004_invitation_lifecycle сохраняет legacy invitations и добавляет digest/expiry/revocation; новые invitations действуют 7 дней. Plaintext code пока сохранён. Не применять миграцию к пользовательской БД без разрешения.
+
+WebSocket access is rechecked server-side every 30s and before sensitive events without client ping. Profile/avatar reads require ownership or shared conversation. Final integration preserves exact-username discovery and Glisse/themes; the API does not expose a user directory. The original developer checkout remains intact.
+
+WebSocket проверяет доступ сервером каждые 30 секунд и перед чувствительными событиями. Профили/аватары выдаются владельцу либо участнику общего диалога. В отдельной integration-ветке сохранены Glisse, все темы и exact discovery без каталога пользователей. Исходный checkout сохранён; дизайн не менялся.
+
+See [SECURITY](SECURITY.md), [deployment checklist](docs/security/deployment-checklist.md), [PQS-02 evidence](docs/security/pqs-02-hardening-review.md), [CBOM](docs/security/crypto-inventory.md), [PQC roadmap](docs/security/pqc-roadmap.md). CI uses synthetic services only. Production readiness, browser verification, E2EE and PQC implementation are not claimed.
+
+Проверки/ограничения в документах выше; production и ручной browser QA требуют отдельного подтверждения. E2EE/PQC в приложение не внедрялись.
+
+The dotenv opt-in must be set in the launching process, before Django imports settings; setting it only inside an unread .env cannot enable loading. Флаг загрузки .env задавайте в запускающем PowerShell заранее.
+
+Final integration / Итоговая интеграция: [review and safe merge order](docs/security/pqs-02-final-integration.md). Local integration gates passed. Atomic PR #2 contains security hardening, Glisse/themes, exact discovery and privacy together; check its current SHA/remote CI before review. Локальные проверки интеграции прошли; единый PR #2 содержит hardening, Glisse/темы, exact discovery и privacy. Remote CI проверяется на новом SHA. Browser/device и реальный deployment остаются отдельной приёмкой. [Dev branch protection](docs/security/dev-branch-protection.md) is an owner-only setup guide; no settings were changed.
+
+Setup and development instructions are for the copyright holder or users with applicable written permission; they do not grant a general use/self-hosting license. Инструкции запуска предназначены правообладателю либо лицам с соответствующим письменным разрешением и сами не дают право использования/развёртывания.

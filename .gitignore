@@ -38,3 +38,6 @@ Thumbs.db
 # Test and coverage
 .coverage
 htmlcov/
+
+# Isolated PQS verification artifacts (never publish).
+.pqs-test/

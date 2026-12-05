@@ -60,3 +60,15 @@ def login_user_identity(request):
 
 def registration_identity(request):
     return _client_ip(request)
+
+
+def discovery_ip_identity(request):
+    return _client_ip(request)
+
+
+def discovery_user_identity(request):
+    return request.user.pk
+
+
+def discovery_grant_key(viewer_id, other_id):
+    return f"devchat:discovery-grant:{viewer_id}:{other_id}"

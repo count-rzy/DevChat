@@ -2,36 +2,20 @@ import os
 import secrets
 from pathlib import Path
 
-from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
+from .security import deployment_settings
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-load_dotenv(BASE_DIR / ".env")
+if os.getenv("DJANGO_LOAD_DOTENV", "false").lower() == "true":
+    load_dotenv(BASE_DIR / ".env")
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
-# Set DJANGO_SECRET_KEY in backend/.env for a stable local session key and in
-# the deployment environment for production. Local development can start with
-# a temporary key; production startup fails closed if the key is missing.
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() in {"true", "1", "yes"}
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
-if not SECRET_KEY:
-    if DEBUG:
-        SECRET_KEY = secrets.token_urlsafe(50)
-    else:
-        raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set when DEBUG is false.")
-
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv("DJANGO_ALLOWED_HOSTS", "").split(",")
-    if host.strip()
-]
+# Missing environment selection fails closed into production.
+_security = deployment_settings(os.environ)
+DEBUG = _security["DEBUG"]
+SECRET_KEY = _security["SECRET_KEY"] or secrets.token_urlsafe(50)
+ALLOWED_HOSTS = _security["ALLOWED_HOSTS"]
 
 
 # Application definition
@@ -56,6 +40,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'core.middleware.PrivateAPIMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -103,6 +88,7 @@ DATABASES = {
         "PASSWORD": os.getenv("DB_PASSWORD", ""),
         "HOST": os.getenv("DB_HOST", "127.0.0.1"),
         "PORT": os.getenv("DB_PORT", "5432"),
+        "OPTIONS": _security["DATABASE_OPTIONS"],
     }
 }
 
@@ -150,26 +136,7 @@ MEDIA_URL = "/media/"
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    *[
-        origin.strip()
-        for origin in os.getenv("CORS_ALLOWED_ORIGINS", "").split(",")
-        if origin.strip()
-    ],
-]
 CORS_ALLOW_CREDENTIALS = True
-
-CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    *[
-        origin.strip()
-        for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
-        if origin.strip()
-    ],
-]
 
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SECURE = not DEBUG
@@ -187,3 +154,8 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.IsAuthenticated",
     ],
 }
+
+# Apply validated production controls after development defaults.
+for _name, _value in _security.items():
+    if _name not in {"DATABASE_OPTIONS", "SECRET_KEY"}:
+        globals()[_name] = _value

@@ -37,7 +37,8 @@ test("history reconciliation and websocket events upsert messages without duplic
 
 test("all statically referenced interface labels exist in English and Russian", () => {
   const translations = readFileSync(new URL("../app/lib/translations.js", import.meta.url), "utf8");
-  const page = readFileSync(new URL("../app/page.js", import.meta.url), "utf8");
+  const page = readFileSync(new URL("../app/page.js", import.meta.url), "utf8")
+    + readFileSync(new URL("../app/lib/theme-controls.js", import.meta.url), "utf8");
   const enStart = translations.indexOf("en: {");
   const ruStart = translations.indexOf("ru: {");
   const objectEnd = translations.indexOf("\n};", ruStart);

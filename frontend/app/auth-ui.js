@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { GlassButton, GlassInput, GlassSurface } from "./lib/glass-controls";
+import { ThemeControls } from "./lib/theme-controls";
 import { registerAccount } from "./lib/auth";
 import { useAuth } from "./lib/auth-context";
 import {
@@ -43,18 +45,18 @@ function AuthFrame({ children }) {
 
   return (
     <main className={styles.screen}>
-      <div className={styles.glow} aria-hidden="true" />
+      <div className={styles.glow} data-glisse-backdrop="" aria-hidden="true" />
       <header className={styles.topbar}>
         <Link className={styles.brand} href="/" aria-label="DevChat">
           <Image src="/branding/devchat-avatar.png" alt="" width={40} height={40} priority />
           <span>Dev<span>Chat</span></span>
         </Link>
-        <LanguagePicker language={language} t={t} />
+        <div className={styles.topbarControls}><ThemeControls compact /><LanguagePicker language={language} t={t} /></div>
       </header>
-      <section className={styles.card} aria-labelledby="auth-title">
+      <GlassSurface className={styles.card} aria-labelledby="auth-title">
         {children({ language, t })}
-      </section>
-      <p className={styles.footer}>DevChat · {t.privateInviteOnly}</p>
+      </GlassSurface>
+      <p className={styles.footer} title={t.proprietaryNotice}>DevChat · {t.privateInviteOnly} · {t.copyrightNotice}</p>
     </main>
   );
 }
@@ -87,13 +89,13 @@ export function LoginPage() {
           setSubmitting(false);
         }
       }}>
-        <label>{t.username}<input name="username" autoComplete="username" required maxLength={150} /></label>
-        <label>{t.password}<input name="password" type="password" autoComplete="current-password" required /></label>
+        <label>{t.username}<GlassInput name="username" autoComplete="username" required maxLength={150} /></label>
+        <label>{t.password}<GlassInput name="password" type="password" autoComplete="current-password" required /></label>
         {error && <p className={styles.error} role="alert">{error}</p>}
         {status === "error" && <p className={styles.error} role="status">{t.sessionCheckFailed}</p>}
-        <button className={styles.submit} disabled={submitting || status === "loading"}>
+        <GlassButton type="submit" variant="filled" className={styles.submit} loading={submitting} disabled={status === "loading"}>
           {submitting ? t.signingIn : t.signIn}
-        </button>
+        </GlassButton>
       </form>
       <p className={styles.switch}>{t.noAccount} <Link href="/register">{t.createAccount}</Link></p>
     </>
@@ -144,14 +146,14 @@ export function RegisterPage() {
           setSubmitting(false);
         }
       }}>
-        <label>{t.username}<input name="username" autoComplete="username" required minLength={3} maxLength={150} /></label>
-        <label>{t.password}<input name="password" type="password" autoComplete="new-password" required minLength={8} /></label>
-        <label>{t.inviteCode}<input name="invite_code" autoComplete="off" required maxLength={32} /></label>
+        <label>{t.username}<GlassInput name="username" autoComplete="username" required minLength={3} maxLength={150} /></label>
+        <label>{t.password}<GlassInput name="password" type="password" autoComplete="new-password" required minLength={8} /></label>
+        <label>{t.inviteCode}<GlassInput name="invite_code" autoComplete="off" required maxLength={32} /></label>
         <p className={styles.hint}>{t.passwordHint}</p>
         {error && <p className={styles.error} role="alert">{error}</p>}
-        <button className={styles.submit} disabled={submitting || status === "loading"}>
+        <GlassButton type="submit" variant="filled" className={styles.submit} loading={submitting} disabled={status === "loading"}>
           {submitting ? t.creatingAccount : t.createAccount}
-        </button>
+        </GlassButton>
       </form>
       <p className={styles.switch}>{t.haveAccount} <Link href="/login">{t.signIn}</Link></p>
     </>

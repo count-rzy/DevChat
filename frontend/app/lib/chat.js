@@ -6,9 +6,9 @@ export async function getConversations() {
   return data.conversations;
 }
 
-export async function getEligibleUsers() {
-  const data = await request("/accounts/users/");
-  return data.users;
+export async function findUserByUsername(username) {
+  const data = await request(`/accounts/users/?username=${encodeURIComponent(username)}`);
+  return data.user;
 }
 
 export async function createConversation(otherUserId) {

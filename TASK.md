@@ -9,7 +9,9 @@
 - [x] Сессионные endpoints: CSRF, вход, выход и текущий пользователь; HttpOnly cookie.
 - [x] Временные cache-based лимиты запросов входа и регистрации с ответом `429` и заголовком `Retry-After`.
 - [x] Next.js страницы входа и регистрации, восстановление сессии и переключение интерфейса между английским и русским.
-- [x] Модель и API профиля пользователя: чтение и изменение собственного отображаемого имени, описания и языка; чтение публичных данных активных пользователей.
+- [x] Модель и API профиля пользователя: чтение и изменение собственного отображаемого имени, описания и языка; чтение профиля и аватара других пользователей только при наличии общего диалога.
+- [x] Точный поиск по имени пользователя после явной отправки, без каталога и частичных подсказок; серверная проверка, минимальный ответ, лимиты запросов и защита от неоднозначных совпадений по регистру.
+- [x] Adaptive Liquid Glass в коде: Midnight Glass, Crystal Glass, System, сохранение выбора, три уровня эффектов, элементы Glisse 1.0.1 и CSS fallback.
 - [x] При создании аккаунта создаётся профиль; миграция заполняет профили существующих пользователей.
 - [x] Приватные диалоги один на один и постоянные текстовые сообщения через Django API.
 - [x] Backend проверяет членство в диалоге при чтении диалога и истории/отправке сообщений; история поддерживает курсорную пагинацию до 100 сообщений.
@@ -20,6 +22,7 @@
 
 - [ ] Ручная проверка в браузере английского/русского языков, fallback, сохранения языка, входа, регистрации, профиля и переписки.
 - [ ] Визуальная проверка интерфейса и адаптивности в браузере.
+- [ ] Проверка точного поиска, переключения обеих тем и уровней стекла в реальном браузере, включая мобильный размер и Firefox.
 - [x] Загрузка, замена и удаление аватаров с серверной проверкой изображения, авторизованной выдачей и отображением в профиле/диалогах.
 - [x] WebSocket-доставка новых сообщений для участников приватного диалога; аутентификация сессией, проверка origin и членства, переподключение и сверка HTTP-истории.
 - [x] Временный индикатор набора текста без постоянных записей.
@@ -58,9 +61,71 @@
 - Django без виртуального окружения не запускался (в системном Python нет Django); повторные backend-команды запускались через `backend\\.venv\\Scripts\\python.exe`.
 - Ручная проверка приложения в браузере не выполнялась.
 
+### Повторная проверка Sprint 3 — 2026-12-01
+
+- `npm run lint` — успешно; `npm test` — 8/8 тестов; `npm run build` — успешно при повторном запуске. Первый запуск сборки был намеренно остановлен встроенным предупреждением Next.js о безопасности.
+- Django `check` — без замечаний; `makemigrations --check --dry-run` — изменений моделей нет. `manage.py test` без меток не обнаруживает тесты из-за структуры проекта; явный запуск `accounts messaging` прошёл: 51/51. В `core` тестов нет. Django создал и удалил отдельную тестовую БД; рабочая БД не мигрировалась.
+- Сверены экспорты и свойства компонентов установленной Glisse 1.0.1, полнота 114 ключей EN/RU, точный поиск по username и различия Full/Balanced/Reduced в коде. Проверка поведения и отсутствия hydration mismatch в Firefox/Chrome остаётся ручной.
+- Установленная Next.js 16.4.3 входит в диапазоны семи advisory от 2026-11-03; первая версия с исправлениями — 16.4.5. Обновление зависимостей ожидает согласования. `npm audit` не получил ответ от npm registry; вывод о версии основан на официальных advisory и релизе Next.js.
+
 ## Ограничения
 
 - Сообщения и операции сохраняются через HTTP; WebSocket используется для доставки обновлений активным участникам. Вложения и подтверждение доставки до конкретного устройства пока отсутствуют.
 - Язык аккаунта синхронизируется с языком интерфейса, локальные настройки браузера используются для анонимного/первого посещения.
 - Лимиты запросов используют конфигурацию Django cache; локальный cache не обеспечивает общий лимит между production workers.
 - End-to-end encryption не реализовано и не заявляется.
+
+
+## PQS-02 — 04.12.2026
+
+- [x] Изолировать hardening от20 modified/6 untracked пользовательских файлов.
+- [x] WebSocket authorization без ping, race/rotation/cleanup regressions.
+- [x] Next/eslint-config-next16.4.6, минимальный Python hash lock, advisory/hash checks, Windows/Linux install.
+- [x] Production fail-closed config и shared Redis/verified DB TLS support.
+- [x] Additive invite lifecycle с legacy validity; no-store и profile/avatar membership.
+- [x] Full Redis/PostgreSQL70-test profile и frontend test/lint/build после npm ci.
+- [x] Подготовить SHA-pinned GitHub Actions и security documentation.
+- [x] Overlay backend75/75 и Glisse/themes frontend8/8; финальный локальный acceptance gate PASS.
+- [x] Remote Actions code commit d1fd1cf: все5 jobs PASS, run47413488266; documentation follow-up проверяется отдельно.
+- [x] Отдельный локальный review интеграции пользовательского exact-discovery/Glisse/themes; remote CI pending.
+- [ ] Реальный deployment checklist: proxy/TLS/KMS/retention/backups/media.
+
+E2EE/PQC implementation, merge и release не выполняются. Evidence: [PQS-02 review](docs/security/pqs-02-hardening-review.md). Старые ручные browser tasks остаются открытыми.
+
+
+## PQS-02 Final Integration — 2026-12-05
+
+- [x] Целевой final review security HEAD c9d139d и live PR #2/CI5 jobs.
+- [x] Отдельная локальная integration/pqs-02-final-20261205: security + пользовательский код, без staging/commit/merge.
+- [x] Сохранены Glisse/темы/дизайн, exact discovery, profile/avatar privacy и messaging.
+- [x] Backend Redis/PostgreSQL75/75 плюс отдельные3/3 privacy regressions; frontend8/8, lint/build, npm/OSV/PyPI/hash/lock/deploy/drift checks PASS.
+- [x] Подготовлены CI для PR dev/main и список5 required branch checks; remote enforcement ещё не настроен.
+- [ ] Atomic integration commit + fast-forward push в существующий PR #2, затем5 remote checks на новом SHA; разрешено новым запросом пользователя.
+- [ ] Review и отдельное разрешение на единственный merge полного PR #2; промежуточный security-only merge исключён.
+- [ ] Browser/device и реальная deployment-приёмка; настройка branch protection владельцем.
+
+Исходная пользовательская БД не подключалась и не мигрировалась. Migration plan/check только synthetic: check exit1 ожидаем на пустой базе. Локальный integration worktree: постоянный соседний `DevChat-integration-pqs02`. Подробный отчёт и безопасный порядок merge — `docs/security/pqs-02-final-integration.md` внутри этого worktree; этапы и точка продолжения — handoff.md.
+
+## PQS-02 Atomic Integration — 2026-12-05
+
+- [x] Worktree перенесён из Temp в постоянный каталог; пользовательские файлы и accepted code сверены по SHA-256.
+- [x] Подготовлена инструкция owner-only branch protection для dev; настройки не менялись.
+- [ ] Commit/push и итоговые5 remote checks фиксируются в [PR #2](https://github.com/count-rzy/DevChat/pull/2/checks) и handoff.
+
+Пройденные локальные75+3 backend/8 frontend checks повторно не запускались. Новый запрос разрешает только commit/push/update PR, не merge/release/main/E2EE.
+
+
+## LIC-01 — Proprietary licensing, 2026-12-05
+
+- [x] LICENSE v1.0 count-rzy2026 All Rights Reserved, inspection only, law/GitHub/third-party carve-outs.
+- [x] Audit396 npm +36 Python pins, Glisse/fonts/templates/history/owner confirmations; THIRD_PARTY_NOTICES/inventory375 license texts.
+- [x] Copyleft obligations and binary/native redistribution blockers explained in LIC-01 review; dependencies not replaced.
+- [x] private:true/license:UNLICENSED and lock metadata; minimal EN/RU copyright in existing footer styles.
+- [x] Frontend8/8 tests, lint/build PASS; runtime dependency versions unchanged.
+- [x] UTF-8/hash/link/source/dependency-invariance local gate PASS.
+- [x] Publish UTF-8/hash/link/secret/artifact scan PASS; исходный dirty worktree сохранён.
+- [ ] Authorized LIC-01 commit/fast-forward push; exact outcome in PR #2 Checks.
+- [ ] All5 remote jobs on new LIC-01 SHA.
+- [ ] Future binary/container compliance and owner decisions — separate release gate.
+
+[LIC-01 review](docs/security/lic-01-license-review.md). Original dirty checkout read-only. No merge/main/release/visibility/E2EE.

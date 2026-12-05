@@ -2,6 +2,7 @@ import json
 from json import JSONDecodeError
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.http import Http404, JsonResponse
@@ -10,6 +11,7 @@ from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from .models import Conversation, ConversationReadState, Message, MessageReaction
+from accounts.throttling import discovery_grant_key
 from .events import publish_message, publish_read_state
 from .serializers import (
     CreateConversationSerializer,
@@ -127,6 +129,12 @@ def conversations(request):
     other_id = serializer.validated_data["other_user_id"]
     if other_id == request.user.pk:
         return JsonResponse({"other_user_id": ["A conversation with yourself is not allowed."]}, status=400)
+    known_conversation = Conversation.objects.filter(
+        Q(member_one_id=request.user.pk, member_two_id=other_id)
+        | Q(member_one_id=other_id, member_two_id=request.user.pk)
+    ).exists()
+    if not known_conversation and not cache.get(discovery_grant_key(request.user.pk, other_id)):
+        return JsonResponse({"detail": "User not found."}, status=404)
     try:
         other_user = User.objects.get(pk=other_id, is_active=True)
     except User.DoesNotExist:
