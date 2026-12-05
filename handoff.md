@@ -1,3 +1,7 @@
+> **CURRENT — Atomic Integration, 2026-12-05:** local acceptance75+3 backend/8 frontend PASS ранее. Пользователь разрешил один integration commit и fast-forward push в существующий PR #2; merge/release/main запрещены. Worktree теперь постоянный DevChat-integration-pqs02. Актуальный remote SHA/CI — PR #2 Checks, история предыдущих этапов ниже.
+
+> **CURRENT 2026-12-05 — Final Integration:** локальная integration-ветка подготовлена,75+3 backend и8 frontend checks PASS; изменения unstaged. Продолжение и безопасный merge order — последние Stage1–5 и report в integration worktree. Старые STOP/публикация PQS-02 ниже относятся к предыдущей работе. Merge и main запрещены текущим заданием.
+
 # DevChat — PQS-02: handoff, обновлён 04.12.2026
 
 **CURRENT 05.12:** PQS-02 implementation и локальная/удалённая приёмка завершены; PR открыт для developer review. LOCAL ACCEPTANCE GATE PASS. Code commit d1fd1cf опубликован, PR2 в dev открыт, remote push CI всех5 jobs PASS. Merge/release запрещены. Ранние STOP/FAIL/BLOCKED записи ниже — история, итоговые сведения в последних разделах.
@@ -10,16 +14,16 @@
 
 Текущий запрос разрешает сохранить изменения и этот handoff; локальный WIP commit допустим при необходимости. Commit не создан: все изменения уже сохранены в отдельном worktree, staged пуст. Push, merge, release запрещены текущим запросом. Старое поручение о PR не считать разрешением на публикацию после этой остановки.
 
-Полный исходный запрос PQS-02: `C:\Users\HP\.codex\attachments\b437dc6e-0d66-4233-821f-075ee003f9c9\Pasted text.txt` (читать UTF-8). Он заменил первоначальный READ-ONLY аудит PQS-01 и разрешил изолированную реализацию F-01–F-07. Не повторять аудит с нуля. Не применять миграции к пользовательской БД. Не раскрывать реальные секреты/переписку. Не внедрять E2EE, ML-KEM/ML-DSA, собственную криптографию. Не менять дизайн, не удалять Glisse и темы.
+Полный исходный запрос PQS-02: `<local-attachments>/b437dc6e-0d66-4233-821f-075ee003f9c9\Pasted text.txt` (читать UTF-8). Он заменил первоначальный READ-ONLY аудит PQS-01 и разрешил изолированную реализацию F-01–F-07. Не повторять аудит с нуля. Не применять миграции к пользовательской БД. Не раскрывать реальные секреты/переписку. Не внедрять E2EE, ML-KEM/ML-DSA, собственную криптографию. Не менять дизайн, не удалять Glisse и темы.
 
 ## Ветки и защита пользовательской работы
 
-- Исходный checkout: `C:\Users\HP\Desktop\DevChat`, ветка `dev`.
-- Рабочий checkout hardening: `C:\Users\HP\Desktop\DevChat-pqs02`, ветка `feature/pqs-02-security-hardening`.
+- Исходный checkout: `<workspace-parent>/DevChat`, ветка `dev`.
+- Рабочий checkout hardening: `<workspace-parent>/DevChat-pqs02`, ветка `feature/pqs-02-security-hardening`.
 - HEAD обоих: `a1c3ea0d3aaa3517829c142f713f87485f50d1c7`.
 - Удалённый dev ранее проверен через `git ls-remote origin refs/heads/dev`: тот же SHA. При остановке сеть повторно не проверялась.
 - Исходный checkout содержит 20 modified tracked и 6 untracked пользовательских файлов; staged пуст. Они НЕ переносились в security-ветку.
-- Снимок до начала: `C:\Users\HP\AppData\Local\Temp\devchat-pqs02-noqqk0v3\workspace-before.json`.
+- Снимок до начала: `<local-temp>/devchat-pqs02-noqqk0v3\workspace-before.json`.
 - При подготовке handoff повторно сверены 85 файлов по SHA-256, HEAD и точный porcelain status: полное совпадение, изменённых файлов 0. Это проверка сохранности, не повторный тест приложения.
 - Снимок доступен обычному sandbox-пользователю; elevated-процесс ранее не мог читать этот temp-каталог из-за ACL. Не менять ACL.
 - Все правки PQS-02 находятся только в sibling worktree. Для его записи требуется разрешённый elevated exec, поскольку writable root — исходный DevChat.
@@ -112,13 +116,13 @@ uv pip sync --python .venv/Scripts/python.exe --require-hashes --only-binary :al
 ## Изолированная инфраструктура и артефакты
 
 - PostgreSQL 18 binaries: `C:\Program Files\PostgreSQL\18\bin`.
-- Только тестовый кластер: `C:\Users\HP\Desktop\DevChat-pqs02\.pqs-test\pgdata`.
+- Только тестовый кластер: `<workspace-parent>/DevChat-pqs02\.pqs-test\pgdata`.
 - Повторная elevated status-проверка при handoff: RUNNING, PID 6288, bind 127.0.0.1, port 55432. Обычный sandbox ошибочно сообщал no server running из-за доступа; доверять elevated status. PID может измениться.
 - Синтетические DB/user и тестовый пароль определены в `backend/config/test_settings.py`; реальные credentials не используются. База `pqs02_synthetic`, Django test DB `test_pqs02_synthetic`.
 - Кластер оставлен работающим для продолжения; не трогать другие postgres процессы. Без удаления данных можно остановить ТОЛЬКО его:
 
 ```powershell
-& 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe' -D 'C:\Users\HP\Desktop\DevChat-pqs02\.pqs-test\pgdata' -m fast -w stop
+& 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe' -D '<workspace-parent>/DevChat-pqs02\.pqs-test\pgdata' -m fast -w stop
 ```
 - WSL Ubuntu: пакеты redis-server/redis-tools/libjemalloc2/liblzf1 скачаны apt-get download и распакованы dpkg-deb -x в `/tmp/devchat-pqs02/root`, без установки системной службы. Redis 8.0.5-1. `ldd` требует liblzf из распакованного дерева.
 - Redis НЕ запускался; integration profile НЕ прогонялся. Будущий запуск с `LD_LIBRARY_PATH=/tmp/devchat-pqs02/root/usr/lib/x86_64-linux-gnu`, loopback port 56379, persistence disabled, отдельные pid/log файлы. Проверить localhost forwarding из Windows, затем PQS_TEST_REDIS=1 использует DB14 cache и DB15 channels. Не открывать порт публично, не использовать общий Redis.
@@ -252,3 +256,50 @@ scripts/check_production.py
 Финальная проверка сохранности исходного DevChat:85/85 SHA-256, точный status и HEAD совпали со snapshot. Security worktree перед этим итоговым обновлением чист. Тестовый PostgreSQL остановлен (pg_ctl no server running — ожидаемый exit1), Redis supervisor завершён0; данные не удалены. Два runtime additions — channels-redis/redis; новых frontend libraries нет, Glisse/themes сохранены и проверены только в isolated overlay, не присвоены security commit.
 
 Не продолжать аудит/реализацию без нового задания. Остатки находятся за границами закрытого code gate: review PR, отдельная интеграция пользовательского dirty кода, реальные browser/device и deployment проверки из checklist. Никакого E2EE/PQC, merge или release не выполнено. Подробный отчёт: docs/security/pqs-02-hardening-review.md.
+
+
+## 2026-12-05 Final integration - Stage 1
+
+Source dev HEAD a1c3ea0d3aaa3517829c142f713f87485f50d1c7, 20 modified +6 untracked. PR #2 open/mergeable, security HEAD c9d139d8c451ad6b05729dba7023130e8a628ad8. Push run47414297475 and PR run47414306392 each 5/5 success, verified live. dev/main branch API protected=false; protection endpoints403 (connector permission). No remote settings changed.
+
+Local integration branch integration/pqs-02-final-20261205 created from security HEAD without commits/staging/merge. Worktree: <local-temp>/DevChat-pqs02-final-20261205
+
+85 source file SHA-256 snapshot and 26 changed/new file backups stored only in integration .pqs-test/. Three-way conflicts resolved preserving exact discovery, privacy, user tests, Glisse and themes; security invite digest/expiry and safe logging retained. UI app files copied unchanged. CI pull_request now targets dev and main; push includes integration branch. Tests/audits pending, no acceptance claim yet. Original source application files untouched.
+
+
+## 2026-12-05 Final integration - Stage 2
+
+Targeted review completed: security-only PR2 still lists active users in public_profiles; do not deploy PR2 alone. Integration keeps username__iexact, <=2 ambiguous detection, auth and account/IP limits, owner/shared-conversation profile/avatar gates and discovery grant on new conversations. Existing message HTTP/WS behavior retained. Invite available()/digest enforced both before and within transaction; additive 0004 is the only new migration. WS fresh session authorization, revocation serialization, timer and bounded cleanup retained. No new schema/design/crypto work. Legacy plaintext invites and concurrent case-equivalent registration race remain documented limitations.
+
+Local lock check34 versions and synthetic production deploy check PASS. Live OSV/PyPI/hash audit PASS:36 Python entries/396 npm versions, zero findings. Fresh npm ci completed343 packages. Full Redis/PostgreSQL suite and frontend gates running. Added three integration privacy regressions (directory query variants, grant/profile separation and expiry, shared IP limit), pending targeted run. CI now targets main PR and rejects tracked root AGENTS.md there; five existing check names preserved.
+
+
+## 2026-12-05 Final integration - Stage 3
+
+Fresh npm ci PASS; frontend8/8, lint PASS, Next16.4.6 build PASS, npm audit0. Initial sandbox build could not fetch existing Google Fonts; network-enabled retry PASS with unchanged UI. npm ls exits0 with Glisse1.0.1/React19.3.0; optional sharp-wasm32/emnapi are reported extraneous, no invalid direct dependencies. Python uv pip check34 packages and exact lock check PASS. Actionlint1.7.12 and git diff --check PASS. Source preservation85/85 SHA-256 PASS before TASK update. Six unchanged frontend files had checkout-only CRLF differences; copied original bytes, all frontend app/tests files now byte-identical to source. Synthetic PG first startup omitted historical CLI port; corrected to explicit127.0.0.1:55432. Redis56379 PONG. Full backend still running; additional privacy suite pending.
+
+
+## 2026-12-05 Final integration - Stage 4
+
+Full Redis/PostgreSQL75/75 PASS(189.297s), plus separate3/3 new privacy tests PASS(1.995s). Synthetic migration plan PASS; migrate --check exit1 on deliberately unmigrated synthetic base (expected, not applied-state PASS). No real DB accessed/migrated. Integration review report, README/threat-model/review/TASK updated; original TASK only appended. Five required check names and serial merge/deployment fence documented. No commits/staging/push/PR/merge. Next: stop only dedicated synthetic services, final preservation/diff checks.
+
+
+## 2026-12-05 Final integration - Stage 5 COMPLETE (local)
+
+Локальные gates завершены:75 backend +3 отдельные privacy checks,8 frontend, lint/build/audits/locks/deploy/drift/actionlint/diff PASS. PG55432 и Redis56379 корректно остановлены, данные сохранены. Source84/84 остальных файла unchanged; оригинальный TASK сохранён целиком и дополнен. UI23/23 byte-identical. Manifest/lock после install/build/audit не изменены. Original HEAD a1c3ea0, integration HEAD c9d139d, index обоих пуст. Security worktree/PR2 не редактировались; финальный PR refresh open/merged=false/mergeable=true.
+
+Работа integration находится UNSTAGED/UNTRACKED на integration/pqs-02-final-20261205 в <local-temp>/DevChat-pqs02-final-20261205. Сохранить до очистки Temp. Итоговый report/список файлов/5 required checks/порядок merge: docs/security/pqs-02-final-integration.md в этом worktree. В исходнике обновлены только TASK.md и этот handoff.md. Новых dependencies относительно security HEAD нет.
+
+Остатки: developer review/commit/push/integration PR5 remote checks, branch protection, отдельное разрешение на merge, browser/device/real deployment. PR2 отдельно содержит directory — нельзя развёртывать промежуточный dev. Main не трогали. Никаких staging/commit/push/merge/release/E2EE/PQC, реальной DB migration не выполнялось.
+
+
+## 2026-12-05 Atomic Integration — подготовка публикации
+
+Пользователь явно разрешил staging/commit/push интеграционных изменений и update существующего PR #2; это разовое разрешение заменяет запрет этих действий в AGENTS для текущей задачи. Merge/release/main/E2EE запрещены. Worktree перенесён из Temp в постоянный соседний DevChat-integration-pqs02; исходный dirty DevChat не переключался. Проверено source84/84 unchanged + TASK append и UI23/23 byte-identical; accepted application files не менялись. Локальные gates не повторялись. Создан локальный .pqs-test/atomic-before.json с inventory/status; он не публикуется.
+
+Remote feature HEAD и local parent c9d139d8c451ad6b05729dba7023130e8a628ad8; dev a1c3ea0d3aaa3517829c142f713f87485f50d1c7, main ca8324899d0f4ff9b3a2e2ff6adb29729b634b70. Новый integration commit — прямой descendant security HEAD; push только обычный fast-forward HEAD:feature/pqs-02-security-hardening. Один PR #2 → dev содержит hardening+Glisse/themes+exact discovery+privacy. Старый двухэтапный merge plan заменён атомарным. Инструкция branch protection: docs/security/dev-branch-protection.md; remote settings не меняются.
+
+Точный опубликованный SHA и состояние всех5 remote jobs: https://github.com/count-rzy/DevChat/pull/2/checks. На момент подготовки коммита они ещё не запускались; после push проверить SHA и полный pull_request run. Итог после CI сохраняется в handoff исходного checkout и локальном evidence; не выдавать прежний security-only CI за интеграционный PASS.
+
+
+Atomic publication note: staged whitespace check выявил пустую последнюю строку в двух ранее untracked файлах theme.mjs/theme.test.mjs. Удалены только лишние EOF newline в integration, исходник сохранён. Содержимое JS без trailing whitespace совпадает с accepted files; повторный runtime gate не требуется.

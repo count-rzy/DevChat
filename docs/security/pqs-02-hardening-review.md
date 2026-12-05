@@ -1,3 +1,7 @@
+> **Atomic update 2026-12-05:** пользователь разрешил integration commit и обычный fast-forward push в существующий PR #2. Теперь PR объединяет security, Glisse/themes, exact discovery и privacy; старые записи о security-only PR/двух merge ниже исторические. [Atomic integration review](pqs-02-final-integration.md). Merge запрещён.
+
+> **Update 2026-12-05:** final integration review and local gates completed in a separate unstaged integration branch. Security-only PR2 retains a directory and must not be deployed alone. Current results and safe merge order: [Final integration](pqs-02-final-integration.md). Earlier evidence below is historical.
+
 # PQS-02 hardening review — 04.12.2026
 
 Статус: **LOCAL ACCEPTANCE GATE PASS**. Публикация разрешена пользователем только после этого gate; Remote CI опубликованного code commit прошёл все jobs; ссылки ниже. Merge/release запрещены. База a1c3ea0d3aaa3517829c142f713f87485f50d1c7, isolated DevChat-pqs02, feature/pqs-02-security-hardening. Исходный DevChat/dev с20 modified +6 untracked пользовательских файлов не редактируется. История/точка продолжения: [handoff](../../handoff.md).

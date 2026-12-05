@@ -10,6 +10,7 @@ from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
 from django.db import IntegrityError, transaction
 from django.db.models import Q
+from django.core.cache import cache
 from django.http import FileResponse, Http404, JsonResponse
 from django.middleware.csrf import get_token
 from django.shortcuts import render
@@ -20,6 +21,9 @@ from PIL import Image, UnidentifiedImageError
 from .models import InviteCode, UserProfile, invite_digest
 from .serializers import LoginSerializer, ProfileUpdateSerializer, RegisterSerializer
 from .throttling import (
+    discovery_grant_key,
+    discovery_ip_identity,
+    discovery_user_identity,
     login_ip_identity,
     login_user_identity,
     rate_limit,
@@ -34,6 +38,7 @@ ALLOWED_AVATAR_FORMATS = {"JPEG", "PNG", "WEBP"}
 
 def _shares_conversation(viewer_id, other_id):
     from messaging.models import Conversation
+
     return Conversation.objects.filter(
         Q(member_one_id=viewer_id, member_two_id=other_id)
         | Q(member_one_id=other_id, member_two_id=viewer_id)
@@ -159,7 +164,7 @@ def register(request):
             status=400,
         )
     except IntegrityError:
-        if User.objects.filter(username=username).exists():
+        if User.objects.filter(username__iexact=username).exists():
             return JsonResponse(
                 {"username": ["This username is already taken."]},
                 status=400,
@@ -359,10 +364,34 @@ def public_profiles(request):
             {"detail": "Authentication credentials were not provided."},
             status=401,
         )
-    profiles = UserProfile.objects.filter(user__is_active=True).exclude(
-        user=request.user
-    ).select_related("user").order_by("user__username")
-    return JsonResponse({"users": [_public_profile(profile) for profile in profiles]})
+    return _limited_username_discovery(request)
+
+
+@rate_limit(scope="discovery-ip", limit=100, window=3600, identity=discovery_ip_identity)
+@rate_limit(scope="discovery-user", limit=20, window=60, identity=discovery_user_identity)
+def _limited_username_discovery(request):
+    username = request.GET.get("username", "").strip()
+    if not username or len(username) > 150:
+        return JsonResponse({"user": None})
+
+    # Django's default username constraint is case-sensitive on PostgreSQL.
+    # Fail closed when older data contains case-equivalent account names.
+    matches = list(User.objects.filter(
+        username__iexact=username, is_active=True,
+    ).select_related("profile")[:2])
+    if len(matches) != 1:
+        return JsonResponse({"user": None})
+
+    matched = matches[0]
+    if matched.pk == request.user.pk:
+        return JsonResponse({"user": None})
+    cache.set(discovery_grant_key(request.user.pk, matched.pk), True, timeout=300)
+    profile = getattr(matched, "profile", None)
+    return JsonResponse({"user": {
+        "id": matched.pk,
+        "username": matched.username,
+        "display_name": (profile.display_name if profile else "") or matched.username,
+    }})
 
 
 @require_GET

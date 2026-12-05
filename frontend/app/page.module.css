@@ -1,13 +1,6 @@
 
 .app {
-  --bg: #0c0e13;
-  --panel: #11141b;
-  --surface: #171b24;
-  --surface-hover: #1d2330;
-  --border: #252a36;
-  --text: #e6eaf2;
-  --muted: #777f91;
-  --accent: #8198f8;
+  position: relative;
   display: flex;
   width: 100%;
   height: 100dvh;
@@ -17,13 +10,26 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.glassBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 16%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 32%),
+    radial-gradient(circle at 78% 76%, color-mix(in srgb, var(--accent-secondary) 13%, transparent), transparent 36%),
+    linear-gradient(145deg, var(--bg), var(--panel));
+}
+
 .sidebar {
+  position: relative;
   display: flex;
   flex: 0 0 340px;
   flex-direction: column;
   min-width: 0;
-  background: var(--panel);
+  background: var(--glass);
   border-right: 1px solid var(--border);
+  box-shadow: inset -1px 0 var(--glass-line), 18px 0 55px var(--shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.25);
 }
 
 .sidebarHeader,
@@ -355,18 +361,19 @@
 }
 
 .conversation {
+  position: relative;
   display: flex;
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse at 55% 45%, #151a251c, transparent 55%),
-    var(--bg);
+  background: var(--glass-soft);
 }
 
 .conversationHeader {
   gap: 13px;
-  background: #10131a;
+  background: var(--glass);
+  box-shadow: inset 0 -1px var(--glass-line);
+  backdrop-filter: blur(var(--glass-blur));
 }
 
 .contactInfo {
@@ -632,10 +639,11 @@
   gap: 11px;
   margin: 0 clamp(14px, 5vw, 72px);
   padding: 9px 10px;
-  border: 1px solid #2a3040;
+  border: 1px solid var(--glass-line);
   border-radius: 15px;
-  background: #141821;
-  box-shadow: 0 8px 35px #00000012;
+  background: var(--glass);
+  box-shadow: 0 8px 35px var(--shadow), inset 0 1px var(--glass-line);
+  backdrop-filter: blur(var(--glass-blur));
 }
 
 .attachButton {
@@ -695,12 +703,20 @@
 .emptyState img { object-fit: contain; opacity: .88; }
 .emptyState h1 { max-width: 430px; margin: 0; color: #aab4c3; font-size: 17px; font-weight: 500; line-height: 1.5; }
 .emptyAction, .saveButton { min-height: 42px; padding: 0 17px; border: 0; border-radius: 10px; background: #8198f8; color: #10162c; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; }
-.modalBackdrop { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 20px; background: #05070bd9; backdrop-filter: blur(8px); }
-.modal { display: flex; width: min(100%, 470px); max-height: min(680px, 86dvh); flex-direction: column; padding: 22px; border: 1px solid #ffffff18; border-radius: 18px; background: #141922; color: var(--text); box-shadow: 0 25px 90px #0009; }
+.modalBackdrop { position: fixed; z-index: 5; inset: 0; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(var(--glass-blur)); }
+.modal { display: flex; width: min(100%, 470px); max-height: min(680px, 86dvh); flex-direction: column; padding: 22px; border: 1px solid var(--glass-line); border-radius: 22px; background: var(--glass); color: var(--text); box-shadow: 0 25px 90px var(--shadow), inset 0 1px var(--glass-line); backdrop-filter: blur(var(--glass-blur)); }
+.glisseModal { width: min(100%, 470px); color: var(--text); }
 .modalHeader { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 18px; }
 .modalHeader h2 { margin: 0; font-size: 20px; letter-spacing: -.4px; }
 .modalEyebrow { margin: 0 0 5px; color: #8298f5; font-size: 10px; font-weight: 750; letter-spacing: 1.2px; text-transform: uppercase; }
 .modalSearch { height: 42px; flex: 0 0 auto; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; outline: 0; background: #0d1016; color: var(--text); font: inherit; font-size: 13px; }
+.discoveryForm { display: grid; gap: 8px; }
+.discoveryForm label { color: var(--muted); font-size: 12px; font-weight: 650; }
+.discoveryControls { display: flex; gap: 8px; }
+.discoveryControls .modalSearch { min-width: 0; flex: 1; }
+.discoveryControls .saveButton { flex: 0 0 auto; }
+.discoveryControls .saveButton:disabled { cursor: not-allowed; opacity: .55; }
+@media (max-width: 390px) { .discoveryControls { flex-wrap: wrap; } .discoveryControls .modalSearch { flex-basis: 100%; } }
 .modalSearch:focus, .profileForm input:focus, .profileForm textarea:focus, .profileForm select:focus { border-color: #8198f8; box-shadow: 0 0 0 3px #8198f824; }
 .userChoices { min-height: 90px; overflow-y: auto; margin: 12px -5px -5px; padding: 0 5px; }
 .userChoice { display: flex; width: 100%; align-items: center; gap: 12px; padding: 11px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
@@ -723,6 +739,49 @@
 .modalActions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 3px; }
 .cancelButton { min-height: 42px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: #c1cada; font: inherit; font-size: 12px; cursor: pointer; }
 .saveButton:disabled { opacity: .6; cursor: wait; }
+
+/* Shared glass material and readable message surfaces for both palettes. */
+.authLoading { background: var(--bg); color: var(--text); }
+.authLoading button, .searchBox, .modalSearch, .profileForm input, .profileForm textarea, .profileForm select { background: var(--field); color: var(--text); border-color: var(--border); }
+.searchBox { box-shadow: inset 0 1px var(--glass-line); }
+.iconButton, .attachButton, .searchBox input::placeholder, .composer input::placeholder,
+.sectionLabel, .sectionLabel span, .chatTime, .lastMessage, .profileInfo span,
+.contactInfo > span, .emptyConversation, .dayDivider, .messageTime, .composerHint,
+.encryptionNote { color: var(--muted); }
+.chatName, .messageBubble p { color: var(--text); }
+.chatItem:hover, .userChoice:hover { background: var(--surface-hover); }
+.activeChat, .activeChat:hover { border-color: var(--glass-line); background: var(--surface); box-shadow: inset 0 1px var(--glass-line); }
+.unreadBadge, .sendButton, .emptyAction, .saveButton { background: var(--accent-fill); color: var(--accent-on); }
+.sendButton:hover { background: color-mix(in srgb, var(--accent) 82%, white); }
+.messageBubble { border-color: var(--border); background: var(--incoming); box-shadow: 0 5px 18px var(--shadow); }
+.myMessage { border-color: var(--glass-line); background: var(--outgoing); }
+.replyPreview, .composerContext { background: var(--glass-soft); color: var(--muted); border-left-color: var(--accent); }
+.reactionList button { border-color: var(--glass-line); background: var(--glass-soft); color: var(--text); }
+.reactionList button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--text); }
+.messageActionsToolbar, .messagePopover { border-color: var(--glass-line); background: var(--glass); box-shadow: 0 10px 28px var(--shadow); backdrop-filter: blur(var(--glass-blur)); }
+.messageActionsToolbar button, .messagePopover button, .composerContext button { color: var(--text); }
+.messageActionsToolbar button:hover, .messagePopover button:hover { background: var(--surface-hover); color: var(--text); }
+.loadOlder, .avatarUploadButton, .removeAvatarButton, .cancelButton { border-color: var(--border); background: var(--glass); color: var(--text); }
+.profileForm > label { color: var(--text); }
+.modalEyebrow, .choiceArrow, .brandAccent, .composerContext strong { color: var(--accent); }
+.messageReadStatusRead, .checkmark { color: var(--accent); }
+.dayDivider span { border-color: var(--border); background: var(--glass-soft); }
+.dayDivider::before, .dayDivider::after { background: var(--border); }
+.modalSearch:focus-visible, .profileForm input:focus-visible, .profileForm textarea:focus-visible,
+.profileForm select:focus-visible, .chatItem:focus-visible, .userChoice:focus-visible,
+.iconButton:focus-visible, .sendButton:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+:global(html[data-glass-intensity="reduced"]) .sidebar,
+:global(html[data-glass-intensity="reduced"]) .conversationHeader,
+:global(html[data-glass-intensity="reduced"]) .composer,
+:global(html[data-glass-intensity="reduced"]) .modal,
+:global(html[data-glass-intensity="reduced"]) .modalBackdrop,
+:global(html[data-glass-intensity="reduced"]) .messageActionsToolbar,
+:global(html[data-glass-intensity="reduced"]) .messagePopover { backdrop-filter: none; }
+
+@supports not (backdrop-filter: blur(1px)) {
+  .sidebar, .conversationHeader, .composer, .modal, .messageActionsToolbar, .messagePopover { background: var(--panel); }
+}
 
 @media (max-width: 720px) {
   .sidebar {

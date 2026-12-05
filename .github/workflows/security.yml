@@ -1,9 +1,9 @@
 name: Security acceptance
 on:
   pull_request:
-    branches: [dev]
+    branches: [dev, main]
   push:
-    branches: [dev, feature/pqs-02-security-hardening]
+    branches: [dev, feature/pqs-02-security-hardening, integration/pqs-02-final-20261205]
 permissions:
   contents: read
 concurrency:
@@ -79,6 +79,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24.14.1'
+      - name: Exclude agent instructions from main
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: |
+          if [ -n "$(git -C .. ls-files -- AGENTS.md '**/AGENTS.md')" ]; then
+            echo "::error::Exclude AGENTS.md on the release branch; preserve it on dev."
+            exit 1
+          fi
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run lint

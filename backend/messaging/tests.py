@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from asgiref.sync import async_to_sync, sync_to_async
 from django.contrib.auth.models import User
+from django.core.cache import cache
 from django.conf import settings
 from django.db import close_old_connections
 from django.test import Client, TestCase, TransactionTestCase
@@ -12,6 +13,7 @@ from django.utils import timezone
 from channels.testing import WebsocketCommunicator
 
 from config.asgi import application
+from accounts.throttling import discovery_grant_key
 
 from .models import Conversation, Message
 
@@ -41,12 +43,19 @@ class ConversationApiTests(TestCase):
         )
 
     def test_conversation_creation_is_private_and_idempotent_for_user_pair(self):
+        self.assertEqual(self.post_json(
+            "/api/conversations/", {"other_user_id": self.bob.pk},
+        ).status_code, 404)
+        self.assertEqual(self.client.get(
+            "/api/accounts/users/", {"username": "bob"},
+        ).json()["user"]["id"], self.bob.pk)
         first = self.post_json(
             "/api/conversations/",
             {"other_user_id": self.bob.pk},
         )
         second_client = Client()
         second_client.force_login(self.bob)
+        second_client.get("/api/accounts/users/", {"username": "alice"})
         second = self.post_json(
             "/api/conversations/",
             {"other_user_id": self.alice.pk},
@@ -335,6 +344,8 @@ class ConcurrentConversationCreationTests(TransactionTestCase):
     def test_concurrent_requests_create_only_one_conversation(self):
         alice = User.objects.create_user("alice", password="password")
         bob = User.objects.create_user("bob", password="password")
+        cache.set(discovery_grant_key(alice.pk, bob.pk), True, timeout=300)
+        cache.set(discovery_grant_key(bob.pk, alice.pk), True, timeout=300)
         barrier = Barrier(2)
 
         def create_conversation(user_id, other_user_id):

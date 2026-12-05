@@ -1,7 +1,97 @@
 
 :root {
   color-scheme: dark;
-  background: #0c0e13;
+  background: #080f1e;
+  --bg: #080f1e;
+  --panel: #111d32;
+  --surface: #1a2a43;
+  --surface-hover: #243752;
+  --border: #6985ae4d;
+  --text: #f1f5ff;
+  --muted: #a4b5ce;
+  --accent: #6aaeff;
+  --accent-fill: #6aaeff;
+  --accent-secondary: #55d6a0;
+  --accent-on: #081d36;
+  --glass: #172b49c9;
+  --glass-soft: #142741a8;
+  --glass-line: #b9d7ff42;
+  --field: #0e1d34e6;
+  --outgoing: #234a79;
+  --incoming: #1b2a43;
+  --shadow: #02081780;
+  --lg-fill: #6aaeff;
+  --lg-on: #55d6a0;
+  --lg-foreground: #f1f5ff;
+  --lg-glass: #a5c8fa25;
+  --lg-blur: 22px;
+  --lg-glass-dispersion: .7;
+  --lg-rim-shine: .7;
+  --glass-blur: 22px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  background: #edf3fa;
+  --bg: #edf3fa;
+  --panel: #dce7f3;
+  --surface: #ffffffcc;
+  --surface-hover: #d3e2f4;
+  --border: #607f9f4d;
+  --text: #162238;
+  --muted: #52637a;
+  --accent: #3478f6;
+  --accent-fill: #2869df;
+  --accent-secondary: #32a889;
+  --accent-on: #ffffff;
+  --glass: #ffffffc7;
+  --glass-soft: #f9fcffac;
+  --glass-line: #ffffffed;
+  --field: #f8fbffed;
+  --outgoing: #d4e4ff;
+  --incoming: #fff;
+  --shadow: #415e8030;
+  --lg-fill: #2869df;
+  --lg-on: #32a889;
+  --lg-foreground: #162238;
+  --lg-glass: #ffffff8c;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    background: #edf3fa;
+    --bg: #edf3fa; --panel: #dce7f3; --surface: #ffffffcc;
+    --surface-hover: #d3e2f4; --border: #607f9f4d;
+    --text: #162238; --muted: #52637a; --accent: #3478f6; --accent-fill: #2869df;
+    --accent-secondary: #32a889; --accent-on: #ffffff; --glass: #ffffffc7;
+    --glass-soft: #f9fcffac; --glass-line: #ffffffed;
+    --field: #f8fbffed; --outgoing: #d4e4ff; --incoming: #fff;
+    --shadow: #415e8030; --lg-fill: #2869df;
+    --lg-on: #32a889; --lg-foreground: #162238;
+    --lg-glass: #ffffff8c;
+  }
+}
+
+:root[data-glass-intensity="balanced"] {
+  --glass-blur: 12px;
+  --lg-blur: 12px;
+  --lg-glass-dispersion: .3;
+}
+
+:root[data-glass-intensity="reduced"] {
+  --glass-blur: 0px;
+  --lg-blur: 0px;
+  --lg-glass-dispersion: 0;
+  --lg-press-stretch: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-blur: 0px; --glass: var(--panel); --glass-soft: var(--panel); }
 }
 
 * {

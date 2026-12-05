@@ -69,3 +69,48 @@ class InvitationMigrationTests(TransactionTestCase):
             self.assertFalse(invite.is_used)
         finally:
             MigrationExecutor(connection).migrate(target)
+
+
+class IntegrationDiscoveryPrivacyTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.viewer = User.objects.create_user("integration-viewer")
+        self.target = User.objects.create_user("integration-target")
+        self.client.force_login(self.viewer)
+
+    def tearDown(self):
+        cache.clear()
+
+    def test_directory_parameters_never_enable_listing(self):
+        for query in ({}, {"page": "1", "limit": "1000"},
+                      {"search": "integration"}, {"username__startswith": "integration"},
+                      {"username": "integration"}, {"username": "%"},
+                      {"username": "*"}, {"username": "x" * 151}):
+            with self.subTest(query=query):
+                response = self.client.get("/api/accounts/users/", query)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json(), {"user": None})
+                self.assertEqual(response["Cache-Control"], "private, no-store")
+
+    def test_lookup_grant_does_not_reveal_profile_and_expiry_denies_creation(self):
+        from accounts.throttling import discovery_grant_key
+        response = self.client.get("/api/accounts/users/", {"username": self.target.username})
+        self.assertEqual(set(response.json()["user"]), {"id", "username", "display_name"})
+        for suffix in ("", "avatar/"):
+            self.assertEqual(self.client.get(f"/api/accounts/users/{self.target.pk}/{suffix}").status_code, 404)
+        # Simulate Redis expiry of the five-minute grant without sleeping.
+        cache.delete(discovery_grant_key(self.viewer.pk, self.target.pk))
+        response = self.client.post("/api/conversations/", data=json.dumps({"other_user_id": self.target.pk}), content_type="application/json")
+        self.assertEqual(response.status_code, 404)
+
+    def test_ip_limit_is_shared_across_authenticated_accounts(self):
+        from django.test import Client
+        for index in range(5):
+            viewer = User.objects.create_user(f"ip-limit-viewer-{index}")
+            client = Client()
+            client.force_login(viewer)
+            for _ in range(20):
+                self.assertEqual(client.get("/api/accounts/users/", {"username": "missing"}, REMOTE_ADDR="192.0.2.86").status_code, 200)
+        limited = self.client.get("/api/accounts/users/", {"username": self.target.username}, REMOTE_ADDR="192.0.2.86")
+        self.assertEqual(limited.status_code, 429)
+        self.assertEqual(limited["Retry-After"], "3600")

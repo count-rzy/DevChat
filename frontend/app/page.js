@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { GlassButton, GlassSearchField } from "./lib/glass-controls";
+import { Modal } from "glisse";
+import { ThemeControls, useGlassIntensity } from "./lib/theme-controls";
 import styles from "./page.module.css";
 import { checkBackendHealth, getApiBaseUrl } from "./lib/api";
 import { useAuth } from "./lib/auth-context";
@@ -18,7 +21,7 @@ import {
   editMessage,
   getConversationWebSocketUrl,
   getConversations,
-  getEligibleUsers,
+  findUserByUsername,
   getMessages,
   markConversationRead,
   getMyProfile,
@@ -88,6 +91,43 @@ function MessageReadStatus({ isRead, savedLabel, readLabel }) {
   );
 }
 
+function GlassDialog({ title, eyebrow, closeLabel, onClose, children }) {
+  const intensity = useGlassIntensity();
+  const dialogRef = useRef(null);
+  useEffect(() => {
+    if (intensity === "full") return;
+    const previousFocus = document.activeElement;
+    const target = dialogRef.current?.querySelector("#username-discovery") || dialogRef.current?.querySelector("button");
+    target?.focus();
+    return () => previousFocus?.focus?.();
+  }, [intensity]);
+  function handleDialogKeyDown(event) {
+    if (event.key === "Escape") {
+      onClose();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const controls = [...event.currentTarget.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]")];
+    if (!controls.length) return;
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+  if (intensity === "full") {
+    return <Modal open title={title} closeButton onOpenChange={(open) => { if (!open) onClose(); }} className={styles.glisseModal}>
+      <p className={styles.modalEyebrow}>{eyebrow}</p>
+      {children}
+    </Modal>;
+  }
+  return <div className={styles.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <section ref={dialogRef} className={styles.modal} role="dialog" aria-modal="true" aria-label={title} onKeyDown={handleDialogKeyDown}>
+      <header className={styles.modalHeader}><div><p className={styles.modalEyebrow}>{eyebrow}</p><h2>{title}</h2></div><button className={styles.iconButton} onClick={onClose} aria-label={closeLabel}>×</button></header>
+      {children}
+    </section>
+  </div>;
+}
+
 export default function Home() {
   const router = useRouter();
   const { user, status, signOut, refreshUser, clearSession } = useAuth();
@@ -98,7 +138,8 @@ export default function Home() {
   );
   const t = translations[language];
   const [conversations, setConversations] = useState([]);
-  const [eligibleUsers, setEligibleUsers] = useState([]);
+  const [discoveredUser, setDiscoveredUser] = useState(null);
+  const [discoveryStatus, setDiscoveryStatus] = useState("idle");
   const [profile, setProfile] = useState(null);
   const [activeConversationId, setActiveConversationId] = useState(null);
   const [loadedConversationId, setLoadedConversationId] = useState(null);
@@ -130,6 +171,7 @@ export default function Home() {
   const composerRef = useRef(null);
   const typingStopTimerRef = useRef(null);
   const partnerTypingTimerRef = useRef(null);
+  const discoveryRequestRef = useRef(0);
 
   const handleUnauthorized = useCallback((requestError) => {
     if (requestError.status !== 401) return false;
@@ -162,11 +204,10 @@ export default function Home() {
     let active = true;
     if (status !== "authenticated") return () => { active = false; };
 
-    Promise.all([getConversations(), getEligibleUsers(), getMyProfile()])
-      .then(([nextConversations, users, nextProfile]) => {
+    Promise.all([getConversations(), getMyProfile()])
+      .then(([nextConversations, nextProfile]) => {
         if (!active) return;
         setConversations(nextConversations);
-        setEligibleUsers(users);
         setProfile(nextProfile);
         setActiveConversationId((current) => current ?? nextConversations[0]?.id ?? null);
 
@@ -403,10 +444,42 @@ export default function Home() {
     const name = conversation.other_user.display_name || conversation.other_user.username;
     return name.toLocaleLowerCase().includes(search.toLocaleLowerCase());
   });
-  const filteredUsers = eligibleUsers.filter((eligibleUser) => {
-    const name = eligibleUser.display_name || eligibleUser.username;
-    return name.toLocaleLowerCase().includes(contactSearch.toLocaleLowerCase());
-  });
+
+  function changeContactSearch(value) {
+    discoveryRequestRef.current += 1;
+    setContactSearch(value);
+    setDiscoveredUser(null);
+    setDiscoveryStatus("idle");
+  }
+
+  function closeDiscovery() {
+    changeContactSearch("");
+    setNewConversationOpen(false);
+  }
+
+  async function submitContactSearch(event) {
+    event.preventDefault();
+    const username = contactSearch.trim();
+    if (!username) {
+      setDiscoveredUser(null);
+      setDiscoveryStatus("idle");
+      return;
+    }
+    const requestId = ++discoveryRequestRef.current;
+    setDiscoveredUser(null);
+    setDiscoveryStatus("loading");
+    try {
+      const found = await findUserByUsername(username);
+      if (requestId !== discoveryRequestRef.current) return;
+      setDiscoveredUser(found);
+      setDiscoveryStatus(found ? "found" : "missing");
+    } catch (requestError) {
+      if (requestId !== discoveryRequestRef.current) return;
+      if (!handleUnauthorized(requestError)) {
+        setDiscoveryStatus(requestError.status === 429 ? "limited" : "error");
+      }
+    }
+  }
 
   const changeLanguage = useCallback(async (nextLanguage) => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
@@ -431,8 +504,7 @@ export default function Home() {
       setActiveConversationId(conversation.id);
       setReplyTarget(null);
       setEditingMessageId(null);
-      setNewConversationOpen(false);
-      setContactSearch("");
+      closeDiscovery();
     } catch (requestError) {
       if (!handleUnauthorized(requestError)) setError(t.loadFailed);
     }
@@ -655,6 +727,7 @@ export default function Home() {
 
   return (
     <main className={styles.app}>
+      <div className={styles.glassBackdrop} data-glisse-backdrop="" aria-hidden="true" />
       <aside className={styles.sidebar} aria-label={t.messages}>
         <header className={styles.sidebarHeader}>
           <div className={styles.brand}>
@@ -875,22 +948,27 @@ export default function Home() {
       </section>
 
       {newConversationOpen && (
-        <div className={styles.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setNewConversationOpen(false); }}>
-          <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="new-conversation-title">
-            <header className={styles.modalHeader}><div><p className={styles.modalEyebrow}>{t.findPeople}</p><h2 id="new-conversation-title">{t.newConversation}</h2></div><button className={styles.iconButton} onClick={() => setNewConversationOpen(false)} aria-label={t.cancel}>×</button></header>
-            <input className={styles.modalSearch} value={contactSearch} onChange={(event) => setContactSearch(event.target.value)} placeholder={t.findPeople} aria-label={t.findPeople} autoFocus />
-            <div className={styles.userChoices}>
-              {filteredUsers.map((eligibleUser) => <button key={eligibleUser.id} className={styles.userChoice} onClick={() => startConversation(eligibleUser)}><Avatar name={eligibleUser.display_name || eligibleUser.username} url={eligibleUser.avatar_url} /><span><strong>{eligibleUser.display_name || eligibleUser.username}</strong><small>@{eligibleUser.username}</small></span><span className={styles.choiceArrow}>›</span></button>)}
-              {filteredUsers.length === 0 && <p className={styles.emptySearch}>{eligibleUsers.length ? t.noResults : t.noUsers}</p>}
+        <GlassDialog title={t.newConversation} eyebrow={t.findPeople} closeLabel={t.cancel} onClose={closeDiscovery}>
+            <form className={styles.discoveryForm} onSubmit={submitContactSearch} role="search">
+              <label htmlFor="username-discovery">{t.exactUsernameLabel}</label>
+              <div className={styles.discoveryControls}>
+                <GlassSearchField id="username-discovery" className={styles.modalSearch} value={contactSearch} onValueChange={changeContactSearch} placeholder={t.exactUsernamePlaceholder} autoComplete="off" maxLength={150} autoFocus />
+                <GlassButton type="submit" variant="filled" className={styles.saveButton} loading={discoveryStatus === "loading"} disabled={!contactSearch.trim()}>{t.searchUsername}</GlassButton>
+              </div>
+            </form>
+            <div className={styles.userChoices} aria-live="polite">
+              {discoveryStatus === "idle" && <p className={styles.emptySearch}>{t.searchUsernameHint}</p>}
+              {discoveryStatus === "loading" && <p className={styles.emptySearch}>{t.searchingUsername}</p>}
+              {discoveryStatus === "missing" && <p className={styles.emptySearch}>{t.usernameNotFound}</p>}
+              {discoveryStatus === "error" && <p className={styles.emptySearch} role="alert">{t.usernameSearchError}</p>}
+              {discoveryStatus === "limited" && <p className={styles.emptySearch} role="alert">{t.usernameSearchLimited}</p>}
+              {discoveryStatus === "found" && discoveredUser && <button className={styles.userChoice} aria-label={`${t.startConversation}: ${discoveredUser.username}`} onClick={() => startConversation(discoveredUser)}><Avatar name={discoveredUser.display_name || discoveredUser.username} /><span><strong>{discoveredUser.display_name || discoveredUser.username}</strong><small>@{discoveredUser.username}</small></span><span className={styles.choiceArrow}>›</span></button>}
             </div>
-          </section>
-        </div>
+        </GlassDialog>
       )}
 
       {profileOpen && profileDraft && (
-        <div className={styles.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setProfileOpen(false); }}>
-          <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="profile-title">
-            <header className={styles.modalHeader}><div><p className={styles.modalEyebrow}>@{user?.username}</p><h2 id="profile-title">{t.profile}</h2></div><button className={styles.iconButton} onClick={() => setProfileOpen(false)} aria-label={t.cancel}>×</button></header>
+        <GlassDialog title={t.profile} eyebrow={`@${user?.username}`} closeLabel={t.cancel} onClose={() => setProfileOpen(false)}>
             <form className={styles.profileForm} onSubmit={submitProfile}>
               <div className={styles.avatarControls}>
                 <Avatar name={profileDraft.display_name || user?.username} url={profileDraft.avatar_url} className={styles.profilePreview} />
@@ -903,10 +981,10 @@ export default function Home() {
               <label>{t.displayName}<input maxLength={80} value={profileDraft.display_name || ""} onChange={(event) => setProfileDraft({ ...profileDraft, display_name: event.target.value })} /></label>
               <label>{t.description}<textarea maxLength={500} rows={4} value={profileDraft.description || ""} onChange={(event) => setProfileDraft({ ...profileDraft, description: event.target.value })} /></label>
               <label>{t.language}<select value={profileDraft.preferred_language || "en"} onChange={(event) => setProfileDraft({ ...profileDraft, preferred_language: event.target.value })}><option value="en">English</option><option value="ru">Русский</option></select></label>
+              <ThemeControls />
               <div className={styles.modalActions}><button type="button" className={styles.cancelButton} onClick={() => setProfileOpen(false)}>{t.cancel}</button><button className={styles.saveButton} disabled={savingProfile}>{savingProfile ? t.saving : t.save}</button></div>
             </form>
-          </section>
-        </div>
+        </GlassDialog>
       )}
     </main>
   );
