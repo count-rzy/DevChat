@@ -1,10 +1,13 @@
 .screen {
   position: relative;
   display: flex;
-  min-height: 100dvh;
+  height: 100dvh;
+  min-height: 0;
   flex-direction: column;
   align-items: center;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
   padding: 28px clamp(20px, 6vw, 84px) 20px;
   background:
     radial-gradient(ellipse at 27% 26%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 44%),
@@ -25,6 +28,7 @@
 }
 
 .topbar {
+  flex-shrink: 0;
   z-index: 1;
   display: flex;
   width: 100%;
@@ -98,10 +102,12 @@
 .visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
 @media (max-width: 480px) {
-  .screen { padding-top: 18px; padding-bottom: 14px; }
+  .screen { padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
   .card { margin: auto 0; padding: 27px 22px; }
   .topbar { align-items: stretch; flex-direction: column; gap: 14px; }
   .topbarControls { justify-content: space-between; max-width: none; }
+  .form input { font-size: 16px; min-height: 44px; }
+  .submit, .languagePicker select { min-height: 44px; }
 }
 
 @supports not (backdrop-filter: blur(1px)) { .card { background: var(--panel); } }

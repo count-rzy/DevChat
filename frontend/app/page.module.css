@@ -136,7 +136,7 @@
 }
 
 .searchBox input,
-.composer input {
+.composer textarea {
   min-width: 0;
   width: 100%;
   border: 0;
@@ -151,7 +151,7 @@
 }
 
 .searchBox input::placeholder,
-.composer input::placeholder {
+.composer textarea::placeholder {
   color: #697184;
 }
 
@@ -650,7 +650,7 @@
   font-size: 25px;
 }
 
-.composer input {
+.composer textarea {
   font-size: 13px;
 }
 
@@ -744,7 +744,7 @@
 .authLoading { background: var(--bg); color: var(--text); }
 .authLoading button, .searchBox, .modalSearch, .profileForm input, .profileForm textarea, .profileForm select { background: var(--field); color: var(--text); border-color: var(--border); }
 .searchBox { box-shadow: inset 0 1px var(--glass-line); }
-.iconButton, .attachButton, .searchBox input::placeholder, .composer input::placeholder,
+.iconButton, .attachButton, .searchBox input::placeholder, .composer textarea::placeholder,
 .sectionLabel, .sectionLabel span, .chatTime, .lastMessage, .profileInfo span,
 .contactInfo > span, .emptyConversation, .dayDivider, .messageTime, .composerHint,
 .encryptionNote { color: var(--muted); }
@@ -803,92 +803,6 @@
   }
 }
 
-@media (max-width: 520px) {
-  .sidebar {
-    flex-basis: 120px;
-    align-items: center;
-  }
-
-  .sidebarHeader {
-    min-height: 70px;
-    padding: 0 8px;
-    justify-content: center;
-  }
-
-  .brand {
-    gap: 0;
-  }
-
-  .brand > span,
-  .sidebarHeader > .iconButton:not(.newConversationButton),
-  .searchBox,
-  .sectionLabel,
-  .chatInfo,
-  .profileInfoButton,
-  .profileActions > .iconButton:not(.logoutButton) {
-    display: none;
-  }
-
-  .chatList {
-    width: 100%;
-    padding: 8px 6px;
-  }
-
-  .chatItem {
-    justify-content: space-between;
-    padding: 10px 0;
-  }
-
-  .avatar {
-    width: 42px;
-    height: 42px;
-  }
-
-  .profile {
-    justify-content: center;
-    width: 100%;
-    padding: 13px 0;
-  }
-
-  .profileActions {
-    gap: 0;
-  }
-
-  .languagePicker select {
-    height: 29px;
-    padding: 0 2px;
-    border-color: transparent;
-    background: var(--panel);
-  }
-
-  .profileAvatar {
-    width: 38px;
-    height: 38px;
-  }
-
-  .conversationHeader {
-    min-height: 70px;
-    padding: 0 13px;
-  }
-
-  .conversationHeader .avatar {
-    width: 39px;
-    height: 39px;
-  }
-
-  .headerActions {
-    gap: 0;
-  }
-
-  .headerActions .iconButton {
-    width: 30px;
-  }
-
-  .messageBubble {
-    max-width: 90%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .iconButton,
   .attachButton,
@@ -896,4 +810,62 @@
   .messageActionsToolbar {
     transition: none;
   }
+}
+
+.mobileBack, .mobileSettings, .touchActionsTrigger { display: none; }
+.connectionBanner { flex: 0 0 auto; margin: 0; padding: 8px 16px; background: var(--panel); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.latestButton { position: absolute; z-index: 5; right: 20px; bottom: 118px; max-width: calc(100% - 40px); min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 22px; background: var(--panel); color: var(--text); cursor: pointer; box-shadow: 0 4px 18px var(--shadow); }
+.chatList, .messages { min-height: 0; overscroll-behavior-y: contain; }
+.messages { overflow-anchor: none; }
+.sidebarHeader, .conversationHeader, .profile, .composer, .composerContext, .encryptionNote { flex-shrink: 0; }
+.contactInfo, .profileInfo, .chatTopLine { min-width: 0; }
+.contactInfo strong, .contactInfo > span, .profileInfo strong, .profileInfo > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.composer textarea { min-width: 0; width: 100%; min-height: 26px; max-height: 144px; resize: none; border: 0; outline: 0; padding: 2px 0; background: transparent; color: var(--text); font: inherit; line-height: 1.5; }
+.composer textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.messageBubble p { white-space: pre-wrap; }
+.replyPreview { min-width: 0; }
+.replyPreview strong { overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  .app { position: fixed; top: var(--chat-viewport-top, 0px); left: 0; height: var(--chat-viewport-height, 100dvh); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  .sidebar { flex: 1 1 100%; width: 100%; border-right: 0; box-shadow: none; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  .conversation { display: none; min-height: 0; padding-top: env(safe-area-inset-top); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .chatOpen .sidebar { display: none; }
+  .chatOpen .conversation { display: flex; }
+  .sidebarHeader, .conversationHeader { min-height: 64px; padding: 8px 12px; gap: 8px; }
+  .mobileBack, .mobileSettings { display: grid; }
+  .touchActionsTrigger { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px auto -6px -8px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; }
+  .touchActionsTrigger:focus-visible { outline: 2px solid var(--accent); }
+  .brand { font-size: 23px; }
+  .iconButton, .profileAvatar, .profileInfoButton, .languagePicker select, .sendButton { min-width: 44px; min-height: 44px; }
+  .searchBox { margin: 12px 14px 18px; height: 46px; flex-shrink: 0; }
+  .searchBox input, .composer textarea, .profileForm input, .profileForm textarea, .modalSearch { font-size: 16px; }
+  .sectionLabel { padding: 0 18px 10px; }
+  .chatList { padding: 0 8px; }
+  .chatItem { min-height: 80px; padding: 12px; gap: 12px; border-radius: 16px; }
+  .chatName { font-size: 15px; }
+  .lastMessage { font-size: 13px; }
+  .profile { padding: 10px 14px; gap: 10px; }
+  .profileInfo strong { font-size: 14px; }
+  .conversationHeader .avatar { width: 40px; height: 40px; flex-shrink: 0; }
+  .messages { padding: 22px 12px 16px; gap: 14px; }
+  .messageBubble { max-width: min(90%, 480px); min-width: 0; padding: 11px 12px 8px; }
+  .messageBubble p { font-size: 15px; }
+  .composer { margin: 0 10px; padding: 8px; gap: 8px; border-radius: 19px; }
+  .composerContext { margin: 0 12px 8px; }
+  .composerContext button { min-height: 44px; }
+  .composerHint, .encryptionNote { display: none; }
+  .messageActionsToolbar { display: none; position: static; width: fit-content; max-width: 100%; margin: 8px 0 0; opacity: 1; pointer-events: auto; transform: none; flex-wrap: wrap; }
+  .messageBubble.messageActionsVisible .messageActionsToolbar, .messageBubble:focus-within .messageActionsToolbar { display: flex; }
+  .messageActionsToolbar button, .messagePopover button, .reactionList button { min-width: 44px; min-height: 44px; }
+  .messagePopover { position: relative; top: auto; right: auto; left: auto; flex-wrap: wrap; max-width: 100%; margin-top: 8px; }
+  .messageRow:not(.myMessageRow) .messagePopover { left: auto; }
+  .messageBubble { -webkit-touch-callout: none; }
+  .messageBubble p { user-select: text; }
+  .latestButton { bottom: calc(84px + env(safe-area-inset-bottom)); right: 14px; }
+  .modal, .glisseModal { width: min(100%, 480px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 18px; }
+  .modalBackdrop { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+  .discoveryControls { flex-wrap: wrap; }
+  .discoveryControls > * { min-width: 0; max-width: 100%; }
+  .userChoice > span { min-width: 0; overflow-wrap: anywhere; }
 }

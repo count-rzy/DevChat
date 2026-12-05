@@ -155,3 +155,16 @@ English: design only; implementation selection BLOCKED. No E2EE/PWA/deployment/s
 - [ ] **2026-12-15:** recheck [official Next security announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026), read released advisories, select exact patched16.5.x, update lock/legal delta, run tests/lint/build/audit and request deployment review.16.5.0 is not that unreleased fix; no CVEs/affected range invented.
 
 [MAINT-01 review](docs/security/maint-01-next-upgrade.md). No E2EE/design/main/merge/release/user migration. English: maintenance preparation only; December15 patched release and user-DB migration remain separate gates.
+
+## MOB-01 — Mobile First Experience / 2026-12-06
+
+- [x] Full-screen mobile list/chat, Back/Forward/deep link, per-chat in-memory draft/history/scroll, accessible search/profile/settings; desktop preserved.
+- [x] Multiline composer, visual viewport/safe-area handling,44px touch targets, long press + accessible actions, no horizontal overflow, anchored pagination/incoming messages.
+- [x] Liquid Glass settings preserved; reduced-motion/transparency rendering and mobile effect costs addressed without runtime additions.
+- [x] Isolated real HTTP/WS browser gate:84/84 viewport/language/theme cases on Chromium151.0.7922.34, Firefox159.0 and WebKit27.2. Separate same-build targeted regressions on all3 engines PASS: touch actions, draft/scroll navigation, anchored pagination, peer realtime, offline gap61/no duplicates, resume auth/history and resized keyboard viewport; System/Full/Balanced/Reduced and Chromium reduced-transparency checks PASS. Local screenshots retained, pageErrors0.
+- [x] Frontend tests10/10, lint, production build, preservation/scope/UTF-8/secret/whitespace checks PASS. Backend check passed on synthetic configuration; no local full backend/audit rerun.
+- [ ] Physical Android/iOS keyboard, safe-area/edge Back, OS sleep/tab discard and real network handoff QA; owner branch protection remains deferred.
+
+English: drafts/history are memory-only; reload/tab discard loses them. No offline outbox, persistent plaintext cache, E2EE, Service Worker or push. Runtime details and evidence boundaries: [mobile-first architecture](docs/architecture/mobile-first.md). PR #5 was still open/unmerged when MOB-01 began; base is actual remote dev63982fb5. MAINT-02 user migration was already separately approved/applied in the previous task; MOB-01 does not migrate or mutate user data.
+
+Публикация разрешена после этого local gate: commit `feat: implement mobile-first messaging experience (MOB-01)`, feature push и PR→dev, без merge/main/release. Точный опубликованный SHA и5 remote job outcomes фиксируются в PR Checks и private final handoff после создания коммита, чтобы не приписывать результаты будущему SHA. [CI этой ветки](https://github.com/count-rzy/DevChat/actions?query=branch%3Afeature%2Fmob-01-mobile-first).

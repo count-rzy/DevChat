@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { GlassButton, GlassSearchField } from "./lib/glass-controls";
@@ -33,6 +33,18 @@ import {
 } from "./lib/chat";
 import { getMessageReadStatus } from "./lib/message-status.mjs";
 import { mergeMessage } from "./lib/messages.mjs";
+import { getCurrentUser } from "./lib/auth";
+import { conversationIdFromSearch, conversationUrl, nearHistoryBottom, reconnectDelay } from "./lib/mobile-chat.mjs";
+import { useChatViewport } from "./lib/use-chat-viewport";
+
+const subscribeNetwork = (callback) => {
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
+  return () => {
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
+  };
+};
 
 const REACTION_EMOJIS = ["\u{1F44D}", "\u2764\uFE0F", "\u{1F602}", "\u{1F62E}", "\u{1F622}"];
 const ACTION_ICONS = {
@@ -130,6 +142,8 @@ function GlassDialog({ title, eyebrow, closeLabel, onClose, children }) {
 
 export default function Home() {
   const router = useRouter();
+  const appRef = useChatViewport();
+  const networkOnline = useSyncExternalStore(subscribeNetwork, () => navigator.onLine, () => true);
   const { user, status, signOut, refreshUser, clearSession } = useAuth();
   const language = useSyncExternalStore(
     subscribeToLanguage,
@@ -153,6 +167,7 @@ export default function Home() {
   const [sending, setSending] = useState(false);
   const [newConversationOpen, setNewConversationOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [profileDraft, setProfileDraft] = useState(null);
   const [savingProfile, setSavingProfile] = useState(false);
   const [avatarBusy, setAvatarBusy] = useState(false);
@@ -172,6 +187,122 @@ export default function Home() {
   const typingStopTimerRef = useRef(null);
   const partnerTypingTimerRef = useRef(null);
   const discoveryRequestRef = useRef(0);
+  const messagesRef = useRef(null);
+  const listRef = useRef(null);
+  const conversationCacheRef = useRef(new Map());
+  const listScrollRef = useRef(0);
+  const historyPositionRef = useRef({ conversationId: null, pinned: true });
+  const prependPositionRef = useRef(null);
+  const currentConversationRef = useRef(null);
+  const navigationInitializedRef = useRef(false);
+  const latestMessagesRef = useRef([]);
+  const longPressOriginRef = useRef(null);
+  const longPressCanceledRef = useRef(false);
+  const touchPressActiveRef = useRef(false);
+  const [historyAtBottom, setHistoryAtBottom] = useState(true);
+
+  useEffect(() => { latestMessagesRef.current = messages; }, [messages]);
+
+  useEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => { window.history.scrollRestoration = previous; };
+  }, []);
+
+  const selectConversation = useCallback((id, pushHistory = true) => {
+    window.clearTimeout(longPressTimerRef.current);
+    touchPressActiveRef.current = false;
+    if (activeConversationId) {
+      conversationCacheRef.current.set(activeConversationId, {
+        draft, messages, nextBefore, replyTarget, editingMessageId,
+        top: messagesRef.current?.scrollTop ?? 0,
+        pinned: messagesRef.current ? nearHistoryBottom(messagesRef.current) : true,
+      });
+    }
+    if (activeConversationId === null) listScrollRef.current = listRef.current?.scrollTop ?? 0;
+    const cached = conversationCacheRef.current.get(id);
+    currentConversationRef.current = id;
+    setActiveConversationId(id);
+    setDraft(cached?.draft || "");
+    setMessages(cached?.messages || []);
+    setNextBefore(cached?.nextBefore ?? null);
+    setLoadedConversationId(cached ? id : null);
+    historyPositionRef.current = { conversationId: null, pinned: cached?.pinned ?? true };
+    prependPositionRef.current = null;
+    setHistoryAtBottom(cached?.pinned ?? true);
+    setReplyTarget(cached?.replyTarget ?? null);
+    setEditingMessageId(cached?.editingMessageId ?? null);
+    setTouchActionsMessageId(null);
+    setReactionPickerMessageId(null);
+    setMoreMenuMessageId(null);
+    setPartnerTyping(false);
+    setError("");
+    if (pushHistory && conversationIdFromSearch(window.location.search) !== id) {
+      window.history.pushState({ devchatChat: true }, "", conversationUrl(id));
+    }
+    if (id === null) requestAnimationFrame(() => {
+      if (listRef.current) listRef.current.scrollTop = listScrollRef.current;
+    });
+  }, [activeConversationId, draft, messages, nextBefore, replyTarget, editingMessageId]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const requested = conversationIdFromSearch(window.location.search);
+      selectConversation(conversations.some((item) => item.id === requested) ? requested : null, false);
+      setSettingsOpen(false);
+      setProfileOpen(false);
+      setNewConversationOpen(false);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [selectConversation, conversations]);
+
+  function backToConversations() {
+    if (window.history.state?.devchatChat) {
+      selectConversation(null, false);
+      window.history.back();
+    }
+    else {
+      window.history.replaceState(null, "", conversationUrl(null));
+      selectConversation(null, false);
+    }
+  }
+
+  useLayoutEffect(() => {
+    const composer = composerRef.current;
+    if (composer) {
+      composer.style.height = "auto";
+      composer.style.height = `${Math.min(composer.scrollHeight, 144)}px`;
+    }
+    const element = messagesRef.current;
+    if (!element || loadedConversationId !== activeConversationId) return;
+    const position = historyPositionRef.current;
+    if (position.conversationId !== activeConversationId) {
+      const cached = conversationCacheRef.current.get(activeConversationId);
+      element.scrollTop = cached && !cached.pinned ? cached.top : element.scrollHeight;
+      position.conversationId = activeConversationId;
+    } else if (prependPositionRef.current) {
+      const previous = prependPositionRef.current;
+      element.scrollTop = previous.top + element.scrollHeight - previous.height;
+      prependPositionRef.current = null;
+    } else if (position.pinned && !touchPressActiveRef.current) element.scrollTop = element.scrollHeight;
+  }, [draft, messages, loadedConversationId, activeConversationId]);
+
+  function handleHistoryScroll(event) {
+    const pinned = nearHistoryBottom(event.currentTarget);
+    historyPositionRef.current.pinned = pinned;
+    setHistoryAtBottom(pinned);
+    window.clearTimeout(longPressTimerRef.current);
+    longPressCanceledRef.current = true;
+  }
+
+  function jumpToLatest() {
+    const element = messagesRef.current;
+    if (element) element.scrollTop = element.scrollHeight;
+    historyPositionRef.current.pinned = true;
+    setHistoryAtBottom(true);
+    if (activeConversationId && messages.at(-1)) markReadThrough(activeConversationId, messages.at(-1).id);
+  }
 
   const handleUnauthorized = useCallback((requestError) => {
     if (requestError.status !== 401) return false;
@@ -181,7 +312,7 @@ export default function Home() {
   }, [clearSession, router]);
 
   const markReadThrough = useCallback(async (conversationId, messageId) => {
-    if (document.visibilityState !== "visible") return;
+    if (document.visibilityState !== "visible" || !historyPositionRef.current.pinned) return;
     try {
       const updated = await markConversationRead(conversationId, messageId);
       setConversations((previous) => previous.map((conversation) => (
@@ -197,7 +328,10 @@ export default function Home() {
   }, [language]);
 
   useEffect(() => {
-    if (status === "anonymous") router.replace("/login");
+    if (status === "anonymous") {
+      const requested = conversationIdFromSearch(window.location.search);
+      router.replace(requested ? `/login?chat=${requested}` : "/login");
+    }
   }, [status, router]);
 
   useEffect(() => {
@@ -209,7 +343,14 @@ export default function Home() {
         if (!active) return;
         setConversations(nextConversations);
         setProfile(nextProfile);
-        setActiveConversationId((current) => current ?? nextConversations[0]?.id ?? null);
+        if (!navigationInitializedRef.current) {
+          navigationInitializedRef.current = true;
+          const requested = conversationIdFromSearch(window.location.search);
+          const initial = nextConversations.some((item) => item.id === requested)
+            ? requested : window.matchMedia("(max-width: 767px)").matches ? null : nextConversations[0]?.id ?? null;
+          currentConversationRef.current = initial;
+          setActiveConversationId(initial);
+        }
 
         const localLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
         if (!localLanguage && nextProfile.preferred_language) {
@@ -239,8 +380,9 @@ export default function Home() {
     getMessages(activeConversationId)
       .then((page) => {
         if (!active) return;
-        setMessages(page.messages);
-        setNextBefore(page.next_before);
+        const cached = conversationCacheRef.current.get(activeConversationId);
+        setMessages((previous) => page.messages.reduce(mergeMessage, previous));
+        setNextBefore(cached ? cached.nextBefore : page.next_before);
         setLoadedConversationId(activeConversationId);
         const newest = page.messages.at(-1);
         if (newest) markReadThrough(activeConversationId, newest.id);
@@ -266,13 +408,32 @@ export default function Home() {
     let reconnectTimer;
     let fallbackTimer;
     let heartbeatTimer;
-    let retryDelay = 1000;
+    let retryAttempt = 0;
+    let reconciling = false;
+    let reconcileAgain = false;
+    let resuming = false;
+    let resumeAgain = false;
+    const liveDuringSync = new Map();
+    let lastPong = Date.now();
     const reconcileHistory = async () => {
+      if (disposed || !navigator.onLine || document.visibilityState !== "visible") return;
+      if (reconciling) { reconcileAgain = true; return; }
+      reconciling = true;
+      liveDuringSync.clear();
       try {
-        const page = await getMessages(activeConversationId);
+        const oldestKnownId = latestMessagesRef.current[0]?.id;
+        let page = await getMessages(activeConversationId);
+        const recovered = [...page.messages];
+        // Recover gaps larger than one page, and refresh edits in loaded history.
+        while (!disposed && page.next_before && oldestKnownId && page.messages[0]?.id > oldestKnownId) {
+          page = await getMessages(activeConversationId, page.next_before);
+          recovered.push(...page.messages);
+        }
         if (disposed) return;
-        setMessages((previous) => page.messages.reduce(mergeMessage, previous));
-        const newestMessage = page.messages.at(-1);
+        const liveUpdates = [...liveDuringSync.values()];
+        setMessages((previous) => liveUpdates.reduce(mergeMessage, recovered.reduce(mergeMessage, previous)));
+        if (!oldestKnownId) setNextBefore(page.next_before);
+        const newestMessage = recovered.reduce((latest, item) => !latest || item.id > latest.id ? item : latest, null);
         if (newestMessage) await markReadThrough(activeConversationId, newestMessage.id);
         try {
           const latestConversations = await getConversations();
@@ -282,10 +443,17 @@ export default function Home() {
         }
       } catch (requestError) {
         if (!disposed && !handleUnauthorized(requestError)) setError(t.loadFailed);
+      } finally {
+        reconciling = false;
+        if (reconcileAgain) {
+          reconcileAgain = false;
+          await reconcileHistory();
+        }
       }
     };
 
     const receiveMessage = (message) => {
+      if (reconciling) liveDuringSync.set(message.id, message);
       setMessages((previous) => mergeMessage(previous, message));
       if (message.sender.id !== user?.id && !message.deleted_at) {
         markReadThrough(activeConversationId, message.id);
@@ -320,14 +488,14 @@ export default function Home() {
     };
 
     const connect = () => {
-      if (disposed) return;
+      if (disposed || !navigator.onLine || document.visibilityState !== "visible"
+        || (socket && socket.readyState < WebSocket.CLOSING)) return;
       let nextSocket;
       try {
         nextSocket = new WebSocket(getConversationWebSocketUrl(activeConversationId));
       } catch {
         setRealtimeStatus("reconnecting");
-        reconnectTimer = window.setTimeout(connect, retryDelay);
-        retryDelay = Math.min(retryDelay * 2, 30000);
+        reconnectTimer = window.setTimeout(connect, reconnectDelay(retryAttempt++));
         return;
       }
       socket = nextSocket;
@@ -335,10 +503,15 @@ export default function Home() {
 
       nextSocket.onopen = () => {
         if (disposed || socket !== nextSocket) return;
-        retryDelay = 1000;
+        retryAttempt = 0;
+        lastPong = Date.now();
         setRealtimeStatus("connected");
         reconcileHistory();
         heartbeatTimer = window.setInterval(() => {
+          if (Date.now() - lastPong > 65000) {
+            nextSocket.close();
+            return;
+          }
           if (nextSocket.readyState === WebSocket.OPEN) {
             nextSocket.send(JSON.stringify({ type: "ping" }));
           }
@@ -353,6 +526,7 @@ export default function Home() {
         } catch {
           return;
         }
+        if (payload.type === "pong") lastPong = Date.now();
         if ((payload.type === "message.created" || payload.type === "message.updated") && payload.message) {
           receiveMessage(payload.message);
         }
@@ -382,18 +556,59 @@ export default function Home() {
           return;
         }
         setRealtimeStatus("reconnecting");
-        reconnectTimer = window.setTimeout(connect, retryDelay);
-        retryDelay = Math.min(retryDelay * 2, 30000);
+        reconnectTimer = window.setTimeout(connect, reconnectDelay(retryAttempt++));
       };
 
       nextSocket.onerror = () => nextSocket.close();
     };
 
     connect();
+    const suspend = () => {
+      window.clearTimeout(reconnectTimer);
+      window.clearInterval(heartbeatTimer);
+      if (socket) {
+        socket.onclose = null;
+        socket.onerror = null;
+        socket.close();
+        if (socketRef.current === socket) socketRef.current = null;
+        socket = null;
+      }
+    };
+    const resume = async () => {
+      if (disposed || !navigator.onLine || document.visibilityState !== "visible") return;
+      if (resuming) { resumeAgain = true; return; }
+      resuming = true;
+      suspend();
+      setRealtimeStatus("reconnecting");
+      try {
+        // Revalidate the session before replacing a potentially half-open socket.
+        const sessionUser = await getCurrentUser();
+        if (disposed) return;
+        if (sessionUser.id !== user?.id) {
+          clearSession();
+          router.replace("/login");
+          return;
+        }
+        await reconcileHistory();
+        if (!disposed) connect();
+      } catch (requestError) {
+        if (!disposed && !handleUnauthorized(requestError)) {
+          reconnectTimer = window.setTimeout(resume, reconnectDelay(retryAttempt++));
+        }
+      } finally {
+        resuming = false;
+        if (resumeAgain) { resumeAgain = false; resume(); }
+      }
+    };
     const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") reconcileHistory();
+      if (document.visibilityState === "visible") resume();
+      else suspend();
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pageshow", resume);
+    window.addEventListener("online", resume);
+    window.addEventListener("offline", suspend);
+    window.addEventListener("pagehide", suspend);
     fallbackTimer = window.setInterval(() => {
       if (socket?.readyState !== WebSocket.OPEN) reconcileHistory();
     }, 10000);
@@ -404,6 +619,10 @@ export default function Home() {
       window.clearInterval(fallbackTimer);
       window.clearInterval(heartbeatTimer);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pageshow", resume);
+      window.removeEventListener("online", resume);
+      window.removeEventListener("offline", suspend);
+      window.removeEventListener("pagehide", suspend);
       if (socket && socket.readyState < WebSocket.CLOSING) {
         if (socket.readyState === WebSocket.OPEN) {
           socket.send(JSON.stringify({ type: "typing", is_typing: false }));
@@ -433,6 +652,30 @@ export default function Home() {
     });
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (status !== "authenticated" || activeConversationId) return;
+    let disposed = false;
+    const refreshList = async () => {
+      if (!navigator.onLine || document.visibilityState !== "visible") return;
+      try {
+        const latest = await getConversations();
+        if (!disposed) setConversations(latest);
+      } catch (requestError) {
+        if (!disposed) handleUnauthorized(requestError);
+      }
+    };
+    const interval = window.setInterval(refreshList, 10000);
+    document.addEventListener("visibilitychange", refreshList);
+    window.addEventListener("online", refreshList);
+    refreshList();
+    return () => {
+      disposed = true;
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", refreshList);
+      window.removeEventListener("online", refreshList);
+    };
+  }, [status, activeConversationId, handleUnauthorized]);
 
   const activeConversation = useMemo(
     () => conversations.find((conversation) => conversation.id === activeConversationId) || null,
@@ -501,9 +744,7 @@ export default function Home() {
         conversation,
         ...previous.filter((item) => item.id !== conversation.id),
       ]);
-      setActiveConversationId(conversation.id);
-      setReplyTarget(null);
-      setEditingMessageId(null);
+      selectConversation(conversation.id);
       closeDiscovery();
     } catch (requestError) {
       if (!handleUnauthorized(requestError)) setError(t.loadFailed);
@@ -513,7 +754,7 @@ export default function Home() {
   async function submitMessage(event) {
     event.preventDefault();
     const content = draft.trim();
-    if (!content || !activeConversation || sending) return;
+    if (!content || !activeConversation || sending || !networkOnline) return;
     if (content.length > 4000) {
       setError(t.messageTooLong);
       return;
@@ -529,16 +770,27 @@ export default function Home() {
       const sent = editingMessageId
         ? await editMessage(activeConversation.id, editingMessageId, content)
         : await sendMessage(activeConversation.id, content, replyTarget?.id);
-      setMessages((previous) => mergeMessage(previous, sent));
+      if (currentConversationRef.current === activeConversation.id) {
+        setMessages((previous) => mergeMessage(previous, sent));
+        historyPositionRef.current.pinned = true;
+        setHistoryAtBottom(true);
+      } else {
+        const cached = conversationCacheRef.current.get(activeConversation.id);
+        if (cached) conversationCacheRef.current.set(activeConversation.id, {
+          ...cached, draft: "", messages: mergeMessage(cached.messages, sent),
+        });
+      }
       setConversations((previous) => {
         const updated = previous.map((conversation) => conversation.id === activeConversation.id
           ? { ...conversation, last_message: { id: sent.id, content: sent.content, sender_id: sent.sender.id, created_at: sent.created_at, is_deleted: Boolean(sent.deleted_at) } }
           : conversation);
         return updated.sort((left, right) => new Date(right.last_message?.created_at || right.created_at) - new Date(left.last_message?.created_at || left.created_at));
       });
-      setDraft("");
-      setReplyTarget(null);
-      setEditingMessageId(null);
+      if (currentConversationRef.current === activeConversation.id) {
+        setDraft("");
+        setReplyTarget(null);
+        setEditingMessageId(null);
+      }
     } catch (requestError) {
       if (!handleUnauthorized(requestError)) setError(editingMessageId ? t.messageOperationFailed : t.sendFailed);
     } finally {
@@ -566,6 +818,7 @@ export default function Home() {
     setError("");
     try {
       const deleted = await deleteMessage(activeConversation.id, message.id);
+      if (currentConversationRef.current !== activeConversation.id) return;
       setMessages((previous) => mergeMessage(previous, deleted));
       if (editingMessageId === message.id) {
         setEditingMessageId(null);
@@ -579,6 +832,7 @@ export default function Home() {
   async function reactToMessage(message, emoji) {
     try {
       const updated = await toggleMessageReaction(activeConversation.id, message.id, emoji);
+      if (currentConversationRef.current !== activeConversation.id) return;
       setMessages((previous) => mergeMessage(previous, updated));
     } catch (requestError) {
       if (!handleUnauthorized(requestError)) setError(t.messageOperationFailed);
@@ -606,7 +860,10 @@ export default function Home() {
   useEffect(() => () => window.clearTimeout(longPressTimerRef.current), []);
 
   function handleMessagePointerDown(event, messageId) {
-    if (event.pointerType !== "touch") return;
+    if (event.pointerType !== "touch" || event.target.closest("button")) return;
+    longPressOriginRef.current = { x: event.clientX, y: event.clientY };
+    longPressCanceledRef.current = false;
+    touchPressActiveRef.current = true;
     longPressHandledRef.current = false;
     window.clearTimeout(longPressTimerRef.current);
     longPressTimerRef.current = window.setTimeout(() => {
@@ -615,9 +872,20 @@ export default function Home() {
     }, 500);
   }
 
+  function handleMessagePointerMove(event) {
+    if (event.pointerType !== "touch") return;
+    const origin = longPressOriginRef.current;
+    if (origin && Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 10) {
+      longPressCanceledRef.current = true;
+      touchPressActiveRef.current = false;
+      window.clearTimeout(longPressTimerRef.current);
+    }
+  }
+
   function handleMessagePointerUp(event, messageId) {
+    if (event.pointerType === "touch") touchPressActiveRef.current = false;
     window.clearTimeout(longPressTimerRef.current);
-    if (event.pointerType !== "touch" || event.target.closest("button")) return;
+    if (event.pointerType !== "touch" || event.target.closest("button") || longPressCanceledRef.current) return;
     if (longPressHandledRef.current) {
       longPressHandledRef.current = false;
       return;
@@ -631,7 +899,11 @@ export default function Home() {
     setLoadingOlder(true);
     try {
       const page = await getMessages(activeConversation.id, nextBefore);
-      setMessages((previous) => [...page.messages, ...previous]);
+      if (currentConversationRef.current !== activeConversation.id) return;
+      if (messagesRef.current) prependPositionRef.current = {
+        top: messagesRef.current.scrollTop, height: messagesRef.current.scrollHeight,
+      };
+      setMessages((previous) => page.messages.reduce(mergeMessage, previous));
       setNextBefore(page.next_before);
     } catch (requestError) {
       if (!handleUnauthorized(requestError)) setError(t.loadFailed);
@@ -726,7 +998,7 @@ export default function Home() {
   }
 
   return (
-    <main className={styles.app}>
+    <main ref={appRef} className={`${styles.app} ${activeConversationId ? styles.chatOpen : ""}`}>
       <div className={styles.glassBackdrop} data-glisse-backdrop="" aria-hidden="true" />
       <aside className={styles.sidebar} aria-label={t.messages}>
         <header className={styles.sidebarHeader}>
@@ -734,8 +1006,12 @@ export default function Home() {
             <Image className={styles.brandIconImage} src="/branding/devchat-avatar.png" alt="" width={35} height={35} priority />
             <span>Dev<span className={styles.brandAccent}>Chat</span></span>
           </div>
-          <button className={`${styles.iconButton} ${styles.newConversationButton}`} aria-label={t.newConversation} title={t.newConversation} onClick={() => setNewConversationOpen(true)}>+</button>
+          <div className={styles.headerActions}>
+            <button className={styles.iconButton} aria-label={t.settings} title={t.settings} onClick={() => setSettingsOpen(true)}>⚙</button>
+            <button className={`${styles.iconButton} ${styles.newConversationButton}`} aria-label={t.newConversation} title={t.newConversation} onClick={() => setNewConversationOpen(true)}>+</button>
+          </div>
         </header>
+        {!networkOnline && <p className={styles.connectionBanner} role="status">{t.offlineDraft}</p>}
 
         <div className={styles.searchBox}>
           <span aria-hidden="true">⌕</span>
@@ -743,7 +1019,7 @@ export default function Home() {
         </div>
 
         <div className={styles.sectionLabel}>{t.messages}<span>{conversations.length}</span></div>
-        <div className={styles.chatList}>
+        <div ref={listRef} className={styles.chatList}>
           {filteredConversations.map((conversation) => {
             const other = conversation.other_user;
             const name = other.display_name || other.username;
@@ -751,7 +1027,7 @@ export default function Home() {
               ? t.deletedMessage
               : conversation.last_message?.content || t.noMessages;
             return (
-                <button key={conversation.id} className={`${styles.chatItem} ${activeConversationId === conversation.id ? styles.activeChat : ""}`} onClick={() => { setActiveConversationId(conversation.id); setReplyTarget(null); setEditingMessageId(null); setDraft(""); }} aria-pressed={activeConversationId === conversation.id}>
+                <button key={conversation.id} data-conversation-id={conversation.id} className={`${styles.chatItem} ${activeConversationId === conversation.id ? styles.activeChat : ""}`} onClick={() => selectConversation(conversation.id)} aria-pressed={activeConversationId === conversation.id}>
                 <Avatar name={name} url={other.avatar_url} />
                 <span className={styles.chatInfo}>
                   <span className={styles.chatTopLine}><span className={styles.chatName}>{name}</span><span className={styles.chatTime}>{formatTime(conversation.last_message?.created_at, language)}</span></span>
@@ -782,10 +1058,13 @@ export default function Home() {
         {contact ? (
           <>
             <header className={styles.conversationHeader}>
+              <button type="button" className={`${styles.iconButton} ${styles.mobileBack}`} aria-label={t.backToConversations} onClick={backToConversations}>‹</button>
               <Avatar name={contact.display_name || contact.username} url={contact.avatar_url} />
               <div className={styles.contactInfo}><strong>{contact.display_name || contact.username}</strong><span>{partnerTyping ? t.typing : `@${contact.username}`}</span></div>
+              <button type="button" className={`${styles.iconButton} ${styles.mobileSettings}`} aria-label={t.settings} onClick={() => setSettingsOpen(true)}>⚙</button>
             </header>
-            <div className={styles.messages} role="log" aria-label={t.messageHistory} aria-live="polite">
+            {(!networkOnline || realtimeStatus !== "connected") && <p className={styles.connectionBanner} role="status">{!networkOnline ? t.offlineDraft : realtimeStatus === "connecting" ? t.realtimeConnecting : t.realtimeReconnecting}</p>}
+            <div ref={messagesRef} onScroll={handleHistoryScroll} className={styles.messages} role="log" aria-label={t.messageHistory} aria-live="polite" aria-busy={loadingMessages}>
               {nextBefore && <button className={styles.loadOlder} disabled={loadingOlder} onClick={loadOlderMessages}>{loadingOlder ? t.loading : t.loadOlder}</button>}
               {loadingMessages ? <p className={styles.emptyConversation}>{t.loading}</p> : messages.length === 0 ? <p className={styles.emptyConversation}>{t.noMessages}</p> : messages.map((message) => {
                 const mine = message.sender.id === user.id;
@@ -798,8 +1077,9 @@ export default function Home() {
                       className={`${styles.messageBubble} ${mine ? styles.myMessage : ""} ${touchActionsMessageId === message.id ? styles.messageActionsVisible : ""}`}
                       data-message-id={message.id}
                       onPointerDown={(event) => handleMessagePointerDown(event, message.id)}
+                      onPointerMove={handleMessagePointerMove}
                       onPointerUp={(event) => handleMessagePointerUp(event, message.id)}
-                      onPointerCancel={() => window.clearTimeout(longPressTimerRef.current)}
+                      onPointerCancel={() => { touchPressActiveRef.current = false; window.clearTimeout(longPressTimerRef.current); }}
                       onContextMenu={(event) => {
                         event.preventDefault();
                         setTouchActionsMessageId(message.id);
@@ -831,6 +1111,7 @@ export default function Home() {
                       </p>
                       {message.edited_at && !message.deleted_at && <span className={styles.editedLabel}>{t.edited}</span>}
                       <span className={styles.messageTime}>
+                        {!message.deleted_at && <button type="button" className={styles.touchActionsTrigger} aria-label={t.messageActions} aria-expanded={touchActionsMessageId === message.id} onClick={() => setTouchActionsMessageId((current) => current === message.id ? null : message.id)}>···</button>}
                         <time dateTime={message.created_at}>{formatTime(message.created_at, language)}</time>
                         {readStatus && (
                           <MessageReadStatus
@@ -916,6 +1197,7 @@ export default function Home() {
                 );
               })}
             </div>
+            {!historyAtBottom && <button type="button" className={styles.latestButton} onClick={jumpToLatest}>{t.latestMessages} ↓</button>}
             {(replyTarget || editingMessageId) && (
               <div className={styles.composerContext}>
                 <span>
@@ -926,8 +1208,13 @@ export default function Home() {
               </div>
             )}
             <form className={styles.composer} onSubmit={submitMessage}>
-              <input ref={composerRef} value={draft} onChange={changeDraft} maxLength={4000} placeholder={t.messagePlaceholder.replace("{name}", contact.display_name || contact.username)} aria-label={t.messagePlaceholder.replace("{name}", contact.display_name || contact.username)} disabled={sending} />
-              <button type="submit" className={styles.sendButton} aria-label={t.sendMessage} disabled={sending || !draft.trim()}>
+              <textarea ref={composerRef} rows={1} value={draft} onChange={changeDraft} onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && !window.matchMedia("(pointer: coarse)").matches) {
+                  event.preventDefault();
+                  event.currentTarget.form.requestSubmit();
+                }
+              }} maxLength={4000} placeholder={t.messageText} aria-label={t.messageText} disabled={sending} />
+              <button type="submit" className={styles.sendButton} aria-label={t.sendMessage} disabled={sending || !draft.trim() || !networkOnline}>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L20 4L14 20L11 13L4 12Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /><path d="M11 13L20 4" stroke="currentColor" strokeWidth="1.7" /></svg>
               </button>
             </form>
@@ -947,6 +1234,12 @@ export default function Home() {
           {error && <span className={styles.inlineError} role="alert"> · {error}</span>}
         </div>
       </section>
+
+      {settingsOpen && (
+        <GlassDialog title={t.settings} eyebrow="DevChat" closeLabel={t.cancel} onClose={() => setSettingsOpen(false)}>
+          <ThemeControls />
+        </GlassDialog>
+      )}
 
       {newConversationOpen && (
         <GlassDialog title={t.newConversation} eyebrow={t.findPeople} closeLabel={t.cancel} onClose={closeDiscovery}>

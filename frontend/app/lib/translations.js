@@ -3,6 +3,9 @@ export const SUPPORTED_LANGUAGES = ["en", "ru"];
 
 export const translations = {
   en: {
+    backToConversations: "Back to conversations",
+    latestMessages: "Latest messages",
+    offlineDraft: "Offline · draft kept on this page",
     copyrightNotice: "© 2026 count-rzy",
     proprietaryNotice: "Proprietary software. All Rights Reserved.",
     newMessage: "New message",
@@ -53,6 +56,9 @@ export const translations = {
     read: "Read",
   },
   ru: {
+    backToConversations: "Назад к диалогам",
+    latestMessages: "Последние сообщения",
+    offlineDraft: "Нет сети · черновик сохранён на этой странице",
     newMessage: "Новое сообщение",
     searchChats: "Поиск чатов...",
     searchChatsLabel: "Поиск чатов",

@@ -91,7 +91,11 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  :root { --glass-blur: 0px; --glass: var(--panel); --glass-soft: var(--panel); }
+  :root, :root[data-glass-intensity] { --glass-blur: 0px; --glass: var(--panel); --glass-soft: var(--panel); }
+}
+
+@media (max-width: 767px) {
+  :root[data-glass-intensity="full"] { --glass-blur: 16px; }
 }
 
 * {

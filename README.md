@@ -22,6 +22,10 @@
 
 ## 1. Project goals / Цели проекта
 
+MOB-01 adds a full-screen mobile conversation list/chat with browser Back, memory-only per-chat drafts/scroll position, a keyboard-aware multiline composer and foreground WebSocket/history recovery. Desktop master/detail and Liquid Glass choices are retained. No Service Worker, push, E2EE or persistent plaintext message cache is added. See [mobile-first architecture and device verification boundaries](docs/architecture/mobile-first.md).
+
+MOB-01: полноэкранные мобильные список/чат, browser Back, черновики/прокрутка в памяти страницы, многострочный composer с учётом viewport и восстановление WS/истории в foreground. Desktop и Liquid Glass сохранены. Реальные клавиатуры/устройства остаются отдельной проверкой; Service Worker, push и E2EE не реализованы.
+
 - Private messaging for a limited group of invited users.
 - Direct conversations between users.
 - Secure account registration and authentication.
