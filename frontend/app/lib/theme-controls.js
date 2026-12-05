@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { Select } from "glisse";
-import { GLASS_LEVELS, GLASS_STORAGE_KEY, resolvedTheme, savedChoice, THEMES, THEME_STORAGE_KEY, usesGlisse } from "./theme.mjs";
+import { GLASS_LEVELS, GLASS_STORAGE_KEY, resolvedTheme, savedChoice, THEMES, THEME_STORAGE_KEY } from "./theme.mjs";
 import { getPreferredLanguage, subscribeToLanguage, translations } from "./translations";
 import styles from "./theme-controls.module.css";
 
@@ -41,8 +40,7 @@ export function useGlassIntensity() {
   return useSyncExternalStore(subscribeTheme, getEffectiveGlass, serverGlass);
 }
 
-function AppearanceSelect({ label, value, items, onValueChange, full }) {
-  if (full) return <Select aria-label={label} size="sm" value={value} onValueChange={onValueChange} items={items} />;
+function AppearanceSelect({ label, value, items, onValueChange }) {
   return <select aria-label={label} value={value} onChange={(event) => onValueChange(event.target.value)}>
     {items.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
   </select>;
@@ -69,7 +67,6 @@ export function ThemeProvider({ children }) {
 export function ThemeControls({ compact = false }) {
   const theme = useSyncExternalStore(subscribeTheme, getTheme, serverTheme);
   const glass = useSyncExternalStore(subscribeTheme, getGlass, serverGlass);
-  const effectiveGlass = useGlassIntensity();
   const language = useSyncExternalStore(subscribeToLanguage, getPreferredLanguage, () => "en");
   const t = translations[language];
   const setChoice = (key, value) => {
@@ -81,7 +78,7 @@ export function ThemeControls({ compact = false }) {
     <div className={`${styles.controls} ${compact ? styles.compact : ""}`}>
       <label>
         <span>{t.appearance}</span>
-        <AppearanceSelect label={t.appearance} full={usesGlisse(effectiveGlass)} value={theme} onValueChange={(value) => setChoice(THEME_STORAGE_KEY, value)} items={[
+        <AppearanceSelect label={t.appearance} value={theme} onValueChange={(value) => setChoice(THEME_STORAGE_KEY, value)} items={[
           { value: "system", label: t.themeSystem },
           { value: "midnight", label: t.themeMidnight },
           { value: "crystal", label: t.themeCrystal },
@@ -89,7 +86,7 @@ export function ThemeControls({ compact = false }) {
       </label>
       <label>
         <span>{t.glassIntensity}</span>
-        <AppearanceSelect label={t.glassIntensity} full={usesGlisse(effectiveGlass)} value={glass} onValueChange={(value) => setChoice(GLASS_STORAGE_KEY, value)} items={[
+        <AppearanceSelect label={t.glassIntensity} value={glass} onValueChange={(value) => setChoice(GLASS_STORAGE_KEY, value)} items={[
           { value: "full", label: t.glassFull },
           { value: "balanced", label: t.glassBalanced },
           { value: "reduced", label: t.glassReduced },

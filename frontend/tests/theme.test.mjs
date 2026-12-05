@@ -30,7 +30,7 @@ test("saved theme and intensity use safe defaults for absent or unsupported valu
   assert.equal(savedChoice({ getItem: () => { throw Error("storage denied"); } }, THEME_STORAGE_KEY, THEMES, "system"), "system");
 });
 
-test("only Full intensity mounts refraction-capable Glisse controls", () => {
+test("only Full intensity mounts refraction-capable Glisse decoration", () => {
   assert.equal(usesGlisse("full"), true);
   assert.equal(usesGlisse("balanced"), false);
   assert.equal(usesGlisse("reduced"), false);

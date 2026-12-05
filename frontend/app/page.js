@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { GlassButton, GlassSearchField } from "./lib/glass-controls";
-import { Modal } from "glisse";
-import { ThemeControls, useGlassIntensity } from "./lib/theme-controls";
+import { GlassButton, GlassSearchField, GlassLens } from "./lib/glass-controls";
+import { ThemeControls } from "./lib/theme-controls";
 import styles from "./page.module.css";
 import { checkBackendHealth, getApiBaseUrl } from "./lib/api";
 import { useAuth } from "./lib/auth-context";
@@ -53,6 +52,16 @@ const ACTION_ICONS = {
   edit: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L9 17l-4 1 1-4Z",
   more: "M5 12h.01M12 12h.01M19 12h.01",
 };
+
+function UiIcon({ name }) {
+  const paths = {
+    chat: "M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5",
+    compose: "M13 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-7M16 3l5 5M10 14l1-5 7-7 5 5-7 7Z",
+    settings: "M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+    profile: "M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2",
+  };
+  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={paths[name]} stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
 
 function formatTime(value, language) {
   if (!value) return "";
@@ -104,15 +113,13 @@ function MessageReadStatus({ isRead, savedLabel, readLabel }) {
 }
 
 function GlassDialog({ title, eyebrow, closeLabel, onClose, children }) {
-  const intensity = useGlassIntensity();
   const dialogRef = useRef(null);
   useEffect(() => {
-    if (intensity === "full") return;
     const previousFocus = document.activeElement;
     const target = dialogRef.current?.querySelector("#username-discovery") || dialogRef.current?.querySelector("button");
     target?.focus();
     return () => previousFocus?.focus?.();
-  }, [intensity]);
+  }, []);
   function handleDialogKeyDown(event) {
     if (event.key === "Escape") {
       onClose();
@@ -125,12 +132,6 @@ function GlassDialog({ title, eyebrow, closeLabel, onClose, children }) {
     const last = controls.at(-1);
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-  }
-  if (intensity === "full") {
-    return <Modal open title={title} closeButton onOpenChange={(open) => { if (!open) onClose(); }} className={styles.glisseModal}>
-      <p className={styles.modalEyebrow}>{eyebrow}</p>
-      {children}
-    </Modal>;
   }
   return <div className={styles.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <section ref={dialogRef} className={styles.modal} role="dialog" aria-modal="true" aria-label={title} onKeyDown={handleDialogKeyDown}>
@@ -1000,6 +1001,14 @@ export default function Home() {
   return (
     <main ref={appRef} className={`${styles.app} ${activeConversationId ? styles.chatOpen : ""}`}>
       <div className={styles.glassBackdrop} data-glisse-backdrop="" aria-hidden="true" />
+      <nav className={styles.navigationRail} aria-label={t.navigation}>
+        <Image src="/branding/devchat-avatar.png" alt="DevChat" width={40} height={40} />
+        <button className={styles.railActive} aria-label={`${t.navigation}: ${t.messages}`} onClick={backToConversations}><UiIcon name="chat" /></button>
+        <button aria-label={`${t.navigation}: ${t.newConversation}`} onClick={() => setNewConversationOpen(true)}><UiIcon name="compose" /></button>
+        <div className={styles.railSpacer} />
+        <button aria-label={`${t.navigation}: ${t.settings}`} onClick={() => setSettingsOpen(true)}><UiIcon name="settings" /></button>
+        <button aria-label={`${t.navigation}: ${t.profile}`} onClick={() => { setProfileDraft(profile); setProfileOpen(true); }}><UiIcon name="profile" /></button>
+      </nav>
       <aside className={styles.sidebar} aria-label={t.messages}>
         <header className={styles.sidebarHeader}>
           <div className={styles.brand}>
@@ -1007,12 +1016,13 @@ export default function Home() {
             <span>Dev<span className={styles.brandAccent}>Chat</span></span>
           </div>
           <div className={styles.headerActions}>
-            <button className={styles.iconButton} aria-label={t.settings} title={t.settings} onClick={() => setSettingsOpen(true)}>⚙</button>
-            <button className={`${styles.iconButton} ${styles.newConversationButton}`} aria-label={t.newConversation} title={t.newConversation} onClick={() => setNewConversationOpen(true)}>+</button>
+            <button className={styles.iconButton} aria-label={t.settings} title={t.settings} onClick={() => setSettingsOpen(true)}><UiIcon name="settings" /></button>
+            <button className={`${styles.iconButton} ${styles.newConversationButton}`} aria-label={t.newConversation} title={t.newConversation} onClick={() => setNewConversationOpen(true)}><UiIcon name="compose" /></button>
           </div>
         </header>
         {!networkOnline && <p className={styles.connectionBanner} role="status">{t.offlineDraft}</p>}
 
+        <div className={styles.listHeading}><h1>{t.inboxTitle}</h1><p>{t.inboxDescription}</p></div>
         <div className={styles.searchBox}>
           <span aria-hidden="true">⌕</span>
           <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t.searchChats} aria-label={t.searchChatsLabel} />
@@ -1061,7 +1071,7 @@ export default function Home() {
               <button type="button" className={`${styles.iconButton} ${styles.mobileBack}`} aria-label={t.backToConversations} onClick={backToConversations}>‹</button>
               <Avatar name={contact.display_name || contact.username} url={contact.avatar_url} />
               <div className={styles.contactInfo}><strong>{contact.display_name || contact.username}</strong><span>{partnerTyping ? t.typing : `@${contact.username}`}</span></div>
-              <button type="button" className={`${styles.iconButton} ${styles.mobileSettings}`} aria-label={t.settings} onClick={() => setSettingsOpen(true)}>⚙</button>
+              <button type="button" className={`${styles.iconButton} ${styles.mobileSettings}`} aria-label={t.settings} onClick={() => setSettingsOpen(true)}><UiIcon name="settings" /></button>
             </header>
             {(!networkOnline || realtimeStatus !== "connected") && <p className={styles.connectionBanner} role="status">{!networkOnline ? t.offlineDraft : realtimeStatus === "connecting" ? t.realtimeConnecting : t.realtimeReconnecting}</p>}
             <div ref={messagesRef} onScroll={handleHistoryScroll} className={styles.messages} role="log" aria-label={t.messageHistory} aria-live="polite" aria-busy={loadingMessages}>
@@ -1221,23 +1231,31 @@ export default function Home() {
           </>
         ) : (
           <div className={styles.emptyState}>
-            <Image src="/branding/devchat-avatar.png" alt="" width={68} height={68} />
-            <h1>{t.selectConversation}</h1>
-            <button className={styles.emptyAction} onClick={() => setNewConversationOpen(true)}>{t.startConversation}</button>
+            <div className={styles.emptyArt} aria-hidden="true"><GlassLens className={styles.emptyLens} /><UiIcon name="chat" /><span className={styles.floatingSpark}>✦</span></div>
+            <p className={styles.modalEyebrow}>DEVCHAT / {t.privateInviteOnly}</p>
+            <h1>{t.emptyHeadline}</h1>
+            <p className={styles.emptyCopy}>{t.emptyDescription}</p>
+            <button className={styles.emptyAction} onClick={() => setNewConversationOpen(true)}><UiIcon name="compose" />{t.startConversation}</button>
           </div>
         )}
         <div className={styles.encryptionNote}>
           <span>◆</span> DevChat · {t.persistentMessages}
           <span title={t.proprietaryNotice}> · {t.copyrightNotice}</span>
-          <span className={styles.connectionStatus}> · {backendStatus === "ok" ? t.djangoPostgresConnected : t.serverUnavailable}</span>
-          <span className={styles.connectionStatus}> · {t[`realtime${realtimeStatus[0].toUpperCase()}${realtimeStatus.slice(1)}`]}</span>
           {error && <span className={styles.inlineError} role="alert"> · {error}</span>}
         </div>
       </section>
 
       {settingsOpen && (
         <GlassDialog title={t.settings} eyebrow="DevChat" closeLabel={t.cancel} onClose={() => setSettingsOpen(false)}>
-          <ThemeControls />
+          <GlassLens className={styles.settingsLens} />
+          <p className={styles.settingsIntro}>{t.settingsDescription}</p>
+          <section className={styles.settingsSection}><h3>{t.appearance}</h3><ThemeControls /></section>
+          <section className={styles.settingsSection}><h3>{t.sessionTitle}</h3><p>{t.sessionDescription}</p></section>
+          <details className={styles.diagnostics}><summary>{t.diagnostics}</summary>
+            <p>{backendStatus === "ok" ? t.djangoPostgresConnected : t.serverUnavailable}</p>
+            <p>{t[`realtime${realtimeStatus[0].toUpperCase()}${realtimeStatus.slice(1)}`]}</p>
+          </details>
+          <p className={styles.legalNotice} title={t.proprietaryNotice}>DevChat · {t.copyrightNotice}</p>
         </GlassDialog>
       )}
 

@@ -1,32 +1,31 @@
 "use client";
 
-import { Button, Glass, Input, SearchField } from "glisse";
+import { Glass } from "glisse";
 import { useGlassIntensity } from "./theme-controls";
 import { usesGlisse } from "./theme.mjs";
 
 export function GlassButton({ loading = false, disabled = false, children, ...props }) {
-  const intensity = useGlassIntensity();
-  if (usesGlisse(intensity)) {
-    return <Button loading={loading} disabled={disabled} {...props}>{children}</Button>;
-  }
   const { variant, ...nativeProps } = props;
   void variant;
   return <button disabled={disabled || loading} {...nativeProps}>{children}</button>;
 }
 
 export function GlassInput(props) {
-  const intensity = useGlassIntensity();
-  return usesGlisse(intensity) ? <Input {...props} /> : <input {...props} />;
+  return <input {...props} />;
 }
 
 export function GlassSearchField({ onValueChange, ...props }) {
-  const intensity = useGlassIntensity();
-  return usesGlisse(intensity)
-    ? <SearchField onValueChange={onValueChange} {...props} />
-    : <input type="search" onChange={(event) => onValueChange(event.target.value)} {...props} />;
+  return <input type="search" onChange={(event) => onValueChange(event.target.value)} {...props} />;
 }
 
 export function GlassSurface({ children, ...props }) {
+  return <div {...props}>{children}</div>;
+}
+
+// Keep optical decoration separate from form state and focus.
+export function GlassLens({ className }) {
   const intensity = useGlassIntensity();
-  return usesGlisse(intensity) ? <Glass variant="regular" {...props}>{children}</Glass> : <div {...props}>{children}</div>;
+  return <div className={className} aria-hidden="true">
+    {usesGlisse(intensity) && <Glass variant="regular" style={{ position: "absolute", inset: 0, borderRadius: "inherit" }} />}
+  </div>;
 }

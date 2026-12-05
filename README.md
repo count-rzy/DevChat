@@ -1,5 +1,27 @@
 # DevChat
 
+### Local development / MOB-02 visual review
+
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-DevChat.ps1`
+from this checkout; stop with `scripts/Stop-DevChat.ps1` (or start with `-Restart`).
+The launcher uses the existing backend venv, loads `backend/.env` with explicit
+development flags, checks Django/database migration readiness, and runs the two
+servers with private logs under ignored `.devchat-local/`. It never applies migrations.
+Use **http://localhost:3000** consistently; `127.0.0.1` has separate host cookies.
+Only launcher-owned processes with verified identity are stopped; PostgreSQL remains running.
+
+Sessions use PostgreSQL with a persistent HttpOnly/Lax cookie lasting 30 days.
+Production Secure cookies/CSRF/WS authorization remain enforced. A configured
+`DJANGO_SECRET_KEY` takes priority; development without one creates and reuses
+ignored `backend/.development-secret-key`. Keep that private file across restarts.
+Earlier sessions signed with the old random-per-start fallback may require one login.
+Credentials and chat text are not stored in browser storage.
+
+Русский: скрипты запускают локальную среду с `.env`/venv и проверками БД; миграции
+не применяются. Вход сохраняется на 30 дней при сохранении ключа и cookie браузера.
+MOB-02 — локальный редизайн для визуального утверждения владельцем; commit/push/PR
+до отдельного утверждения запрещены. Проверки физических устройств остаются открытыми.
+
 **Proprietary / All Rights Reserved — Copyright (c) 2026 count-rzy.** Publicly viewable source; DevChat is not offered under an open-source license. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Request written permission: [count-rzy](https://github.com/count-rzy).
 
 **Проприетарное ПО / Все права защищены — Copyright (c) 2026 count-rzy.** Исходный код доступен для ознакомления, но не предоставляется по open-source лицензии. Условия: [LICENSE](LICENSE), сторонние права: [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Разрешения: [count-rzy](https://github.com/count-rzy). Обязательные исключения закона, условия GitHub и лицензии сторонних компонентов сохраняются.

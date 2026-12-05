@@ -1,28 +1,28 @@
 
 :root {
   color-scheme: dark;
-  background: #080f1e;
-  --bg: #080f1e;
-  --panel: #111d32;
-  --surface: #1a2a43;
-  --surface-hover: #243752;
-  --border: #6985ae4d;
-  --text: #f1f5ff;
-  --muted: #a4b5ce;
-  --accent: #6aaeff;
-  --accent-fill: #6aaeff;
-  --accent-secondary: #55d6a0;
-  --accent-on: #081d36;
-  --glass: #172b49c9;
-  --glass-soft: #142741a8;
-  --glass-line: #b9d7ff42;
-  --field: #0e1d34e6;
-  --outgoing: #234a79;
-  --incoming: #1b2a43;
+  background: #080d19;
+  --bg: #080d19;
+  --panel: #141d30;
+  --surface: #23324b;
+  --surface-hover: #2c3b58;
+  --border: #9bb5dc26;
+  --text: #f3f6ff;
+  --muted: #aab9d0;
+  --accent: #a1b9ff;
+  --accent-fill: #a1b9ff;
+  --accent-secondary: #8ee2d6;
+  --accent-on: #121d3e;
+  --glass: #18243b9e;
+  --glass-soft: #17223a59;
+  --glass-line: #d7e8ff38;
+  --field: #0f1b2db3;
+  --outgoing: #2d426d;
+  --incoming: #25334b;
   --shadow: #02081780;
-  --lg-fill: #6aaeff;
-  --lg-on: #55d6a0;
-  --lg-foreground: #f1f5ff;
+  --lg-fill: #a1b9ff;
+  --lg-on: #8ee2d6;
+  --lg-foreground: #f3f6ff;
   --lg-glass: #a5c8fa25;
   --lg-blur: 22px;
   --lg-glass-dispersion: .7;
@@ -32,43 +32,43 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  background: #edf3fa;
-  --bg: #edf3fa;
-  --panel: #dce7f3;
+  background: #eef1f7;
+  --bg: #eef1f7;
+  --panel: #dfe6f0;
   --surface: #ffffffcc;
   --surface-hover: #d3e2f4;
-  --border: #607f9f4d;
-  --text: #162238;
-  --muted: #52637a;
-  --accent: #3478f6;
-  --accent-fill: #2869df;
+  --border: #7386a438;
+  --text: #1c2b43;
+  --muted: #53637b;
+  --accent: #3764b8;
+  --accent-fill: #305fb5;
   --accent-secondary: #32a889;
   --accent-on: #ffffff;
-  --glass: #ffffffc7;
-  --glass-soft: #f9fcffac;
+  --glass: #ffffff99;
+  --glass-soft: #ffffff66;
   --glass-line: #ffffffed;
   --field: #f8fbffed;
-  --outgoing: #d4e4ff;
+  --outgoing: #d3e0fa;
   --incoming: #fff;
   --shadow: #415e8030;
-  --lg-fill: #2869df;
+  --lg-fill: #305fb5;
   --lg-on: #32a889;
-  --lg-foreground: #162238;
+  --lg-foreground: #1c2b43;
   --lg-glass: #ffffff8c;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    background: #edf3fa;
-    --bg: #edf3fa; --panel: #dce7f3; --surface: #ffffffcc;
-    --surface-hover: #d3e2f4; --border: #607f9f4d;
-    --text: #162238; --muted: #52637a; --accent: #3478f6; --accent-fill: #2869df;
-    --accent-secondary: #32a889; --accent-on: #ffffff; --glass: #ffffffc7;
-    --glass-soft: #f9fcffac; --glass-line: #ffffffed;
-    --field: #f8fbffed; --outgoing: #d4e4ff; --incoming: #fff;
-    --shadow: #415e8030; --lg-fill: #2869df;
-    --lg-on: #32a889; --lg-foreground: #162238;
+    background: #eef1f7;
+    --bg: #eef1f7; --panel: #dfe6f0; --surface: #ffffffcc;
+    --surface-hover: #d3e2f4; --border: #7386a438;
+    --text: #1c2b43; --muted: #53637b; --accent: #3764b8; --accent-fill: #305fb5;
+    --accent-secondary: #32a889; --accent-on: #ffffff; --glass: #ffffff99;
+    --glass-soft: #ffffff66; --glass-line: #ffffffed;
+    --field: #f8fbffed; --outgoing: #d3e0fa; --incoming: #fff;
+    --shadow: #415e8030; --lg-fill: #305fb5;
+    --lg-on: #32a889; --lg-foreground: #1c2b43;
     --lg-glass: #ffffff8c;
   }
 }
@@ -126,3 +126,15 @@ button {
   background: #8198f8;
   color: #10162c;
 }
+
+/* MOB-02 material system: all interactive surfaces use stable DOM nodes. */
+:root { --radius-sm: 12px; --radius-md: 20px; --radius-lg: 30px; --space: 8px; --rim: inset 0 1px 0 #ffffff30, inset 0 -1px 0 #ffffff08; --material-shadow: 0 24px 70px #02081630; }
+body { font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font-family: inherit; }
+button, a, input, textarea, select, summary { -webkit-tap-highlight-color: transparent; }
+button { transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+:root[data-glass-intensity="full"] { --glass-blur: 28px; --lg-blur: 28px; --lg-glass-dispersion: .85; --lg-rim-shine: .9; --rim: inset 0 2px 2px #ffffff4a, inset 1px 0 1px #ffffff18, inset 0 -1px 2px #b2c4ff35; }
+:root[data-glass-intensity="reduced"] { --glass: var(--panel); --glass-soft: var(--bg); --rim: inset 0 1px 0 var(--border); }
+@media (prefers-reduced-transparency: reduce) { :root { --glass: var(--panel); --glass-soft: var(--bg); } }

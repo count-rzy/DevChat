@@ -1,15 +1,10 @@
-.controls { display: flex; flex-wrap: wrap; gap: 12px; }
-.controls label { display: grid; min-width: 135px; gap: 5px; color: var(--muted); font-size: 11px; font-weight: 650; }
-.controls select { max-width: 180px; min-height: 32px; padding: 3px 8px; border: 1px solid var(--glass-line); border-radius: 9px; background: var(--glass); color: var(--text); font: inherit; font-size: 11px; }
-.controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.compact { gap: 8px; }
-.compact label { min-width: 105px; }
-.compact label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 700px) { .compact { width: 100%; order: 3; } .compact label { flex: 1; } }
-@media (pointer: coarse), (max-width: 767px) { .controls select { min-height: 44px; font-size: 16px; } }
-@media (max-width: 767px) {
-  .controls { max-width: 100%; }
-  .controls label { min-width: 0; }
-  .controls select { width: 100%; min-width: 0; max-width: 100%; }
-  .compact label { min-width: 0; flex: 1 1 0; }
-}
+﻿.controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:14px; }
+.controls > label { display:grid; min-width:0; gap:9px; color:var(--muted); font-size:12px; font-weight:550; }
+.controls select { width:100%; min-width:0; min-height:48px; padding:10px; border:1px solid var(--border); border-radius:14px; background:var(--field); color:var(--text); font:inherit; font-size:13px; cursor:pointer; box-shadow:var(--rim); }
+.controls select:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.compact { display:flex; width:auto; gap:8px; }
+.compact > label { width:148px; }
+.compact > label:last-child { width:118px; }
+.compact > label > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.compact select { min-height:44px; border-radius:24px; font-size:12px; }
+@media(max-width:480px) { .compact { width:100%; } .compact > label,.compact > label:last-child { flex:1; width:auto; } .controls select { font-size:16px; } }

@@ -1,10 +1,10 @@
 import os
-import secrets
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 from .security import deployment_settings
+from .development import development_secret
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -14,7 +14,7 @@ if os.getenv("DJANGO_LOAD_DOTENV", "false").lower() == "true":
 # Missing environment selection fails closed into production.
 _security = deployment_settings(os.environ)
 DEBUG = _security["DEBUG"]
-SECRET_KEY = _security["SECRET_KEY"] or secrets.token_urlsafe(50)
+SECRET_KEY = _security["SECRET_KEY"] or development_secret(BASE_DIR / ".development-secret-key")
 ALLOWED_HOSTS = _security["ALLOWED_HOSTS"]
 
 
@@ -145,6 +145,9 @@ CSRF_FAILURE_VIEW = "accounts.views.csrf_failure"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+SESSION_COOKIE_AGE = 30 * 24 * 60 * 60
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [

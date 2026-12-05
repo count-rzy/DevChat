@@ -184,3 +184,16 @@ English: drafts/history are memory-only; reload/tab discard loses them. No offli
 ## MOB-01 ? PR #6 branch synchronization / 2026-12-06
 
 PR #5 is now merged into dev (`96ea40c`). At the owner's explicit request, current `origin/dev` was merged into `feature/mob-01-mobile-first`, preserving the complete MAINT-02 and MOB-01 records above. Earlier statements that PR #5 was open describe the original MOB-01 acceptance only. Application code and dependencies are unchanged by this synchronization. Branch protection and physical-device QA remain deferred. PR #6 remains open; no PR merge, main change or release is authorized. New commit CI is verified separately after publication.
+# MOB-02 — Visual Overhaul & UX Stabilization / 2026-12-06
+
+- [x] PR #6 confirmed merged; `feature/mob-02-visual-overhaul` created from current remote dev `671155d9b146316b7c815a139fe3fd9186d458e6`.
+- [x] Auth split layout, floating rail/list/detail, typography/material tokens, empty state, composer, message controls, settings/profile/dialogs redesigned; Midnight/Crystal/System and all intensity levels retained. Django/PostgreSQL details moved to settings diagnostics; branding/copyright retained.
+- [x] Registration loss reproduced in browser (Full cleared username, nested selector spans clipped). Stable native forms/selects/dialogs and direct-caption CSS replace intensity-driven interactive remounts; Glisse reserved for optical decoration.
+- [x] Persistent local development signing key, PostgreSQL sessions and 30-day HttpOnly/Lax cookie; production Secure/CSRF/WS checks preserved. Auth restoration distinguishes network failure from 401.
+- [x] Frontend tests10/10, lint/build, targeted backend7/7, Django check/migration/drift checks PASS. MOB-01 browser matrix84/84 and core regressions on Chromium/Firefox/WebKit PASS (synthetic real HTTP/WS, no physical-device claim).
+- [x] Final production-build visual/session gate PASS:26 screenshots, EN/RU selectors/values/focus, unsaved profile state, offline/retry and persistent Chromium profile + verified backend process-tree restart. Launcher syntax/occupied-port protection/start-stop-start and localhost HTTP checks PASS; both local servers left running.
+- [x] Owner visually approved MOB-02 on 2026-12-06; current design frozen. Exact requested feature commit, ordinary push and PR to dev authorized; merge/release prohibited.
+
+English: local redesign approved by owner; physical devices and owner branch protection remain deferred. No new runtime dependencies, schema changes, E2EE or PWA. Private evidence stays under ignored `.pqs-test/mob02/`.
+
+Publication: existing local acceptance is retained without rerunning tests. Exact published SHA, PR and five remote CI outcomes are recorded in PR Checks and the private publication receipt after publication; no result is attributed to a future SHA.

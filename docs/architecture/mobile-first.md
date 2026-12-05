@@ -1,5 +1,29 @@
 # Mobile-first architecture
 
+## MOB-02 — local visual review / 2026-12-06
+
+Floating desktop navigation rail and separate rounded list/detail surfaces share
+one backdrop; there is no opaque sidebar-divider shadow. Narrow screens retain
+MOB-01 full-screen navigation, history, draft/scroll memory and keyboard handling.
+Auth uses a split editorial layout on desktop and a single scrollable form on mobile.
+Midnight/Crystal/System and Full/Balanced/Reduced share spacing, radii and typography.
+Full combines layered highlights/rims with Glisse optical decoration; Balanced uses
+cheaper glass, Reduced opaque surfaces. Accessibility preferences override effective
+rendering without changing the saved choice. Glisse never wraps live forms/dialogs:
+native stable inputs/selects keep values, focus and state across effect changes.
+Compact label hiding applies only to a direct caption, not nested library markup.
+
+Django/PostgreSQL health lives inside settings diagnostics. Offline/reconnect banners
+remain visible where they affect sending. Sessions use the database and a 30-day
+persistent HttpOnly/Lax cookie; production Secure/CSRF/WS controls stay intact.
+Development uses the configured signing key or a persistent ignored local key;
+localhost and 127.0.0.1 remain separate cookie hosts. Network failures do not clear
+authenticated state; only an actual 401 does. Browser storage contains preferences,
+never credentials or new plaintext message caches.
+
+Русский: локальный редизайн и стабилизация регистрации/сессий; визуальное утверждение
+владельца ещё требуется. E2EE/PWA/schema/runtime dependencies не добавлены.
+
 ## MOB-01 — implemented web experience / 2026-12-06
 
 DevChat uses a full-screen conversation list and a full-screen chat below768px; desktop keeps the master/detail layout. Native history entries contain only `?chat=<id>`. In-app Back, browser Back/Forward and authenticated deep links share the same selection. Existing backend membership checks remain authoritative; an inaccessible/invalid selection falls back to the list. Search, profile, language and appearance controls remain reachable.
