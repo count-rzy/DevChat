@@ -51,11 +51,21 @@ The interface is designed for both desktop and mobile browsers. MOB-02 introduce
 
 <div align="center">
 
+**Frontend**
+
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![JavaScript](https://img.shields.io/badge/JavaScript-242938?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+![CSS Modules](https://img.shields.io/badge/CSS_Modules-243b56?style=for-the-badge&logo=css&logoColor=white)
+![Glisse](https://img.shields.io/badge/Glisse-526c9d?style=for-the-badge)
+
+**Backend & Infrastructure**
+
 ![Python](https://img.shields.io/badge/Python-243b56?style=for-the-badge&logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-123c32?style=for-the-badge&logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-753d4b?style=for-the-badge)
+![Channels](https://img.shields.io/badge/Channels-35405a?style=for-the-badge)
+
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-9f3636?style=for-the-badge&logo=redis&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-242938?style=for-the-badge&logo=githubactions&logoColor=white)
