@@ -1,3 +1,5 @@
+> **CURRENT LIC-01 — 2026-12-05:** proprietary license/notices/source audit prepared on2a46307; local UTF-8/invariance/source-preservation and frontend8/8/lint/build PASS. Owner rights confirmed. Binary/native redistribution remains separately gated. New SHA/remote5 CI pending publication; only LIC-01 commit/push allowed, no merge/main/release.
+
 > **CURRENT — Atomic Integration, 2026-12-05:** local acceptance75+3 backend/8 frontend PASS ранее. Пользователь разрешил один integration commit и fast-forward push в существующий PR #2; merge/release/main запрещены. Worktree теперь постоянный DevChat-integration-pqs02. Актуальный remote SHA/CI — PR #2 Checks, история предыдущих этапов ниже.
 
 > **CURRENT 2026-12-05 — Final Integration:** локальная integration-ветка подготовлена,75+3 backend и8 frontend checks PASS; изменения unstaged. Продолжение и безопасный merge order — последние Stage1–5 и report в integration worktree. Старые STOP/публикация PQS-02 ниже относятся к предыдущей работе. Merge и main запрещены текущим заданием.
@@ -303,3 +305,25 @@ Remote feature HEAD и local parent c9d139d8c451ad6b05729dba7023130e8a628ad8; de
 
 
 Atomic publication note: staged whitespace check выявил пустую последнюю строку в двух ранее untracked файлах theme.mjs/theme.test.mjs. Удалены только лишние EOF newline в integration, исходник сохранён. Содержимое JS без trailing whitespace совпадает с accepted files; повторный runtime gate не требуется.
+
+
+## LIC-01 — Stage 1, 2026-12-05
+
+Work only in permanent DevChat-integration-pqs02 from2a4630763586ab4e8b5e5038528ab02e88af1b0c. Source dirty worktree read-only, snapshot/status/head saved locally. User authorizes LIC-01 commit/push only after successful local gate; merge/main/release/visibility changes forbidden. Registry lock inventory:396 unique npm versions,36 Python pin entries, Glisse1.0.1 MIT. Copyleft candidates include sharp/libvips LGPL, MPL tooling and psycopg; examine use and distribution, do not replace packages. Audit official archive licenses, assets, font versions and repository history before claiming licensing clearance.
+
+
+## LIC-01 — Stage 2: audit and implementation
+
+Owner confirmed branding publication rights and count-rzy/Suren Ayvazyan identities/rights.396 npm versions/400 lock paths and36 Python pins audited from hash-verified official archives.375 legal/reference documents retained; metadata-only declarations and native binary redistribution remain explicitly documented release limitations, not unexplained source incompatibilities. Fonts Geist1.800/Mono1.701 OFL;6 template resources match create-next-app16.4.3; Glisse1.0.1 MIT Kelvin Zhang notice retained. LGPL Psycopg/sharp/libvips, MPL axe-core/cairo and separate Redis8.0.5 AGPL/RSAL/SSPL options analysed. BSD libimagequant2.4.1 fork identified, no blanket GPL conflict claim.
+
+LICENSE/THIRD_PARTY_NOTICES/inventory/review/README/AGENTS/TASK prepared. Only UI change localized copyright in existing auth/chat footers; no CSS. Own package/lock UNLICENSED/private:true, runtime graph unchanged. Frontend8/8/lint/build PASS. Ignored isolated fontTools/Brotli used only for font audit. Next final UTF-8/hash/link/source/secret gate, conditional authorized commit/push and remote5 checks. No dirty-source edits/merge/main/release/visibility/E2EE.
+
+
+## LIC-01 — Stage 3 LOCAL SOURCE-PUBLICATION GATE PASS
+
+UTF-8 strict decode,375 content hashes, notices links and inventory432-component coverage PASS. npm package/lock differ from2a46307 only in own license:UNLICENSED; private:true preserved, entire dependency graph/pins/integrity unchanged. Python requirements unchanged, no backend changes. Original dirty worktree status/head and tracked hashes unchanged; original frontend untracked snapshots unchanged. Source-only legal scope PASS with explicitly documented binary/native packaging blockers and owner confirmations; no dependency replacement. Frontend8/8/lint/build PASS from Stage2; not rerun again. Publish scan/staging/commit remain next; user permits exact LIC-01 commit after local gate, fast-forward existing PR2 only. All5 remote jobs required on new SHA; prior CI is historical. Merge/main/force/release/visibility/E2EE forbidden.
+
+
+## LIC-01 — Stage 4: ready to commit/push
+
+Final publish scan PASS on388 explicit files: LICENSE/notices/review/inventory375 text corpus and narrow UI/docs/metadata changes only. UTF-8/hash/link checks PASS after21 original texts had only trailing whitespace normalized (words unchanged, originals preserved locally). No local credential match, credential pattern, conflict marker, secret/data/build artifacts; source dirty status/head/hashes unchanged. Local source-publication gate PASS; documented native/binary release blockers not waived. User-authorized exact commit: legal: introduce proprietary license and third-party notices (LIC-01), parent2a46307, ordinary fast-forward to existing security branch/PR2. No force/merge/main/release/visibility/E2EE. Remote5 CI pending new SHA; final outcome will be linked in PR2 and saved in ignored local final handoff to keep a single requested commit.

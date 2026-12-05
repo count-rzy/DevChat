@@ -113,3 +113,19 @@ E2EE/PQC implementation, merge и release не выполняются. Evidence:
 - [ ] Commit/push и итоговые5 remote checks фиксируются в [PR #2](https://github.com/count-rzy/DevChat/pull/2/checks) и handoff.
 
 Пройденные локальные75+3 backend/8 frontend checks повторно не запускались. Новый запрос разрешает только commit/push/update PR, не merge/release/main/E2EE.
+
+
+## LIC-01 — Proprietary licensing, 2026-12-05
+
+- [x] LICENSE v1.0 count-rzy2026 All Rights Reserved, inspection only, law/GitHub/third-party carve-outs.
+- [x] Audit396 npm +36 Python pins, Glisse/fonts/templates/history/owner confirmations; THIRD_PARTY_NOTICES/inventory375 license texts.
+- [x] Copyleft obligations and binary/native redistribution blockers explained in LIC-01 review; dependencies not replaced.
+- [x] private:true/license:UNLICENSED and lock metadata; minimal EN/RU copyright in existing footer styles.
+- [x] Frontend8/8 tests, lint/build PASS; runtime dependency versions unchanged.
+- [x] UTF-8/hash/link/source/dependency-invariance local gate PASS.
+- [x] Publish UTF-8/hash/link/secret/artifact scan PASS; исходный dirty worktree сохранён.
+- [ ] Authorized LIC-01 commit/fast-forward push; exact outcome in PR #2 Checks.
+- [ ] All5 remote jobs on new LIC-01 SHA.
+- [ ] Future binary/container compliance and owner decisions — separate release gate.
+
+[LIC-01 review](docs/security/lic-01-license-review.md). Original dirty checkout read-only. No merge/main/release/visibility/E2EE.

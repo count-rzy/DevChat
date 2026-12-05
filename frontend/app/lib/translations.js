@@ -3,6 +3,8 @@ export const SUPPORTED_LANGUAGES = ["en", "ru"];
 
 export const translations = {
   en: {
+    copyrightNotice: "© 2026 count-rzy",
+    proprietaryNotice: "Proprietary software. All Rights Reserved.",
     newMessage: "New message",
     searchChats: "Search chats...",
     searchChatsLabel: "Search chats",
@@ -260,4 +262,9 @@ Object.assign(translations.ru, {
   changeAvatar: "\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0430\u0432\u0430\u0442\u0430\u0440",
   removeAvatar: "\u0423\u0434\u0430\u043b\u0438\u0442\u044c \u0430\u0432\u0430\u0442\u0430\u0440",
   avatarSaveFailed: "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c \u0430\u0432\u0430\u0442\u0430\u0440. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0444\u0430\u0439\u043b \u0438 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u043f\u044b\u0442\u043a\u0443.",
+});
+
+Object.assign(translations.ru, {
+  copyrightNotice: "© 2026 count-rzy",
+  proprietaryNotice: "Проприетарное ПО. Все права защищены.",
 });

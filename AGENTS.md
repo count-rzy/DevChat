@@ -193,3 +193,12 @@ If a requirement is ambiguous, destructive, security-sensitive, or conflicts wit
 - Ask for approval if the decision materially affects architecture, data, or security.
 
 Prefer simple, maintainable solutions over unnecessary abstractions.
+
+## LIC-01 ownership and third-party notices
+
+- DevChat's original materials are proprietary, Copyright (c) 2026 count-rzy, All Rights Reserved; read LICENSE and THIRD_PARTY_NOTICES.md before reuse or distribution.
+- This is a custom proprietary license, not an OSI-approved license. Keep mandatory law/GitHub platform exceptions and third-party rights intact.
+- Do not remove third-party copyright/license/NOTICE files or impose DevChat restrictions on separately licensed components.
+- Keep frontend private:true and license:UNLICENSED, with matching lock root metadata. Do not change runtime versions while updating legal notices.
+- Maintain docs/security/lic-01-license-review.md, exact-version component evidence and third_party/licenses. Analyse copyleft by actual linking/distribution; unresolved rights/provenance are blockers, not permission to replace dependencies.
+- Do not assume Git authorship proves rights ownership or that a new proprietary notice revokes earlier grants. Record and escalate unknown asset/contribution provenance.

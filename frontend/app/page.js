@@ -941,6 +941,7 @@ export default function Home() {
         )}
         <div className={styles.encryptionNote}>
           <span>◆</span> DevChat · {t.persistentMessages}
+          <span title={t.proprietaryNotice}> · {t.copyrightNotice}</span>
           <span className={styles.connectionStatus}> · {backendStatus === "ok" ? t.djangoPostgresConnected : t.serverUnavailable}</span>
           <span className={styles.connectionStatus}> · {t[`realtime${realtimeStatus[0].toUpperCase()}${realtimeStatus.slice(1)}`]}</span>
           {error && <span className={styles.inlineError} role="alert"> · {error}</span>}

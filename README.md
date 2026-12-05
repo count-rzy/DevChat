@@ -1,5 +1,9 @@
 # DevChat
 
+**Proprietary / All Rights Reserved — Copyright (c) 2026 count-rzy.** Publicly viewable source; DevChat is not offered under an open-source license. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Request written permission: [count-rzy](https://github.com/count-rzy).
+
+**Проприетарное ПО / Все права защищены — Copyright (c) 2026 count-rzy.** Исходный код доступен для ознакомления, но не предоставляется по open-source лицензии. Условия: [LICENSE](LICENSE), сторонние права: [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Разрешения: [count-rzy](https://github.com/count-rzy). Обязательные исключения закона, условия GitHub и лицензии сторонних компонентов сохраняются.
+
 **DevChat** is a private messaging web application for a small, invite-only group of users. The project is developed as a full-stack application and a GitHub portfolio project.
 
 **DevChat** — приватный веб-мессенджер для небольшой группы пользователей с регистрацией по приглашениям. Проект разрабатывается с нуля для личного использования и в качестве full-stack проекта в GitHub-портфолио.
@@ -607,7 +611,7 @@ The order can change when a dependency requires it, but each stage should have c
 
 ## 14. License
 
-No license has been selected yet. Do not assume that the project is open-source or add a license without the owner's decision.
+DevChat is proprietary, All Rights Reserved, under the custom [DevChat Proprietary Software License v1.0](LICENSE), not an OSI-approved license. Third-party materials retain their licenses and notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license does not revoke applicable statutory exceptions, GitHub platform rights or third-party rights. For licensing review, provenance limitations and any unresolved blockers, see [LIC-01](docs/security/lic-01-license-review.md).
 
 
 ## PQS-02 security hardening / Усиление безопасности
@@ -627,3 +631,5 @@ See [SECURITY](SECURITY.md), [deployment checklist](docs/security/deployment-che
 The dotenv opt-in must be set in the launching process, before Django imports settings; setting it only inside an unread .env cannot enable loading. Флаг загрузки .env задавайте в запускающем PowerShell заранее.
 
 Final integration / Итоговая интеграция: [review and safe merge order](docs/security/pqs-02-final-integration.md). Local integration gates passed. Atomic PR #2 contains security hardening, Glisse/themes, exact discovery and privacy together; check its current SHA/remote CI before review. Локальные проверки интеграции прошли; единый PR #2 содержит hardening, Glisse/темы, exact discovery и privacy. Remote CI проверяется на новом SHA. Browser/device и реальный deployment остаются отдельной приёмкой. [Dev branch protection](docs/security/dev-branch-protection.md) is an owner-only setup guide; no settings were changed.
+
+Setup and development instructions are for the copyright holder or users with applicable written permission; they do not grant a general use/self-hosting license. Инструкции запуска предназначены правообладателю либо лицам с соответствующим письменным разрешением и сами не дают право использования/развёртывания.

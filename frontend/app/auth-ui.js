@@ -56,7 +56,7 @@ function AuthFrame({ children }) {
       <GlassSurface className={styles.card} aria-labelledby="auth-title">
         {children({ language, t })}
       </GlassSurface>
-      <p className={styles.footer}>DevChat · {t.privateInviteOnly}</p>
+      <p className={styles.footer} title={t.proprietaryNotice}>DevChat · {t.privateInviteOnly} · {t.copyrightNotice}</p>
     </main>
   );
 }
