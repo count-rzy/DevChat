@@ -1,5 +1,25 @@
 # Mobile-first architecture
 
+## MOB-01 — implemented web experience / 2026-12-06
+
+DevChat uses a full-screen conversation list and a full-screen chat below768px; desktop keeps the master/detail layout. Native history entries contain only `?chat=<id>`. In-app Back, browser Back/Forward and authenticated deep links share the same selection. Existing backend membership checks remain authoritative; an inaccessible/invalid selection falls back to the list. Search, profile, language and appearance controls remain reachable.
+
+Черновики, загруженные страницы истории и позиции прокрутки хранятся **только в памяти текущей страницы**, отдельно для каждого диалога. Они переживают Back/Forward, переключение чатов и background/resume без перезагрузки. Закрытие, reload или выгрузка вкладки ОС теряют это состояние; постоянного plaintext cache, offline outbox или автоматической повторной отправки нет. Не сохраняются новые тексты в localStorage/sessionStorage/IndexedDB/CacheStorage; localStorage по-прежнему содержит только настройки языка/темы/эффектов.
+
+Composer is multiline, uses `100dvh`, `viewport-fit=cover`, `interactive-widget=resizes-content` and VisualViewport resize/scroll events where available. Pinch zoom remains enabled. Safe-area padding,44px mobile targets, scrollable authentication/forms and wrapping long text address narrow screens. History stays anchored when loading older pages or reading above the bottom; Latest messages explicitly returns to the bottom. Navigation caches are memory-only and end with the page session.
+
+Long press opens actions without executing them. Pointer movement/scroll cancels the hold; explicit buttons provide accessible alternatives. Reply/reaction/edit/delete still use the existing HTTP/CSRF endpoints and authorization. Server-saved/read indicators retain their existing meaning; HTTP201 is not proof of device delivery.
+
+При hidden/pagehide/offline соединение закрывается; visible/pageshow/online повторно проверяют сессию, запрашивают историю и создают WS заново. Bounded exponential backoff с jitter и heartbeat/pong обнаруживают разрывы; HTTP fallback остаётся. Reconciliation проходит несколько страниц до границы ранее загруженной истории, обновляя сообщения по ID без дубликатов. Список без открытого чата обновляется в foreground. `navigator.onLine` — только сигнал: при отказе сервера запрос может завершиться ошибкой, черновик остаётся; offline send отключён, durable delivery не обещается.
+
+Midnight/Crystal/System and Full/Balanced/Reduced remain available with Glisse1.0.1. Mobile CSS bounds blur and avoids effects on message rows. Reduced-motion uses the Balanced rendering path for a saved Full choice; reduced-transparency uses Reduced. The stored choice is retained, and accessibility preference changes apply live. No new runtime dependencies, backend/model changes, E2EE, Service Worker, push or PWA installation behavior are introduced.
+
+Browser acceptance uses `frontend/tools/mobile-browser-regression.mjs` and `scripts/mob01_browser_fixture.py` on an explicitly isolated, empty `mob01_*` PostgreSQL database. The fixture refuses dotenv, the user DB port and non-loopback configuration. Playwright/browser binaries are external local test tools, absent from runtime manifests. Set `MOB_PLAYWRIGHT_MODULE`, `MOB_FIXTURE_PATH`, `MOB_EVIDENCE_DIR`, `MOB_BASE_URL`, `MOB_API_URL` and optionally `MOB_CHROMIUM_EXECUTABLE`; provision the synthetic backend/frontend before running `node frontend/tools/mobile-browser-regression.mjs`. Private artifacts are retained under ignored `.pqs-test/mob01/`, never committed.
+
+Acceptance PASS:84 viewport/language/theme cases on Chromium151.0.7922.34, Firefox159.0 and WebKit27.2, plus separate targeted lifecycle/touch/history tests on the same unchanged production build. Viewports:320×568,360×800,390×844,430×932,768×1024,1366×768,1920×1080; both languages/themes, plus System and all effect levels. Tests10/10, lint/build PASS; pageErrors0. Private `core-results.json`, `browser-results.json` and screenshots record the two browser scopes. Browser automation, simulated lifecycle events and resized keyboard viewport do not establish physical Android/iOS keyboard, notch/safe-area, native edge gesture, actual OS sleep or Wi-Fi/cellular handoff correctness. Those remain device checks.
+
+## E2EE-00 design reference — future crypto/PWA behavior
+
 Проект будущего UI, **без изменений интерфейса в E2EE-00**. Glisse, Midnight/Crystal/System, Full/Balanced/Reduced, JavaScript/CSS Modules и en/ru сохраняются. [Общая архитектура](../security/e2ee/architecture.md).
 
 Узкий viewport: полноэкранный список и отдельный полноэкранный чат. Chat route/state интегрирован с browser history; Back возвращает список с прежней scroll position. Deep link после auth восстанавливает диалог, plaintext не в URL. Desktop сохраняет master/detail на общей модели данных; смена layout не создаёт второго crypto writer. Breakpoint по размеру, не user-agent.

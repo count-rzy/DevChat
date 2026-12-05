@@ -167,3 +167,20 @@ English: design only; implementation selection BLOCKED. No E2EE/PWA/deployment/s
 - [ ] Owner-managed branch protection remains deferred; no remote settings changed.
 
 Русский: worktree и backup готовы; вход и обмен сообщением проверены через настоящий UI/backend на синтетической БД. После отдельного разрешения миграция пользовательской БД применена; сохранность всех прежних строк/полей подтверждена, digest корректны, неприменённых миграций нет. Branch protection отложена. Дизайн и зависимости не менялись; E2EE, main, merge и release не затрагивались. PR #4 merged и post-merge CI5/5 PASS — исходные сведения пользователя для этого этапа, повторный аудит CI не выполнялся.
+
+## MOB-01 — Mobile First Experience / 2026-12-06
+
+- [x] Full-screen mobile list/chat, Back/Forward/deep link, per-chat in-memory draft/history/scroll, accessible search/profile/settings; desktop preserved.
+- [x] Multiline composer, visual viewport/safe-area handling,44px touch targets, long press + accessible actions, no horizontal overflow, anchored pagination/incoming messages.
+- [x] Liquid Glass settings preserved; reduced-motion/transparency rendering and mobile effect costs addressed without runtime additions.
+- [x] Isolated real HTTP/WS browser gate:84/84 viewport/language/theme cases on Chromium151.0.7922.34, Firefox159.0 and WebKit27.2. Separate same-build targeted regressions on all3 engines PASS: touch actions, draft/scroll navigation, anchored pagination, peer realtime, offline gap61/no duplicates, resume auth/history and resized keyboard viewport; System/Full/Balanced/Reduced and Chromium reduced-transparency checks PASS. Local screenshots retained, pageErrors0.
+- [x] Frontend tests10/10, lint, production build, preservation/scope/UTF-8/secret/whitespace checks PASS. Backend check passed on synthetic configuration; no local full backend/audit rerun.
+- [ ] Physical Android/iOS keyboard, safe-area/edge Back, OS sleep/tab discard and real network handoff QA; owner branch protection remains deferred.
+
+English: drafts/history are memory-only; reload/tab discard loses them. No offline outbox, persistent plaintext cache, E2EE, Service Worker or push. Runtime details and evidence boundaries: [mobile-first architecture](docs/architecture/mobile-first.md). PR #5 was still open/unmerged when MOB-01 began; base is actual remote dev63982fb5. MAINT-02 user migration was already separately approved/applied in the previous task; MOB-01 does not migrate or mutate user data.
+
+Публикация разрешена после этого local gate: commit `feat: implement mobile-first messaging experience (MOB-01)`, feature push и PR→dev, без merge/main/release. Точный опубликованный SHA и5 remote job outcomes фиксируются в PR Checks и private final handoff после создания коммита, чтобы не приписывать результаты будущему SHA. [CI этой ветки](https://github.com/count-rzy/DevChat/actions?query=branch%3Afeature%2Fmob-01-mobile-first).
+
+## MOB-01 ? PR #6 branch synchronization / 2026-12-06
+
+PR #5 is now merged into dev (`96ea40c`). At the owner's explicit request, current `origin/dev` was merged into `feature/mob-01-mobile-first`, preserving the complete MAINT-02 and MOB-01 records above. Earlier statements that PR #5 was open describe the original MOB-01 acceptance only. Application code and dependencies are unchanged by this synchronization. Branch protection and physical-device QA remain deferred. PR #6 remains open; no PR merge, main change or release is authorized. New commit CI is verified separately after publication.

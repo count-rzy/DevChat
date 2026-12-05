@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { GlassButton, GlassInput, GlassSurface } from "./lib/glass-controls";
 import { ThemeControls } from "./lib/theme-controls";
 import { registerAccount } from "./lib/auth";
+import { conversationIdFromSearch, conversationUrl } from "./lib/mobile-chat.mjs";
 import { useAuth } from "./lib/auth-context";
 import {
   getPreferredLanguage,
@@ -67,7 +68,7 @@ export function LoginPage() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   useEffect(() => {
-    if (status === "authenticated") router.replace("/");
+    if (status === "authenticated") router.replace(conversationUrl(conversationIdFromSearch(window.location.search)));
   }, [status, router]);
 
   return <AuthFrame>{({ t }) => (
@@ -82,7 +83,7 @@ export function LoginPage() {
         const formData = new FormData(event.currentTarget);
         try {
           await signIn({ username: formData.get("username"), password: formData.get("password") });
-          router.replace("/");
+          router.replace(conversationUrl(conversationIdFromSearch(window.location.search)));
         } catch (requestError) {
           setError(requestError.status === 401 ? t.invalidCredentials : requestError.status === 429 ? t.tooManyRequests : t.requestFailed);
         } finally {

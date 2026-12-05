@@ -11,10 +11,13 @@ const subscribeTheme = (callback) => {
   window.addEventListener("devchat-theme-change", callback);
   const media = window.matchMedia("(prefers-color-scheme: light)");
   media.addEventListener("change", callback);
+  const accessibility = [window.matchMedia("(prefers-reduced-motion: reduce)"), window.matchMedia("(prefers-reduced-transparency: reduce)")];
+  accessibility.forEach((query) => query.addEventListener("change", callback));
   return () => {
     window.removeEventListener("storage", callback);
     window.removeEventListener("devchat-theme-change", callback);
     media.removeEventListener("change", callback);
+    accessibility.forEach((query) => query.removeEventListener("change", callback));
   };
 };
 
@@ -28,9 +31,14 @@ const getGlass = () => {
 };
 const serverTheme = () => "system";
 const serverGlass = () => "balanced";
+const getEffectiveGlass = () => {
+  if (window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return "reduced";
+  const selected = getGlass();
+  return selected === "full" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "balanced" : selected;
+};
 
 export function useGlassIntensity() {
-  return useSyncExternalStore(subscribeTheme, getGlass, serverGlass);
+  return useSyncExternalStore(subscribeTheme, getEffectiveGlass, serverGlass);
 }
 
 function AppearanceSelect({ label, value, items, onValueChange, full }) {
@@ -42,7 +50,7 @@ function AppearanceSelect({ label, value, items, onValueChange, full }) {
 
 export function ThemeProvider({ children }) {
   const theme = useSyncExternalStore(subscribeTheme, getTheme, serverTheme);
-  const glass = useSyncExternalStore(subscribeTheme, getGlass, serverGlass);
+  const glass = useGlassIntensity();
   const prefersLight = useSyncExternalStore(
     subscribeTheme,
     () => window.matchMedia("(prefers-color-scheme: light)").matches,
@@ -61,6 +69,7 @@ export function ThemeProvider({ children }) {
 export function ThemeControls({ compact = false }) {
   const theme = useSyncExternalStore(subscribeTheme, getTheme, serverTheme);
   const glass = useSyncExternalStore(subscribeTheme, getGlass, serverGlass);
+  const effectiveGlass = useGlassIntensity();
   const language = useSyncExternalStore(subscribeToLanguage, getPreferredLanguage, () => "en");
   const t = translations[language];
   const setChoice = (key, value) => {
@@ -72,7 +81,7 @@ export function ThemeControls({ compact = false }) {
     <div className={`${styles.controls} ${compact ? styles.compact : ""}`}>
       <label>
         <span>{t.appearance}</span>
-        <AppearanceSelect label={t.appearance} full={usesGlisse(glass)} value={theme} onValueChange={(value) => setChoice(THEME_STORAGE_KEY, value)} items={[
+        <AppearanceSelect label={t.appearance} full={usesGlisse(effectiveGlass)} value={theme} onValueChange={(value) => setChoice(THEME_STORAGE_KEY, value)} items={[
           { value: "system", label: t.themeSystem },
           { value: "midnight", label: t.themeMidnight },
           { value: "crystal", label: t.themeCrystal },
@@ -80,7 +89,7 @@ export function ThemeControls({ compact = false }) {
       </label>
       <label>
         <span>{t.glassIntensity}</span>
-        <AppearanceSelect label={t.glassIntensity} full={usesGlisse(glass)} value={glass} onValueChange={(value) => setChoice(GLASS_STORAGE_KEY, value)} items={[
+        <AppearanceSelect label={t.glassIntensity} full={usesGlisse(effectiveGlass)} value={glass} onValueChange={(value) => setChoice(GLASS_STORAGE_KEY, value)} items={[
           { value: "full", label: t.glassFull },
           { value: "balanced", label: t.glassBalanced },
           { value: "reduced", label: t.glassReduced },

@@ -21,12 +21,18 @@ export const metadata = {
   icons: { icon: "/branding/devchat-avatar.png", apple: "/branding/devchat-avatar.png" },
 };
 
+export const viewport = {
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+};
+
 const themeBootstrap = `try {
   const theme = localStorage.getItem("devchat-theme");
   const level = localStorage.getItem("devchat-glass-intensity");
   const light = theme === "crystal" || (theme !== "midnight" && matchMedia("(prefers-color-scheme: light)").matches);
   document.documentElement.dataset.theme = light ? "light" : "dark";
-  document.documentElement.dataset.glassIntensity = ["full", "balanced", "reduced"].includes(level) ? level : "balanced";
+  const selected = ["full", "balanced", "reduced"].includes(level) ? level : "balanced";
+  document.documentElement.dataset.glassIntensity = matchMedia("(prefers-reduced-transparency: reduce)").matches ? "reduced" : selected === "full" && matchMedia("(prefers-reduced-motion: reduce)").matches ? "balanced" : selected;
 } catch { /* Browser preferences may be unavailable. CSS uses the system palette. */ }`;
 
 export default function RootLayout({ children }) {
