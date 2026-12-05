@@ -2,12 +2,14 @@
 
 Audited2026-12-05 against `2a4630763586ab4e8b5e5038528ab02e88af1b0c`. **Distribute this file together with the referenced `third_party/licenses/` documents whenever an authorized distribution includes the corresponding components.** DevChat’s proprietary LICENSE does not replace or restrict their licenses; no ownership of third-party code, templates or fonts is claimed.
 
-Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including transitive, development and optional platform packages. [Inventory](docs/security/lic-01-components.json) records versioned official archives, integrity/hash receipts, license provenance and embedded native versions. [LIC-01 review](docs/security/lic-01-license-review.md) records method and limitations. These notices are not a corresponding-source offer or a clearance for future binaries.
+Scope:408 unique npm versions/412 lock paths and36 Python pin entries, including transitive, development and optional platform packages. [Inventory](docs/security/lic-01-components.json) records versioned official archives, integrity/hash receipts, license provenance and embedded native versions. [LIC-01 review](docs/security/lic-01-license-review.md) records method and limitations. These notices are not a corresponding-source offer or a clearance for future binaries.
+
+MAINT-01 delta2026-12-05: Next/eslint-config-next16.5.0 and required transitive changes audited from official integrity-verified archives; historical LIC-01 base above retained. [Maintenance review](docs/security/maint-01-next-upgrade.md). Vendor notices include new safe-image native packages; avif-parse2.1.0 is MPL-2.0, analysed in the review. No new binary/container clearance.
 
 ## Prominent attribution
 
 - **Glisse1.0.1 — MIT; Copyright (c)2026 Kelvin Zhang.** Full official package notice retained below; its React controls/CSS retain MIT rights.
-- **Next.js16.4.6, React/React DOM19.3.0 — MIT.** Release notices and notices bundled inside Next are retained below.
+- **Next.js16.5.0, React/React DOM19.3.0 — MIT.** Release notices and notices bundled inside Next are retained below.
 - **Geist1.800 / Geist Mono1.701 — OFL1.1; Copyright2024 The Geist Project Authors.** Versions read from actual next/font WOFF2 metadata. [Full OFL notice](third_party/licenses/f12f59163d92084b0473315ae4566cde0c1233d940ae464f5225a69c347cc691.txt). Font licensing/reserved-name conditions remain; fonts not modified by LIC-01 or sold separately.
 - **create-next-app16.4.3 / Vercel template — MIT.** Five SVGs `frontend/public/{file,globe,next,vercel,window}.svg` and `frontend/app/favicon.ico` match the official template archive byte-for-byte. [Original template notice](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt). Next/Vercel marks are third-party marks, without trademark permission or endorsement inferred from MIT.
 - **Django5.2.18 — BSD-3-Clause.** Standard scaffold/framework-origin material retains Django’s rights; notice below.
@@ -15,8 +17,10 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 
 ## Copyleft and distribution boundaries
 
+- **MPL2 (MAINT-01 native addition):** avif-parse2.1.0 is bundled in safe-image0.0.5 platform workers. Full vendor notices are retained below. Covered-file source/notice duties apply upon relevant binary distribution; this does not automatically relicense unrelated DevChat source. See the maintenance review before distributing images/binaries.
+
 - **LGPL3-only:** psycopg/psycopg-binary3.3.6, imported as replaceable modules/native implementation. Preserve LGPL plus incorporated GPL, notices and debugging/replacement/relinking rights. Relevant binary distribution requires the applicable library source and compliant relinking/replacement mechanism; LICENSE expressly preserves those rights.
-- **LGPL3-or-later:** @img/sharp-libvips-*1.3.4 and LGPL portions of sharp0.35.5 platform packages. Release manifests also identify LGPL glib/fribidi/libexif/libheif/librsvg/pango/proxy-libintl and **MPL1.1 cairo**. Exact embedded versions in inventory. Loading an external library is not automatically an obligation to license unrelated DevChat code as GPL.
+- **LGPL3-or-later:** @img/sharp-libvips-*1.3.5 and LGPL portions of sharp0.35.6 platform packages. Release manifests also identify LGPL glib/fribidi/libexif/libheif/librsvg/pango/proxy-libintl and **MPL1.1 cairo**. Exact embedded versions in inventory. Loading an external library is not automatically an obligation to license unrelated DevChat code as GPL.
 - **MPL2:** axe-core4.14.0 is reached through ESLint accessibility tooling. File-level copyleft/source duties apply to covered files upon relevant distribution; those files were not modified. Running lint is distinct from distributing a modified covered work.
 - **GPL:** GPL3 text is included because LGPL3 incorporates it. No GPL-only npm/Python package was identified by the release declarations. The actual libimagequant2.4.1 fork in libvips declares BSD2; do not assign it another release’s GPL license.
 - **AGPL/RSAL/SSPL:** CI references Redis server8.0.5, a separate unmodified service with alternative AGPLv3/RSALv2/SSPLv1 terms, not the MIT Python redis7.4.1 client. No Redis binary/image or modified server source is vendored here. A changed server/network service or redistributed image requires its own license choice/compliance; independent Django code is not assumed to be an AGPL derivative.
@@ -277,205 +281,205 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 - [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fcolour/1.1.0).
 - [package/LICENSE.md](third_party/licenses/e2eaa4603c14cb26f301e88648c12a853fa3f0f5da6d4b0972958c666e7f2ab8.txt).
 
-### @img/sharp-darwin-arm64@0.35.5
+### @img/sharp-darwin-arm64@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-darwin-arm64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-darwin-arm64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-darwin-x64@0.35.5
+### @img/sharp-darwin-x64@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-darwin-x64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-darwin-x64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-freebsd-wasm32@0.35.5
+### @img/sharp-freebsd-wasm32@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-freebsd-wasm32/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-freebsd-wasm32/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-libvips-darwin-arm64@1.3.4
+### @img/sharp-libvips-darwin-arm64@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-darwin-arm64/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-darwin-arm64/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/5dd6d3c034f925604681d49b7bedc71bd08dcf3d0cfc6d16b9f0569497d700dc.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-darwin-x64@1.3.4
+### @img/sharp-libvips-darwin-x64@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-darwin-x64/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-darwin-x64/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/986086beb25bd1b05712a2a0689a64f2e422ae5d7f0d9e46dad44fba3f9a13ff.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-linux-arm@1.3.4
+### @img/sharp-libvips-linux-arm@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-arm/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-arm/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/d2fbff9f36a84a34bd77255a844ae61de18688b15e0b7bd0a41c0c30391660d7.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-linux-arm64@1.3.4
+### @img/sharp-libvips-linux-arm64@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-arm64/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-arm64/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/bdf6919b0ffd7dcd31907ca49f520f26e8543825e0358f51b9036fed428eddb6.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-linux-ppc64@1.3.4
+### @img/sharp-libvips-linux-ppc64@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-ppc64/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-ppc64/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/6fb8b7207acc691c55856a65207571da154ee155b163992f2e7d88620ca55194.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-linux-riscv64@1.3.4
+### @img/sharp-libvips-linux-riscv64@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-riscv64/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-riscv64/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/cd5163af4e88135a82f0cd0b94bbd331e0eff4e5e47d8b5c0d97a55b0dfccfcd.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-linux-s390x@1.3.4
+### @img/sharp-libvips-linux-s390x@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-s390x/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-s390x/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/517dabfb009423898c6aa79a632b7b2110857e0e5c4889c5c1cf85c239270cf3.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-linux-x64@1.3.4
+### @img/sharp-libvips-linux-x64@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-x64/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linux-x64/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/b4fb1a9f5909cfd58edb4177c2028ce3033cf8651aef740a554c1dc58b3c5ee3.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-linuxmusl-arm64@1.3.4
+### @img/sharp-libvips-linuxmusl-arm64@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linuxmusl-arm64/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linuxmusl-arm64/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/1671df5758d1976c073b74d853d5267b286cac16a6492e912afb90b1e3d81be5.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-libvips-linuxmusl-x64@1.3.4
+### @img/sharp-libvips-linuxmusl-x64@1.3.5
 
 - Terms: **LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linuxmusl-x64/1.3.4).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-libvips-linuxmusl-x64/1.3.5).
 - Declared author: Lovell Fuller.
 - [package/README.md](third_party/licenses/df733be80a44f45878f212d7f0859ffd18fbdd8ed988b5226663487732aa1c1c.txt) — release attribution/readme.
-- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — upstream license supplemental.
-- Provenance: registry gitHead or documented upstream reference.
+- [LICENSE](third_party/licenses/b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1.txt) — exact release upstream license supplemental.
+- Provenance: official release metadata gitHead upstream LGPL text; release README retained; binary redistribution remains gated.
 
-### @img/sharp-linux-arm@0.35.5
+### @img/sharp-linux-arm@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-arm/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-arm/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-linux-arm64@0.35.5
+### @img/sharp-linux-arm64@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-arm64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-arm64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-linux-ppc64@0.35.5
+### @img/sharp-linux-ppc64@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-ppc64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-ppc64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-linux-riscv64@0.35.5
+### @img/sharp-linux-riscv64@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-riscv64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-riscv64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-linux-s390x@0.35.5
+### @img/sharp-linux-s390x@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-s390x/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-s390x/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-linux-x64@0.35.5
+### @img/sharp-linux-x64@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-x64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linux-x64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-linuxmusl-arm64@0.35.5
+### @img/sharp-linuxmusl-arm64@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linuxmusl-arm64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linuxmusl-arm64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-linuxmusl-x64@0.35.5
+### @img/sharp-linuxmusl-x64@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linuxmusl-x64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-linuxmusl-x64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-wasm32@0.35.5
+### @img/sharp-wasm32@0.35.6
 
 - Terms: **Apache-2.0 AND LGPL-3.0-or-later AND MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-wasm32/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-wasm32/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-webcontainers-wasm32@0.35.5
+### @img/sharp-webcontainers-wasm32@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-webcontainers-wasm32/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-webcontainers-wasm32/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-win32-arm64@0.35.5
+### @img/sharp-win32-arm64@0.35.6
 
 - Terms: **Apache-2.0 AND LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-win32-arm64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-win32-arm64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-win32-ia32@0.35.5
+### @img/sharp-win32-ia32@0.35.6
 
 - Terms: **Apache-2.0 AND LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-win32-ia32/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-win32-ia32/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @img/sharp-win32-x64@0.35.5
+### @img/sharp-win32-x64@0.35.6
 
 - Terms: **Apache-2.0 AND LGPL-3.0-or-later**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-win32-x64/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/%40img%2Fsharp-win32-x64/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
@@ -529,88 +533,149 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 - [LICENSE](third_party/licenses/3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215.txt) — upstream license supplemental.
 - Provenance: registry gitHead or documented upstream reference.
 
-### @next/env@16.4.6
+### @next/env@16.5.0
 
 - Terms: **MIT**; transitive / runtime.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fenv/16.4.6).
-- Declared author: Next.js Team.
-- [package/README.md](third_party/licenses/d9749351b98624c72b1183db9b577a39d7be192f7380e1220c486b30dacdf979.txt) — release attribution/readme.
-- [package/dist/index.d.ts](third_party/licenses/dd80b1e600d00f5c6a6ba23f455b84a7db121219e68f89f10552c54ba46e4dc9.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fenv/16.5.0).
+- Declared author: Next.js Team <support@vercel.com>.
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
-### @next/eslint-plugin-next@16.4.6
+### @next/eslint-plugin-next@16.5.0
 
 - Terms: **MIT**; transitive / development.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Feslint-plugin-next/16.4.6).
-- [package/README.md](third_party/licenses/676f78a4be309f5b9d88726a02b86318a94273f73041550ada1401176622054f.txt) — release attribution/readme.
-- [package/dist/index.d.ts](third_party/licenses/428fbb43ab6e964fc33a17eb50874986622a5ac108696b53ee0cbfb58e51aeb7.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Feslint-plugin-next/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
-### @next/swc-darwin-arm64@16.4.6
+### @next/safe-image-optimization@0.0.5
 
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-darwin-arm64/16.4.6).
-- [package/README.md](third_party/licenses/147093bfcbd0d2d966965acd83354452e1fa523a0a6f4ab490c9f3ecc58f1663.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
 
-### @next/swc-darwin-x64@16.4.6
+### @next/safe-image-optimization-darwin-arm64@0.0.5
 
 - Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-darwin-x64/16.4.6).
-- [package/README.md](third_party/licenses/240b321450f839719b09ef1a01fb860a1bb8dbd2d4c85e1065b5621cafe573ae.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-darwin-arm64/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/a41ed0657c5547d2dac6640018a83707965cdccd332e791fdcee04bcf80d008d.txt).
 
-### @next/swc-linux-arm64-gnu@16.4.6
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-arm64-gnu/16.4.6).
-- [package/README.md](third_party/licenses/0e11596ccb496c263c1092ea17780fc8aa3804580a21a2cdab625154bf8c5e53.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
-
-### @next/swc-linux-arm64-musl@16.4.6
+### @next/safe-image-optimization-darwin-x64@0.0.5
 
 - Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-arm64-musl/16.4.6).
-- [package/README.md](third_party/licenses/1dd8bcb8a53cb170d4ee107887af37abedc0008209a48a8a2bb41644f638f29b.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-darwin-x64/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/f945e340c51f624ea2a1baeee6fe0a34cab8f405c822d2ff3cc75253de89d015.txt).
 
-### @next/swc-linux-x64-gnu@16.4.6
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-x64-gnu/16.4.6).
-- [package/README.md](third_party/licenses/51237b67abf6f129819a5159e50722e3cd6e7cd172544ee31ca57ae7bc9b2eeb.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
-
-### @next/swc-linux-x64-musl@16.4.6
+### @next/safe-image-optimization-freebsd-wasm@0.0.5
 
 - Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-x64-musl/16.4.6).
-- [package/README.md](third_party/licenses/a6afa209378b43bc3d6d572f9929a2cb2c49bf320dbfbaeb21ce9d5f19ca569c.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-freebsd-wasm/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/0ea3788517cf37ee9c74e5853d43c0d9f5454e5baeb0a899030d236ef31f9a06.txt).
 
-### @next/swc-win32-arm64-msvc@16.4.6
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-win32-arm64-msvc/16.4.6).
-- [package/README.md](third_party/licenses/a61ee869cd9052ccec97aeaca73ba6c2ccbb24cd5ac728b210e2cb6feecd1906.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
-
-### @next/swc-win32-x64-msvc@16.4.6
+### @next/safe-image-optimization-linux-arm64-gnu@0.0.5
 
 - Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-win32-x64-msvc/16.4.6).
-- [package/README.md](third_party/licenses/0933eefa9f366c758e21c15b6b41407a6a3dd994509441f9fffc749e89e3d249.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-linux-arm64-gnu/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/8bd6940ab552629c8111113357a0be608910b889e4218e8228282cc8f05f5845.txt).
+
+### @next/safe-image-optimization-linux-arm64-musl@0.0.5
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-linux-arm64-musl/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/debf8fadaf30c3678ecc62de24b4bebf25a28a5bdfb8b303698fa061011f3a11.txt).
+
+### @next/safe-image-optimization-linux-riscv64-gnu@0.0.5
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-linux-riscv64-gnu/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/f4c02277aa3e0426edb1881e1e26fad80b10472656d92c1e71ba8adf81a7c496.txt).
+
+### @next/safe-image-optimization-linux-x64-gnu@0.0.5
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-linux-x64-gnu/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/5209becb3427f329fcbe65524b1df577e99a11a681d703a66e98ec0c93ea9ee0.txt).
+
+### @next/safe-image-optimization-linux-x64-musl@0.0.5
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-linux-x64-musl/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/b0f11354b87cead17696dc07033f959c91b7765a74487738a8ce1161b75d0f6d.txt).
+
+### @next/safe-image-optimization-webcontainers-wasm@0.0.5
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-webcontainers-wasm/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/e3e9c744126fc135ec78e34bf8b6ddd33f3024c5d4422f2f2cb6fb60cac30c2b.txt).
+
+### @next/safe-image-optimization-win32-arm64-msvc@0.0.5
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-win32-arm64-msvc/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/3bdcf71abc04ce2a69f96969b43eeebfe8920790778d73086c6c1ba5db8b2d58.txt).
+
+### @next/safe-image-optimization-win32-x64-msvc@0.0.5
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-win32-x64-msvc/0.0.5).
+- [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
+- [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/06fdee18a925b9d0e0ca30a2ad50c9fc990c8c776c1a227ecb2def7e042a76f8.txt).
+
+### @next/swc-darwin-arm64@16.5.0
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-darwin-arm64/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-darwin-x64@16.5.0
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-darwin-x64/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-linux-arm64-gnu@16.5.0
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-arm64-gnu/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-linux-arm64-musl@16.5.0
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-arm64-musl/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-linux-x64-gnu@16.5.0
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-x64-gnu/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-linux-x64-musl@16.5.0
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-x64-musl/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-win32-arm64-msvc@16.5.0
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-win32-arm64-msvc/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-win32-x64-msvc@16.5.0
+
+- Terms: **MIT**; transitive / runtime; optional.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-win32-x64-msvc/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
 ### @nodelib/fs.scandir@2.1.5
 
@@ -642,10 +707,10 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 - [Official exact-version metadata](https://registry.npmjs.org/%40rtsao%2Fscc/1.1.0).
 - [package/LICENSE](third_party/licenses/bfdefb3f2e265c9380c8b0e99ac6675b903e7e36f39b238be56283c00c1453fa.txt).
 
-### @swc/helpers@0.5.23
+### @swc/helpers@0.5.24
 
 - Terms: **Apache-2.0**; transitive / runtime.
-- [Official exact-version metadata](https://registry.npmjs.org/%40swc%2Fhelpers/0.5.23).
+- [Official exact-version metadata](https://registry.npmjs.org/%40swc%2Fhelpers/0.5.24).
 - Declared author: 강동윤.
 - [package/LICENSE](third_party/licenses/21da174fa23042e1b27dce5a4f691c0340f8df53dbc3e435f2646a9d0ea8c3ec.txt).
 
@@ -1356,13 +1421,11 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 - Declared author: Nicholas C. Zakas.
 - [package/LICENSE](third_party/licenses/3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c.txt).
 
-### eslint-config-next@16.4.6
+### eslint-config-next@16.5.0
 
 - Terms: **MIT**; direct / development.
-- [Official exact-version metadata](https://registry.npmjs.org/eslint-config-next/16.4.6).
-- [package/dist/index.d.ts](third_party/licenses/1e36d150c6ffb15c8817050f6992fea733a342e7a36ba43d45ee0be27a0a7e97.txt) — release attribution/readme.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt) — same release upstream MIT notice.
-- Provenance: Next16.4.6 shared upstream license.
+- [Official exact-version metadata](https://registry.npmjs.org/eslint-config-next/16.5.0).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
 ### eslint-import-resolver-node@0.3.10
 
@@ -2177,10 +2240,10 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 - [package/index.js (license/attribution header)](third_party/licenses/377291299f02236e817059fffcc70b8f2b0bb7bdeacf2cbc6db11cabf37fe2f9.txt) — exact release code header.
 - Provenance: release README declaration; upstream license file absent at release ref.
 
-### next@16.4.6
+### next@16.5.0
 
 - Terms: **MIT**; direct / runtime.
-- [Official exact-version metadata](https://registry.npmjs.org/next/16.4.6).
+- [Official exact-version metadata](https://registry.npmjs.org/next/16.5.0).
 - [package/dist/compiled/@babel/runtime/LICENSE](third_party/licenses/117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76.txt).
 - [package/dist/compiled/@hapi/accept/LICENSE](third_party/licenses/1ec1b2be10575c4edcd1130bfbc9a410d7a77b4b9756f2471f7f54f8d507f9d6.txt).
 - [package/dist/compiled/@mswjs/interceptors/ClientRequest/LICENSE](third_party/licenses/bb3a5cb8fb224f632970e31425348f556f7a83b165d5384ea5e142575f5c412e.txt).
@@ -2231,10 +2294,9 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 - [package/dist/compiled/ignore-loader/LICENSE](third_party/licenses/62ba766e9b50f9b175b0229f4ea03e93730c9180408acec50dd617e9ae1fa059.txt).
 - [package/dist/compiled/image-size/LICENSE](third_party/licenses/3109783dad7527b490aabc49c3cb148573c19b41b843e70cf9388a93f3d7fccd.txt).
 - [package/dist/compiled/ipaddr.js/LICENSE](third_party/licenses/62568a2d1337b77171ecca9db10579163446de1ba6151678e81f06cdc199971b.txt).
-- [package/dist/compiled/is-animated/LICENSE](third_party/licenses/e08c030e1274fadc495c71e0489612f0c74673b69ae8e41460526c233a94a728.txt).
+- [package/dist/compiled/is-animated/LICENSE](third_party/licenses/cf44b6617904cbdfb4938b2096eed5250297d9b5f6ecb472274a9ae7e746d0a2.txt).
 - [package/dist/compiled/is-docker/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
 - [package/dist/compiled/is-wsl/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
-- [package/dist/compiled/jest-worker/LICENSE](third_party/licenses/52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85.txt).
 - [package/dist/compiled/json5/LICENSE](third_party/licenses/53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927.txt).
 - [package/dist/compiled/loader-runner/LICENSE](third_party/licenses/498d39c83164cf8de195090f5564fc0308ab271344ca2f95484a7f1020952d00.txt).
 - [package/dist/compiled/loader-utils2/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
@@ -2605,14 +2667,14 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 
 ### semver@7.8.5
 
-- Terms: **ISC**; transitive / runtime.
+- Terms: **ISC**; transitive / development.
 - [Official exact-version metadata](https://registry.npmjs.org/semver/7.8.5).
 - Declared author: GitHub Inc..
 - [package/LICENSE](third_party/licenses/4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b.txt).
 
 ### semver@7.8.6
 
-- Terms: **ISC**; transitive / development.
+- Terms: **ISC**; transitive / runtime.
 - [Official exact-version metadata](https://registry.npmjs.org/semver/7.8.6).
 - Declared author: GitHub Inc..
 - [package/LICENSE](third_party/licenses/4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b.txt).
@@ -2638,10 +2700,10 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 - Declared author: Jordan Harband.
 - [package/LICENSE](third_party/licenses/5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292.txt).
 
-### sharp@0.35.5
+### sharp@0.35.6
 
 - Terms: **Apache-2.0**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/sharp/0.35.5).
+- [Official exact-version metadata](https://registry.npmjs.org/sharp/0.35.6).
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
@@ -2817,7 +2879,7 @@ Scope:396 unique npm versions/400 lock paths and36 Python pin entries, including
 
 ### tslib@2.8.1
 
-- Terms: **0BSD**; transitive / runtime.
+- Terms: **0BSD**; transitive / runtime; optional.
 - [Official exact-version metadata](https://registry.npmjs.org/tslib/2.8.1).
 - Declared author: Microsoft Corp..
 - [package/LICENSE.txt](third_party/licenses/5989359645911c04a140c49d89496b13feca980bbf36d2250a12d3b9d06250d6.txt).

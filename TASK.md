@@ -141,3 +141,17 @@ E2EE/PQC implementation, merge и release не выполняются. Evidence:
 - [ ] Crypto/mobile/PWA tests, independent integration audit/deployment/release не выполнялись.
 
 English: design only; implementation selection BLOCKED. No E2EE/PWA/deployment/security guarantees are claimed implemented by this task.
+
+## MAINT-01 — workspace sync / Next.js upgrade,2026-12-05
+
+- [x] PR #3 merged, актуальный remote dev d7b343f; отдельный permanent DevChat-maint01 / feature/maint-01-next-upgrade.
+- [x] Inventory dirty checkout, verified private filesystem/Git bundle backup и PostgreSQL dump; исходные env/media/БД/файлы не менялись.
+- [x] Контролируемое next/eslint-config-next16.5.0 и необходимая transitive closure; React/Glisse/ESLint/Python pins сохранены.
+- [x]52-version license delta, vendor notices, MPL avif-parse2.1.0 analysis, current inventory/notices/texts обновлены; LIC-01 binary/container gates сохраняются.
+- [x] Frontend8/8, lint/build, npm audit0, Edge fixture30 cases PASS; не physical-device/chat E2E verification.
+- [x] Final local gate:22 publish files,776 links, strict UTF-8/legal canonical hashes/limited lock/scope/secrets PASS; original88 files/status/HEAD unchanged. Real PostgreSQL18 isolated backup restore PASS, own cluster stopped.
+- [ ] Remote CI on new MAINT-01 SHA after publication.
+- [ ] Existing accounts.0004_invitation_lifecycle against user DB — separate owner approval, NOT applied.
+- [ ] **2026-12-15:** recheck [official Next security announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026), read released advisories, select exact patched16.5.x, update lock/legal delta, run tests/lint/build/audit and request deployment review.16.5.0 is not that unreleased fix; no CVEs/affected range invented.
+
+[MAINT-01 review](docs/security/maint-01-next-upgrade.md). No E2EE/design/main/merge/release/user migration. English: maintenance preparation only; December15 patched release and user-DB migration remain separate gates.
