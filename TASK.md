@@ -155,3 +155,15 @@ English: design only; implementation selection BLOCKED. No E2EE/PWA/deployment/s
 - [ ] **2026-12-15:** recheck [official Next security announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026), read released advisories, select exact patched16.5.x, update lock/legal delta, run tests/lint/build/audit and request deployment review.16.5.0 is not that unreleased fix; no CVEs/affected range invented.
 
 [MAINT-01 review](docs/security/maint-01-next-upgrade.md). No E2EE/design/main/merge/release/user migration. English: maintenance preparation only; December15 patched release and user-DB migration remain separate gates.
+
+## MAINT-02 — Workspace & Database Readiness / 2026-12-06
+
+- [x] Permanent `DevChat-maint01` synchronized to fetched `origin/dev` `63982fb5a136a3ba1b413c69db38f66da8eb9561` on `maintenance/maint-02`; original dirty checkout unchanged.
+- [x] Original 88 files/HEAD/status and previous backup verified; workspace `.env`/media and all user database rows preserved. Previous database backup matches current data.
+- [x] Fresh private custom PostgreSQL backup: SHA-256/TOC and full isolated restore verified; no local data or secrets published.
+- [x] Django system check and migration drift check PASS; initial plan contained only `accounts.0004_invitation_lifecycle`. Restored-copy rehearsal PASS, preserving all legacy rows and validating invite digest backfill; existing expiry/revocation remain NULL.
+- [x] Isolated PostgreSQL18 + Daphne + Next16.5 dev + installed headless Edge smoke PASS: EN/RU UI login, send201, peer WebSocket receipt, reload persistence, unauthenticated401, missing-CSRF403, pageErrors0. Synthetic data only; services stopped. Full suite/build/audits not repeated; physical-device and production checks not claimed.
+- [x] Separate owner approval received; `accounts.0004_invitation_lifecycle` applied to user database. Every legacy row/field preserved, invite digests validated, `.env`/media unchanged; system check and `migrate --check` PASS, no pending migrations.
+- [ ] Owner-managed branch protection remains deferred; no remote settings changed.
+
+Русский: worktree и backup готовы; вход и обмен сообщением проверены через настоящий UI/backend на синтетической БД. После отдельного разрешения миграция пользовательской БД применена; сохранность всех прежних строк/полей подтверждена, digest корректны, неприменённых миграций нет. Branch protection отложена. Дизайн и зависимости не менялись; E2EE, main, merge и release не затрагивались. PR #4 merged и post-merge CI5/5 PASS — исходные сведения пользователя для этого этапа, повторный аудит CI не выполнялся.
