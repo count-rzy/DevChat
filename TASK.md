@@ -129,3 +129,15 @@ E2EE/PQC implementation, merge и release не выполняются. Evidence:
 - [ ] Future binary/container compliance and owner decisions — separate release gate.
 
 [LIC-01 review](docs/security/lic-01-license-review.md). Original dirty checkout read-only. No merge/main/release/visibility/E2EE.
+
+## E2EE-00 — Mobile-first architecture / 2026-12-05
+
+- [x] Проверены merged PR #2 и actual remote dev9f2e094; отдельный permanent worktree/feature branch, исходный dirty checkout не изменяется.
+- [x] Созданы12 requested documents: [index](docs/security/e2ee/architecture.md), threats/protocols/keys/browser/envelope/migration/tests/ADR/mobile/PWA/deployment.
+- [x] Exact versions/licenses/audit scope: Signal PQXDH+Triple Ratchet — основное направление; libsignal0.109.1 AGPL/Node/browser blockers объяснены; Matrix WASM19.1.0 Apache-2.0 — conditional classical reserve; OpenMLS0.9.0 рассмотрен.
+- [x] Определены prototype gates/E2EE-01–07 и malicious-JS/device/history ограничения. Runtime/UI/dependencies/schema/data не изменяются.
+- [x] Финальный docs gate:15 Markdown files strict UTF-8,55 local links, diff/secret/scope checks PASS; original86 file hashes/status/HEAD unchanged. Runtime tests не повторялись: только Markdown.
+- [ ] E2EE-01 implementation input gate — BLOCKED; E2EE-02–07 не начаты.
+- [ ] Crypto/mobile/PWA tests, independent integration audit/deployment/release не выполнялись.
+
+English: design only; implementation selection BLOCKED. No E2EE/PWA/deployment/security guarantees are claimed implemented by this task.
