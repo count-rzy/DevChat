@@ -1,0 +1,87 @@
+DevChat Proprietary Software License v1.0
+
+Copyright (c) 2026 count-rzy. All Rights Reserved.
+
+1. Scope and rights holder
+
+This notice applies only to the original DevChat source code, documentation,
+artwork and other materials in this repository to the extent that count-rzy
+owns or is authorized to license the relevant rights (the "DevChat Materials").
+It does not claim ownership of third-party components or contributions owned
+by others. Third-party materials are governed by their own applicable terms;
+see THIRD_PARTY_NOTICES.md and the accompanying license texts.
+
+2. Source availability; no general license
+
+The DevChat Materials are publicly available for viewing and inspection only.
+Public availability does not make DevChat open-source software or grant a
+license to use, run, deploy, reproduce, modify or distribute it. This is a
+custom proprietary notice and license, not an OSI-approved open-source license.
+Except for the limited inspection purpose and the exceptions in section 4,
+all rights are reserved. Access to this repository is not written permission
+for any other use.
+
+3. Activities requiring prior written permission
+
+Without prior written permission from count-rzy, you may not, in whole or in
+part, directly or indirectly:
+
+(a) copy or distribute the source code or other DevChat Materials;
+(b) modify, adapt, translate or create derivative works of them;
+(c) publish, distribute or otherwise provide original or modified builds;
+(d) incorporate or use them in another project, product or service;
+(e) use or operate DevChat for commercial or non-commercial purposes;
+(f) independently deploy, self-host or provide hosted access to DevChat;
+(g) rebrand DevChat, claim authorship of another person's work, or misrepresent
+    its origin, ownership, sponsorship or endorsement;
+(h) remove, obscure or alter copyright, attribution, license or other
+    proprietary notices, including required third-party notices; or
+(i) sell, rent, sublicense, transfer or otherwise exploit rights in the
+    DevChat Materials.
+
+The inspection purpose in section 2 is the only purpose permitted by this
+notice itself. Permission for other activities must be specific and written;
+silence, repository access, an invitation to a running service or submission
+of a contribution does not constitute that permission.
+
+4. Mandatory exceptions, GitHub and existing rights
+
+Nothing in this notice restricts rights or exceptions that cannot lawfully
+be excluded under applicable law, including applicable copyright exceptions.
+Nothing overrides rights or licenses that GitHub or GitHub users receive
+under the applicable GitHub Terms of Service, including the platform's
+viewing, hosting, reproduction and forking permissions to the extent those
+terms provide them. Those platform permissions do not themselves constitute
+a separate general license from count-rzy for use outside their scope.
+
+Nothing in this notice restricts any rights granted by the licenses of
+third-party materials, including rights to copy, modify, replace, relink,
+reverse engineer for debugging modifications where permitted, or distribute
+those materials under their own terms. When those terms conflict with this
+notice, the third-party terms control for the third-party materials and any
+rights they necessarily confer. Preserve the applicable notices.
+
+This notice does not retroactively revoke any valid prior license or impose
+new restrictions on materials over which count-rzy has no licensing authority.
+No assignment of a contributor's rights is implied. No trademark license or
+right to imply endorsement is granted.
+
+5. No warranty; limited liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE DEVCHAT MATERIALS ARE
+PROVIDED "AS IS", WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, COUNT-RZY IS NOT LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE
+DEVCHAT MATERIALS OR THEIR USE. THESE EXCLUSIONS DO NOT APPLY TO LIABILITY OR
+RIGHTS THAT CANNOT LAWFULLY BE EXCLUDED OR LIMITED.
+
+6. Permissions and interpretation
+
+Request written permission from count-rzy through:
+https://github.com/count-rzy
+
+A separate written agreement may grant permissions on different terms.
+Invalidity of one provision does not affect other provisions to the extent
+permitted by applicable law. No particular governing law or jurisdiction is
+selected by this notice; mandatory applicable law remains controlling.

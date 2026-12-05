@@ -1,205 +1,138 @@
-# DevChat — приватный мессенджер
+<div align="center">
 
-Небольшой приватный мессенджер для ограниченного круга людей. Проект создаётся для личного использования и в качестве проекта в GitHub-портфолио.
+<img src="https://raw.githubusercontent.com/count-rzy/DevChat/d4becebd868ab0fc323baa2df292412947e3f190/frontend/public/branding/devchat-avatar.png" alt="DevChat" width="100" />
 
-**Текущий этап: Wave 1 — Foundation.**
+# DevChat
 
-Проект разрабатывается с нуля. Описанные в плане функции являются будущими задачами, пока их реализация не проверена.
+**A private space for real conversations.**  
+*Свои люди. Своё пространство.*
 
-## С чего начать
+![Status](https://img.shields.io/badge/Status-Pre--release-7489c5?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Mobile%20First%20Web-526c9d?style=flat-square)
+![License](https://img.shields.io/badge/License-Proprietary-35405a?style=flat-square)
+[![Security CI](https://github.com/count-rzy/DevChat/actions/workflows/security.yml/badge.svg?branch=dev)](https://github.com/count-rzy/DevChat/actions/workflows/security.yml)
 
-1. Прочитать этот README перед началом работы.
-2. Проверить текущую структуру проекта и состояние Git.
-3. Выполнять задачи текущей волны, не переходя к следующим без необходимости.
-4. После изменений запускать соответствующие проверки и обновлять этот README при изменении архитектуры или статуса проекта.
+[Development source](https://github.com/count-rzy/DevChat/tree/dev) · [Roadmap](https://github.com/count-rzy/DevChat/blob/dev/TASK.md) · [Security](https://github.com/count-rzy/DevChat/blob/dev/SECURITY.md) · [License](LICENSE)
 
-## Стек
+</div>
 
-| Слой | Технологии |
-|---|---|
-| Frontend | Next.js, React, JavaScript, CSS Modules |
-| Backend | Python, Django, Django REST Framework |
-| Database | PostgreSQL 18 |
-| Realtime | Django Channels, WebSockets |
-| Infrastructure | Git, GitHub; хостинг определить позднее |
+---
 
-Redis добавлять только при необходимости. Не подключать новые технологии без конкретной задачи.
+## Overview / О проекте
 
-## Структура проекта
+**DevChat** is an invite-only, one-to-one real-time web messenger for a small trusted group. It brings together a distinctive Liquid Glass interface, a mobile-first experience and carefully engineered privacy and security.
 
-```text
-DevChat/
-├── backend/
-│   ├── .venv/
-│   ├── config/
-│   ├── apps/
-│   ├── manage.py
-│   ├── requirements.txt
-│   └── .env.example
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-├── README.md
-└── .gitignore
-```
+**DevChat** — закрытый веб-мессенджер для небольшой группы приглашённых пользователей. Личные диалоги, адаптивный интерфейс Liquid Glass и поэтапное усиление безопасности — основные направления проекта.
 
-Это целевая структура, а не список уже существующих файлов. Допускается менять внутреннюю организацию, сохраняя разделение frontend и backend.
+> **Development snapshot · 2026-12-06**  
+> The default branch is the public project showcase and future stable release branch. The active application source is in [`dev`](https://github.com/count-rzy/DevChat/tree/dev). No stable v1.0 or production deployment has been released yet.  
+> В `main` пока находится витрина проекта. Рабочий код доступен в `dev`. Стабильного релиза и production-развёртывания пока нет.
 
-- `backend/` — API, авторизация, бизнес-логика и работа с PostgreSQL.
-- `frontend/` — страницы, компоненты и интерфейс пользователя.
-- `.venv/` — Python-окружение внутри `backend/`.
-- `.env` — локальные переменные окружения и секреты; не коммитить.
-- `.env.example` — перечень необходимых переменных без реальных секретов.
-- `.gitignore` — исключения для локальных файлов, зависимостей и секретов.
+## Experience / Возможности
 
-## Волна 1 — Foundation
+| Area | Current development implementation |
+| :--- | :--- |
+| Accounts | Invite-only registration, persistent Django sessions, editable profiles and avatars |
+| Discovery | Exact-username search without a public user directory |
+| Messaging | Private 1:1 conversations, text history, replies, edits, soft deletion and reactions |
+| Realtime | Authenticated WebSockets, typing, read indicators, reconnect and history recovery |
+| Mobile | Full-screen conversation list and chat, Back/Forward navigation, keyboard-aware composer, touch actions |
+| Appearance | Midnight Glass, Crystal Glass, System; Full, Balanced and Reduced effects; EN/RU |
+| Development | PowerShell launcher, dependency locks, automated checks and verified database backup/restore |
 
-Цель — получить минимальную работающую основу приложения, на которой можно строить мессенджер.
+### Liquid Glass
 
-### Backend
+**Midnight Glass** — deep, dark surfaces and soft highlights.  
+**Crystal Glass** — a light, clean and translucent visual language.
 
-- [ ] Создать виртуальное окружение Python в `backend/.venv/`.
-- [ ] Установить Django, Django REST Framework, драйвер PostgreSQL и необходимые зависимости.
-- [ ] Создать Django-проект с конфигурацией в `backend/config/`.
-- [ ] Подключить PostgreSQL через переменные окружения.
-- [ ] Использовать существующую локальную базу `devchat_db`.
-- [ ] Подготовить `.env.example`.
-- [ ] Настроить `.gitignore`.
-- [ ] Проверить проект командой `python manage.py check`.
-- [ ] Применить миграции и проверить подключение к PostgreSQL.
-- [ ] Создать `GET /api/health/` для проверки состояния backend.
+The interface is designed for both desktop and mobile browsers. MOB-02 introduces floating navigation, refined authentication screens, consistent controls and 30-day session persistence. Browser-engine checks have passed; physical-device verification remains open.
 
-### Frontend
+## Technology / Стек
 
-- [ ] Создать приложение Next.js внутри `frontend/`.
-- [ ] Использовать JavaScript, не TypeScript.
-- [ ] Настроить CSS Modules.
-- [ ] Создать минимальную стартовую страницу DevChat.
-- [ ] Настроить адрес backend через переменную окружения.
-- [ ] Подготовить адаптивную основу для мобильных устройств и компьютеров.
-- [ ] Не реализовывать полноценный интерфейс чатов, авторизацию и профили на этом этапе.
+<div align="center">
 
-### Интеграция
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-242938?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+![Python](https://img.shields.io/badge/Python-243b56?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-123c32?style=for-the-badge&logo=django&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-9f3636?style=for-the-badge&logo=redis&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-242938?style=for-the-badge&logo=githubactions&logoColor=white)
 
-- [ ] Проверить независимый запуск backend и frontend.
-- [ ] Проверить доступность health endpoint.
-- [ ] Настроить CORS для локального frontend без разрешения любых источников в production.
-- [ ] Проверить, что секреты и виртуальные окружения не попадают в Git.
-- [ ] Добавить в README актуальные инструкции локального запуска.
+</div>
 
-### Критерии завершения
+| Layer | Implementation |
+| :--- | :--- |
+| Frontend | Next.js 16.5.0, React 19.3, JavaScript, CSS Modules, Glisse |
+| Backend | Django, Django REST Framework, Channels / ASGI |
+| Data | PostgreSQL 18, Redis cache and channel layer |
+| Delivery | HTTP API, WebSocket events |
+| Quality | GitHub Actions, frontend/backend tests, dependency advisories, Windows/Linux lock installation |
 
-Волна 1 завершена, когда:
+## Development history / История разработки
 
-1. Django запускается без ошибок.
-2. Backend подключается к `devchat_db`.
-3. Миграции выполняются успешно.
-4. `GET /api/health/` возвращает успешный ответ.
-5. Next.js запускается и отображает стартовую страницу.
-6. Frontend может обратиться к backend.
-7. Инструкции запуска проверены.
-8. В Git нет секретов и локальных зависимостей.
+| Milestone | Status |
+| :--- | :--- |
+| Foundation, accounts and messaging | Complete |
+| PQS-01 — Security inventory | Complete |
+| PQS-02 — Security hardening and integration | Complete |
+| LIC-01 — Proprietary licensing | Complete |
+| E2EE-00 — Cryptographic architecture | Documentation complete; implementation blocked |
+| MAINT-01 — Dependency maintenance | Complete |
+| MAINT-02 — Database readiness and backup verification | Complete |
+| MOB-01 — Mobile-first experience | Complete |
+| MOB-02 — Visual redesign and session persistence | Complete |
+| E2EE implementation, encrypted attachments | Planned |
+| PWA and private push notifications | Planned |
+| Physical-device QA, production deployment and final audit | Pending |
 
-## План следующих волн
+See the [live task tracker](https://github.com/count-rzy/DevChat/blob/dev/TASK.md) for details and verification boundaries.
 
-### Wave 2 — Accounts & Invitations
+## Security / Безопасность
 
-- Регистрация по имени пользователя, паролю и пригласительному коду.
-- Закрытая регистрация по действительным приглашениям.
-- Безопасное хранение паролей средствами Django.
-- Вход, выход и получение данных текущего пользователя.
-- Базовая защита API и валидация запросов.
+DevChat uses invite-only access, server-side conversation authorization, HttpOnly session cookies, CSRF protection, WebSocket session revalidation, dependency auditing and fail-closed production configuration.
 
-### Wave 3 — Chats & Messages
+**End-to-end encryption is not implemented yet.** Current message contents are stored in plaintext on the server. Cryptographic architecture is documented, but production library selection remains blocked pending browser compatibility, licensing and independent security validation. Post-quantum E2EE is a research goal, not a current security guarantee.
 
-- Приватные диалоги один на один.
-- Создание диалогов и получение списка чатов.
-- Отправка и получение текстовых сообщений.
-- Редактирование и удаление сообщений.
-- Ответы и реакции.
-- Проверка прав доступа на стороне backend.
+**Сквозное шифрование пока не реализовано.** Сейчас содержимое сообщений доступно серверу. Внедрение E2EE и постквантовой защиты требует выбора проверенной реализации и дальнейшего аудита.
 
-### Wave 4 — User Interface
+[Security policy](https://github.com/count-rzy/DevChat/blob/dev/SECURITY.md) · [Cryptographic architecture](https://github.com/count-rzy/DevChat/tree/dev/docs/security/e2ee)
 
-- Страницы входа и регистрации.
-- Список диалогов и окно переписки.
-- Отправка сообщений через API.
-- Минималистичный интерфейс.
-- Тёмная и светлая темы.
-- Адаптивная работа на телефонах и компьютерах.
+## Repository / Репозиторий
 
-### Wave 5 — Realtime & Attachments
+| Branch | Purpose |
+| :--- | :--- |
+| `main` | Project showcase and future stable releases |
+| [`dev`](https://github.com/count-rzy/DevChat/tree/dev) | Active development, application source and detailed documentation |
+| `feature/*` | Isolated development tasks, reviewed through pull requests |
 
-- Django Channels и WebSockets.
-- Мгновенное получение сообщений.
-- Индикатор набора текста.
-- Статусы доставки и прочтения.
-- Загрузка изображений и файлов с ограничениями по размеру и типу.
+Setup instructions and the full technical documentation are available in the [development README](https://github.com/count-rzy/DevChat/blob/dev/README.md). The production release remains subject to the security, licensing and deployment gates.
 
-### Wave 6 — Testing & Deployment
+## License / Лицензия
 
-- Тесты авторизации, доступа к чатам и сообщений.
-- Проверка типичных уязвимостей и обработка ошибок.
-- Улучшение интерфейса и пользовательского опыта.
-- Документация развёртывания.
-- Выбор хостинга и подготовка production-окружения.
+**DevChat Proprietary Software License v1.0**  
+Copyright © 2026 count-rzy. All Rights Reserved.
 
-План может меняться по мере разработки. Не реализовывать последующие волны раньше времени без необходимости.
+Public visibility does not make DevChat open-source software. The original DevChat materials are available for inspection; modification, reuse, redistribution and deployment require prior written permission, subject to applicable law, GitHub terms and third-party licenses.
 
-## Правила Git
+DevChat — проприетарное ПО. Публичный доступ к исходному коду не предоставляет общего разрешения на его модификацию, использование или распространение.
 
-- `main` — основная стабильная ветка; не использовать для непосредственной разработки.
-- `dev` — основная ветка разработки.
-- Для задач использовать отдельные ветки от актуальной `dev`, например `feature/wave-1-foundation`.
-- Не коммитить напрямую в `dev` и `main`.
-- Перед началом работы проверять актуальность ветки `dev`.
-- Завершённые изменения отправлять через Pull Request в `dev`.
-- Перед PR запускать доступные проверки и просматривать изменённые файлы.
-- Не перезаписывать чужие изменения и не выполнять принудительный push без необходимости.
-- Не создавать дополнительные ветки без причины.
-- Не коммитить `.env`, пароли, токены, `.venv/`, `node_modules/` и локальные базы данных.
+- [Full license](LICENSE)
+- [Third-party notices and attributions](https://github.com/count-rzy/DevChat/blob/dev/THIRD_PARTY_NOTICES.md)
+- [Third-party license texts](https://github.com/count-rzy/DevChat/tree/dev/third_party)
+- Permission requests: [count-rzy](https://github.com/count-rzy)
 
-Если GitHub-репозиторий и ветки ещё не настроены, сначала проверить их фактическое состояние, а затем подготовить их без потери локальных изменений.
+The dependency notices referenced in the license accompany the application source on `dev`; this showcase branch does not distribute those dependencies.
 
-## Правила работы с Codex
+---
 
-- Перед изменениями изучать README и существующую структуру проекта.
-- Сначала проверять текущую реализацию, затем предлагать изменения.
-- Работать над конкретной задачей текущей волны.
-- Не переписывать архитектуру целиком без необходимости.
-- Не добавлять зависимости без обоснования.
-- Не хранить секреты в исходном коде.
-- Не отключать механизмы защиты ради упрощения разработки.
-- Не считать задачу завершённой без соответствующих проверок.
-- При ошибках сообщать причину, выполненные действия и оставшиеся проблемы.
-- Обновлять README, если изменились архитектура, команды запуска или статус реализации.
-- Не утверждать, что функция реализована, если её работа не проверена.
-- При неоднозначных требованиях, влияющих на архитектуру или безопасность, сначала объяснять проблему и предлагать решение.
+<div align="center">
 
-## Принципы безопасности
+**DevChat · Built by [count-rzy](https://github.com/count-rzy)**
 
-- Мессенджер предназначен для ограниченного круга пользователей.
-- Регистрация доступна только по действительным приглашениям.
-- Backend отвечает за авторизацию и проверку доступа к данным.
-- Пользователь может читать и изменять только разрешённые ему данные.
-- Секреты не хранятся в Git.
-- В production используется HTTPS.
-- Сквозное шифрование (E2EE) пока не входит в требования. Не заявлять о его наличии.
-- Перед публичным развёртыванием проверить хранение сессий или токенов, защиту от перебора паролей, загрузку файлов, ограничения запросов и обработку ошибок.
+*Private by design. Personal by nature.*
 
-## Текущий статус
+© 2026 count-rzy
 
-**Wave 1 — Foundation: подготовка.**
-
-- [x] Созданы корневые папки `backend/` и `frontend/`.
-- [x] Установлен PostgreSQL 18.
-- [x] Создана локальная база `devchat_db`.
-- [x] Восстановлен доступ к локальному PostgreSQL.
-- [ ] Создан Django-проект.
-- [ ] Настроено Python-окружение и установлены зависимости.
-- [ ] Подключён Django к PostgreSQL.
-- [ ] Создано приложение Next.js.
-- [ ] Проверена интеграция frontend и backend.
-
-Отмечать задачи выполненными только после фактической проверки.
+</div>
