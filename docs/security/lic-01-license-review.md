@@ -54,3 +54,7 @@ LICENSE, THIRD_PARTY_NOTICES, exact-version inventory/text corpus prepared. Depe
 Text-preservation note: upstream legal wording is unchanged; UTF-8/LF, trailing line whitespace and final blank lines were normalized. Original hash-verified archives and original text copies remain in ignored local audit evidence.
 
 Formatting note: sqlparse’s original RST License heading used seven equals signs, which Git interprets as a conflict marker. Only that heading underline was transcribed as dashes; all license wording is unchanged and the original remains in hash-verified archive evidence.
+
+## MAINT-01 delta,2026-12-05
+
+Current inventory/notices now track Next16.5.0 and52 changed npm versions, including safe-image0.0.5 vendor notices/MPL-2.0 avif-parse2.1.0; Python/resources unchanged. [Maintenance review](maint-01-next-upgrade.md) records exact scope and distribution duties. Original LIC-01 acceptance above is historical; binary/native/container blockers remain open for actual artifacts.

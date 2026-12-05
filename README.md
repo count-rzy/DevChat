@@ -635,3 +635,9 @@ Final integration / Итоговая интеграция: [review and safe merg
 Setup and development instructions are for the copyright holder or users with applicable written permission; they do not grant a general use/self-hosting license. Инструкции запуска предназначены правообладателю либо лицам с соответствующим письменным разрешением и сами не дают право использования/развёртывания.
 
 E2EE-00 architecture / Архитектура E2EE-00: [design index](docs/security/e2ee/architecture.md). Documentation only: E2EE/PWA are not implemented; protocol implementation is BLOCKED pending browser/library/license gates. Только проектирование: внедрение E2EE/PWA не выполнено, выбор реализации заблокирован до проверки библиотеки, браузеров и лицензии.
+
+## MAINT-01 / Next.js16.5.0
+
+Next.js and eslint-config-next are pinned to16.5.0; React/Glisse and UI are unchanged. [Maintenance review and workspace/database limits](docs/security/maint-01-next-upgrade.md). The official December15 security patch is still upcoming;16.5.0 is preparatory, not that fix.
+
+Next.js/eslint-config-next обновлены до16.5.0; React/Glisse/дизайн сохранены. Новое постоянное окружение: DevChat-maint01, исходный dirty checkout сохранён отдельно. Перед использованием обновлённого backend учтите неприменённую accounts.0004; миграции пользовательской БД не выполнялись. Подробности и границы проверок — в review выше.
