@@ -9,7 +9,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Pre--release-7489c5?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Mobile%20First%20Web-526c9d?style=flat-square)
-![License](https://img.shields.io/badge/License-Proprietary-35405a?style=flat-square)
+![License](https://img.shields.io/badge/License-AGPL--3.0--only-35405a?style=flat-square)
 [![Security CI](https://github.com/count-rzy/DevChat/actions/workflows/security.yml/badge.svg?branch=dev)](https://github.com/count-rzy/DevChat/actions/workflows/security.yml)
 
 [Development source](https://github.com/count-rzy/DevChat/tree/dev) · [Roadmap](https://github.com/count-rzy/DevChat/blob/dev/TASK.md) · [Security](https://github.com/count-rzy/DevChat/blob/dev/SECURITY.md) · [License](LICENSE)
@@ -87,7 +87,8 @@ The interface is designed for both desktop and mobile browsers. MOB-02 introduce
 | Foundation, accounts and messaging | Complete |
 | PQS-01 — Security inventory | Complete |
 | PQS-02 — Security hardening and integration | Complete |
-| LIC-01 — Proprietary licensing | Complete |
+| LIC-01 — Proprietary licensing (historical) | Superseded by LIC-02 |
+| LIC-02 — AGPL-3.0-only transition | Legal documents adopted in this revision; merge pending |
 | E2EE-00 — Cryptographic architecture | Documentation complete; implementation blocked |
 | MAINT-01 — Dependency maintenance | Complete |
 | MAINT-02 — Database readiness and backup verification | Complete |
@@ -121,19 +122,13 @@ Setup instructions and the full technical documentation are available in the [de
 
 ## License / Лицензия
 
-**DevChat Proprietary Software License v1.0**  
-Copyright © 2026 count-rzy. All Rights Reserved.
+Original DevChat code, documentation and cleared original artwork are licensed under **AGPL-3.0-only**, Copyright (c) 2026 count-rzy. Modification, forks, commercial use, redistribution and self-hosting are permitted under [LICENSE](LICENSE). No separate copyright permission is required for those licensed activities. Third-party materials retain their own licenses.
 
-Public visibility does not make DevChat open-source software. The original DevChat materials are available for inspection; modification, reuse, redistribution and deployment require prior written permission, subject to applicable law, GitHub terms and third-party licenses.
+Оригинальный код, документация и оригинальная графика DevChat предоставляются по **AGPL-3.0-only**, Copyright (c) 2026 count-rzy. Модификации, форки, коммерческое использование, распространение и self-hosting разрешены на условиях [LICENSE](LICENSE). Сторонние лицензии сохраняются.
 
-DevChat — проприетарное ПО. Публичный доступ к исходному коду не предоставляет общего разрешения на его модификацию, использование или распространение.
+See [copyright and authorship](COPYRIGHT.md), [trademark policy](TRADEMARK.md), [Corresponding Source policy](CORRESPONDING_SOURCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Trademark rights are separate from copyright permissions; this policy adds no restriction to AGPL-covered code. Earlier licenses and valid grants for earlier copies remain historical facts.
 
-- [Full license](LICENSE)
-- [Third-party notices and attributions](https://github.com/count-rzy/DevChat/blob/dev/THIRD_PARTY_NOTICES.md)
-- [Third-party license texts](https://github.com/count-rzy/DevChat/tree/dev/third_party)
-- Permission requests: [count-rzy](https://github.com/count-rzy)
-
-The dependency notices referenced in the license accompany the application source on `dev`; this showcase branch does not distribute those dependencies.
+This branch contains the project showcase and legal documents only; application source and dependency notices are on [`dev`](https://github.com/count-rzy/DevChat/tree/dev). No application or laboratory files are imported by this transition.
 
 ---
 
