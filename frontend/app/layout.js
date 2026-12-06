@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "glisse/styles.css";
 import "./globals.css";
+import "./motion.css";
 import { AuthProvider } from "./lib/auth-context";
 import { ThemeProvider } from "./lib/theme-controls";
 

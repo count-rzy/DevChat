@@ -25,7 +25,7 @@ export function GlassSurface({ children, ...props }) {
 // Keep optical decoration separate from form state and focus.
 export function GlassLens({ className }) {
   const intensity = useGlassIntensity();
-  return <div className={className} aria-hidden="true">
+  return <div className={className} data-optical-lens aria-hidden="true">
     {usesGlisse(intensity) && <Glass variant="regular" style={{ position: "absolute", inset: 0, borderRadius: "inherit" }} />}
   </div>;
 }

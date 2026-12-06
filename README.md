@@ -1,5 +1,13 @@
 # DevChat
 
+### MOTION-01 / Living Liquid Glass
+
+Motion tokens, animated navigation/settings, message arrivals, native-scroll
+atmosphere and adaptive optical effects extend the approved MOB-02 design.
+Implementation and verification boundaries: [MOTION-01](docs/architecture/motion-01.md).
+
+Русский: motion-система дополняет утверждённый MOB-02; границы проверок описаны по ссылке выше.
+
 ### Local development / MOB-02 visual review
 
 Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-DevChat.ps1`

@@ -40,7 +40,19 @@ export function useGlassIntensity() {
   return useSyncExternalStore(subscribeTheme, getEffectiveGlass, serverGlass);
 }
 
-function AppearanceSelect({ label, value, items, onValueChange }) {
+function AppearanceSelect({ label, value, items, onValueChange, compact }) {
+  if (!compact) return <div className={styles.segmented} role="group" aria-label={label} style={{ "--segment": items.findIndex(item => item.value === value) }}>
+    <span className={styles.segmentIndicator} aria-hidden="true" />
+    {items.map((item, index) => <button key={item.value} type="button" aria-pressed={value === item.value} tabIndex={value === item.value ? 0 : -1}
+      onClick={() => onValueChange(item.value)} onKeyDown={event => {
+        const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!direction && event.key !== "Home" && event.key !== "End") return;
+        event.preventDefault();
+        const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + direction + items.length) % items.length;
+        onValueChange(items[next].value);
+        event.currentTarget.parentElement.querySelectorAll("button")[next].focus();
+      }}>{item.label}</button>)}
+  </div>;
   return <select aria-label={label} value={value} onChange={(event) => onValueChange(event.target.value)}>
     {items.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
   </select>;
@@ -59,6 +71,9 @@ export function ThemeProvider({ children }) {
     const root = document.documentElement;
     root.dataset.theme = resolvedTheme(theme, prefersLight);
     root.dataset.glassIntensity = glass;
+    if (glass === "reduced" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.getAnimations().forEach(animation => animation.cancel());
+    }
   }, [theme, glass, prefersLight]);
 
   return children;
@@ -76,22 +91,22 @@ export function ThemeControls({ compact = false }) {
 
   return (
     <div className={`${styles.controls} ${compact ? styles.compact : ""}`}>
-      <label>
+      <div className={styles.control}>
         <span>{t.appearance}</span>
-        <AppearanceSelect label={t.appearance} value={theme} onValueChange={(value) => setChoice(THEME_STORAGE_KEY, value)} items={[
+        <AppearanceSelect compact={compact} label={t.appearance} value={theme} onValueChange={(value) => setChoice(THEME_STORAGE_KEY, value)} items={[
           { value: "system", label: t.themeSystem },
           { value: "midnight", label: t.themeMidnight },
           { value: "crystal", label: t.themeCrystal },
         ]} />
-      </label>
-      <label>
+      </div>
+      <div className={styles.control}>
         <span>{t.glassIntensity}</span>
-        <AppearanceSelect label={t.glassIntensity} value={glass} onValueChange={(value) => setChoice(GLASS_STORAGE_KEY, value)} items={[
+        <AppearanceSelect compact={compact} label={t.glassIntensity} value={glass} onValueChange={(value) => setChoice(GLASS_STORAGE_KEY, value)} items={[
           { value: "full", label: t.glassFull },
           { value: "balanced", label: t.glassBalanced },
           { value: "reduced", label: t.glassReduced },
         ]} />
-      </label>
+      </div>
     </div>
   );
 }

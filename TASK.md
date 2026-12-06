@@ -197,3 +197,22 @@ PR #5 is now merged into dev (`96ea40c`). At the owner's explicit request, curre
 English: local redesign approved by owner; physical devices and owner branch protection remain deferred. No new runtime dependencies, schema changes, E2EE or PWA. Private evidence stays under ignored `.pqs-test/mob02/`.
 
 Publication: existing local acceptance is retained without rerunning tests. Exact published SHA, PR and five remote CI outcomes are recorded in PR Checks and the private publication receipt after publication; no result is attributed to a future SHA.
+
+
+## MOTION-01 — Living Liquid Glass / 2026-12-06
+
+- [x] `feature/motion-01` created from fetched remote dev `d4becebd868ab0fc323baa2df292412947e3f190`; approved MOB-02 design preserved.
+- [x] Shared duration/easing/stagger/press tokens, rail indicator, settings segments, glass highlights, theme transitions, dialog/menu motion, mobile panels, arrival-only messages, reactions/badges, skeletons and typing dots.
+- [x] Native scroll retained: edge fades, themed scrollbar with WebKit fallback, localized floating date, latest-message transition, anchored pagination and memory-only position/drafts. Connection/recovery overlays avoid moving history.
+- [x] Auth entrance, optical emblem, focus/validation and autofill styling; stable input identity/values/focus. No green horizontal auth line reproduced; origin remains unresolved.
+- [x] Unit tests15/15, lint and production build PASS. Chromium/Firefox/WebKit motion gate108 auth combinations +2 forced Chromium autofill cases; viewport matrix84/84 and all3 real HTTP/WS core regressions PASS (synthetic data, pageErrors0).
+- [x] Last focus/scrollbar/press/date/arrival refinements verified on the final build:6/6 desktop/mobile cases across3 engines. Keyboard Tab/Shift+Tab/return, discovery autofocus, locale date reset, only-new-ID animation and Reduced cancellation PASS.
+- [x] Browser profiling and two short synthetic WebM recordings prepared. Isolated Chromium6 samples: p95 frame16.8–17.0ms, max50ms, CLS0, long tasks0; raw CDP traces retained. Headless lab evidence only.
+- [x] Owner visually approved MOTION-01; approved runtime frozen.
+- [ ] Physical Android/iOS keyboard/GPU/OS checks and real saved-credential Firefox autofill.
+- [ ] Green-line provenance if the owner can still reproduce it. Do not assign a cause without evidence.
+- [x] Owner explicitly authorized the exact MOTION-01 commit, ordinary push and PR to dev; merge/release/main changes remain forbidden. Final SHA/PR/five-job CI results are recorded after publication in PR Checks and the private receipt.
+
+Русский: motion-система реализована поверх MOB-02; frontend/backend контракты, зависимости, лицензии, пользовательская БД и E2EE не менялись. Проверки используют отдельную синтетическую БД. Handoff и [описание motion](docs/architecture/motion-01.md) обновлены; записи и profiling — в ignored `.pqs-test/motion01/`. Визуальная приёмка владельцем пройдена; физические устройства остаются открытыми.
+
+- [x] MOTION-01 owner-review servers restored: localhost3000/8000 HTTP200; Django check/migration readiness PASS, no migration applied. Synthetic services stopped.
