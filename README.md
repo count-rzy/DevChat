@@ -30,9 +30,11 @@ Credentials and chat text are not stored in browser storage.
 MOB-02 — локальный редизайн для визуального утверждения владельцем; commit/push/PR
 до отдельного утверждения запрещены. Проверки физических устройств остаются открытыми.
 
-**Proprietary / All Rights Reserved — Copyright (c) 2026 count-rzy.** Publicly viewable source; DevChat is not offered under an open-source license. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Request written permission: [count-rzy](https://github.com/count-rzy).
+Original DevChat code, documentation and cleared original artwork are licensed under **AGPL-3.0-only**, Copyright (c) 2026 count-rzy. Modification, forks, commercial use, redistribution and self-hosting are permitted under [LICENSE](LICENSE). No separate copyright permission is required for those licensed activities. Third-party materials retain their own licenses.
 
-**Проприетарное ПО / Все права защищены — Copyright (c) 2026 count-rzy.** Исходный код доступен для ознакомления, но не предоставляется по open-source лицензии. Условия: [LICENSE](LICENSE), сторонние права: [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Разрешения: [count-rzy](https://github.com/count-rzy). Обязательные исключения закона, условия GitHub и лицензии сторонних компонентов сохраняются.
+Оригинальный код, документация и оригинальная графика DevChat предоставляются по **AGPL-3.0-only**, Copyright (c) 2026 count-rzy. Модификации, форки, коммерческое использование, распространение и self-hosting разрешены на условиях [LICENSE](LICENSE). Сторонние лицензии сохраняются.
+
+See [copyright and authorship](COPYRIGHT.md), [trademark policy](TRADEMARK.md), [Corresponding Source policy](CORRESPONDING_SOURCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Trademark rights are separate from copyright permissions; this policy adds no restriction to AGPL-covered code. Earlier licenses and valid grants for earlier copies remain historical facts.
 
 **DevChat** is a private messaging web application for a small, invite-only group of users. The project is developed as a full-stack application and a GitHub portfolio project.
 
@@ -645,7 +647,11 @@ The order can change when a dependency requires it, but each stage should have c
 
 ## 14. License
 
-DevChat is proprietary, All Rights Reserved, under the custom [DevChat Proprietary Software License v1.0](LICENSE), not an OSI-approved license. Third-party materials retain their licenses and notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license does not revoke applicable statutory exceptions, GitHub platform rights or third-party rights. For licensing review, provenance limitations and any unresolved blockers, see [LIC-01](docs/security/lic-01-license-review.md).
+Original DevChat code, documentation and cleared original artwork are licensed under **AGPL-3.0-only**, Copyright (c) 2026 count-rzy. Modification, forks, commercial use, redistribution and self-hosting are permitted under [LICENSE](LICENSE). No separate copyright permission is required for those licensed activities. Third-party materials retain their own licenses.
+
+Оригинальный код, документация и оригинальная графика DevChat предоставляются по **AGPL-3.0-only**, Copyright (c) 2026 count-rzy. Модификации, форки, коммерческое использование, распространение и self-hosting разрешены на условиях [LICENSE](LICENSE). Сторонние лицензии сохраняются.
+
+See [copyright and authorship](COPYRIGHT.md), [trademark policy](TRADEMARK.md), [Corresponding Source policy](CORRESPONDING_SOURCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Trademark rights are separate from copyright permissions; this policy adds no restriction to AGPL-covered code. Earlier licenses and valid grants for earlier copies remain historical facts.
 
 
 ## PQS-02 security hardening / Усиление безопасности
@@ -666,7 +672,7 @@ The dotenv opt-in must be set in the launching process, before Django imports se
 
 Final integration / Итоговая интеграция: [review and safe merge order](docs/security/pqs-02-final-integration.md). Local integration gates passed. Atomic PR #2 contains security hardening, Glisse/themes, exact discovery and privacy together; check its current SHA/remote CI before review. Локальные проверки интеграции прошли; единый PR #2 содержит hardening, Glisse/темы, exact discovery и privacy. Remote CI проверяется на новом SHA. Browser/device и реальный deployment остаются отдельной приёмкой. [Dev branch protection](docs/security/dev-branch-protection.md) is an owner-only setup guide; no settings were changed.
 
-Setup and development instructions are for the copyright holder or users with applicable written permission; they do not grant a general use/self-hosting license. Инструкции запуска предназначены правообладателю либо лицам с соответствующим письменным разрешением и сами не дают право использования/развёртывания.
+Setup and self-hosting are permitted under AGPL-3.0-only. Запуск и self-hosting разрешены на условиях AGPL-3.0-only. Deployment source-delivery duties remain subject to [CORRESPONDING_SOURCE.md](CORRESPONDING_SOURCE.md).
 
 E2EE-00 architecture / Архитектура E2EE-00: [design index](docs/security/e2ee/architecture.md). Documentation only: E2EE/PWA are not implemented; protocol implementation is BLOCKED pending browser/library/license gates. Только проектирование: внедрение E2EE/PWA не выполнено, выбор реализации заблокирован до проверки библиотеки, браузеров и лицензии.
 

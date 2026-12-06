@@ -1,3 +1,5 @@
+> **Historical E2EE-00 assessment:** proprietary licensing assumptions below are superseded by owner-approved AGPL-3.0-only in LIC-02.1. Technical findings are preserved; this legal transition does not rerun or approve cryptographic integration. See [LICENSE](../../../LICENSE).
+
 # Protocol / implementation comparison
 
 Проверено2026-12-05 по official releases, tagged manifests и полным license texts. Ничего не установлено. Latest — snapshot, не upgrade policy. Bundle/CPU/RAM/energy **не измерены**, browser matrix DevChat **не проверена**.

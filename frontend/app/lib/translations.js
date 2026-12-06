@@ -19,7 +19,7 @@ export const translations = {
     latestMessages: "Latest messages",
     offlineDraft: "Offline · draft kept on this page",
     copyrightNotice: "© 2026 count-rzy",
-    proprietaryNotice: "Proprietary software. All Rights Reserved.",
+    proprietaryNotice: "AGPL-3.0-only. Copyright (c) 2026 count-rzy.",
     newMessage: "New message",
     searchChats: "Search chats...",
     searchChatsLabel: "Search chats",
@@ -296,5 +296,5 @@ Object.assign(translations.ru, {
 
 Object.assign(translations.ru, {
   copyrightNotice: "© 2026 count-rzy",
-  proprietaryNotice: "Проприетарное ПО. Все права защищены.",
+  proprietaryNotice: "AGPL-3.0-only. Авторские права (c) 2026 count-rzy.",
 });

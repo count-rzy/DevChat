@@ -1,3 +1,22 @@
+## LIC-02.1 — 2026-12-06 / License adoption
+
+Owner count-rzy approved AGPL-3.0-only and confirmed rights over original code and
+graphical materials. This revision replaces current proprietary licensing;
+earlier LIC-01 statements below are historical. Third-party grants remain intact.
+Владелец утвердил AGPL-3.0-only и подтвердил права на оригинальный код и графику;
+предыдущие записи LIC-01 сохранены как история, сторонние лицензии не изменены.
+
+- [x] Official unchanged AGPLv3 text, copyright/trademark/source policies and matching package metadata.
+- [x] Separate clean dev and documentation-only main branches; no Wire lab/evidence/dependency import.
+- [ ] Owner review and merge of both separate PRs.
+- [ ] Before deployment: verified exact-version Corresponding Source bundle and prominent EN/RU source access.
+- [ ] Future Wire integration: artifact-specific GPL/source notices and independent security review.
+
+See [execution report](docs/legal/lic-02/README.md). No runtime versions, database,
+design or AGENTS files are changed. Historical AGENTS licensing instructions are
+superseded by the owner's LIC-02.1 directive; they do not add copyright conditions.
+Publication/CI results are reported on the PRs, not assumed in this document.
+
 # Статус задач DevChat
 
 Отмечены только пункты, наличие которых подтверждено текущей реализацией. Ручная проверка в браузере остаётся отдельным незавершённым пунктом.

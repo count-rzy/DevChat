@@ -1,10 +1,21 @@
 # Third-Party Notices — DevChat
 
-Audited2026-12-05 against `2a4630763586ab4e8b5e5038528ab02e88af1b0c`. **Distribute this file together with the referenced `third_party/licenses/` documents whenever an authorized distribution includes the corresponding components.** DevChat’s proprietary LICENSE does not replace or restrict their licenses; no ownership of third-party code, templates or fonts is claimed.
+Audited2026-12-05 against `2a4630763586ab4e8b5e5038528ab02e88af1b0c`. **Distribute this file together with the referenced `third_party/licenses/` documents whenever a distribution includes the corresponding components.** DevChat’s AGPL-3.0-only LICENSE does not replace or restrict their licenses; no ownership of third-party code, templates or fonts is claimed.
 
 Scope:408 unique npm versions/412 lock paths and36 Python pin entries, including transitive, development and optional platform packages. [Inventory](docs/security/lic-01-components.json) records versioned official archives, integrity/hash receipts, license provenance and embedded native versions. [LIC-01 review](docs/security/lic-01-license-review.md) records method and limitations. These notices are not a corresponding-source offer or a clearance for future binaries.
 
 MAINT-01 delta2026-12-05: Next/eslint-config-next16.5.0 and required transitive changes audited from official integrity-verified archives; historical LIC-01 base above retained. [Maintenance review](docs/security/maint-01-next-upgrade.md). Vendor notices include new safe-image native packages; avif-parse2.1.0 is MPL-2.0, analysed in the review. No new binary/container clearance.
+
+## LIC-02 adoption — 2026-12-06
+
+Original DevChat materials now use AGPL-3.0-only; third-party licenses, notices,
+replacement/relinking rights and source obligations remain intact. All existing
+component entries and license-text files are preserved. Runtime dependencies are
+unchanged. Wire CoreCrypto is not added by this transition; a future GPLv3-linked
+combination must preserve GPL terms and satisfy AGPLv3 section 13 for the combined
+work. GPLv3 section 13 permits this combination without relabeling Wire as AGPL.
+See [Corresponding Source policy](CORRESPONDING_SOURCE.md). This source-only legal
+transition does not certify future browser/WASM/container distributions.
 
 ## Prominent attribution
 
