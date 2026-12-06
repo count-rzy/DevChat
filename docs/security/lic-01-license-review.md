@@ -1,3 +1,5 @@
+> **LIC-02.1 supersession, 2026-12-06:** original DevChat materials in this revision are AGPL-3.0-only, approved by count-rzy with original code/artwork rights confirmed. Proprietary licensing constraints below describe the historical LIC-01/E2EE-00 snapshot, not current copyright conditions. Library, artifact-source and security review gates remain separate; this change does not publish or enable E2EE. See [current license](../../LICENSE).
+
 # LIC-01 — Proprietary licensing review, 2026-12-05
 
 ## Scope and finding

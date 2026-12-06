@@ -1,3 +1,5 @@
+> **Historical E2EE-00 assessment:** proprietary licensing assumptions below are superseded by owner-approved AGPL-3.0-only in LIC-02.1. Technical findings are preserved; this legal transition does not rerun or approve cryptographic integration. See [LICENSE](../../../LICENSE).
+
 # ADR-001 — protocol selection
 
 2026-12-05. **Architecture proposal; implementation BLOCKED.** Owner не утвердил новую legal/infrastructure модель.

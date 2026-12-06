@@ -19,5 +19,5 @@
     "eslint": "^9",
     "eslint-config-next": "16.5.0"
   },
-  "license": "UNLICENSED"
+  "license": "AGPL-3.0-only"
 }
