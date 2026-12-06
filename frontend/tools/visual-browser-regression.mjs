@@ -85,7 +85,7 @@ try { if (!process.env.MOB_SESSION_ONLY) {
     const dialog = app.getByRole("dialog");
     await dialog.waitFor();
     for (const level of ["balanced", "reduced", "full"]) {
-      await dialog.getByLabel(translations.en.glassIntensity, { exact: true }).selectOption(level);
+      await dialog.getByRole("group", { name: translations.en.glassIntensity, exact: true }).getByRole("button", { name: translations.en[{ full: "glassFull", balanced: "glassBalanced", reduced: "glassReduced" }[level]], exact: true }).click();
       assert(await dialog.isVisible());
     }
     await shot(app, prefix + "-settings");
@@ -94,9 +94,9 @@ try { if (!process.env.MOB_SESSION_ONLY) {
     await app.getByRole("dialog").waitFor();
     const displayName = app.getByRole("dialog").locator("input[maxlength='80']");
     await displayName.fill("Unsaved profile draft");
-    await app.getByRole("dialog").getByLabel(translations.en.glassIntensity, { exact: true }).selectOption("reduced");
+    await app.getByRole("dialog").getByRole("button", { name: translations.en.glassReduced, exact: true }).click();
     assert.equal(await displayName.inputValue(), "Unsaved profile draft");
-    await app.getByRole("dialog").getByLabel(translations.en.glassIntensity, { exact: true }).selectOption("full");
+    await app.getByRole("dialog").getByRole("button", { name: translations.en.glassFull, exact: true }).click();
     await shot(app, prefix + "-profile");
     await app.keyboard.press("Escape");
     await app.locator(`[data-conversation-id="${fixture.primaryConversationId}"]`).click();

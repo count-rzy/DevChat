@@ -35,6 +35,7 @@ import { mergeMessage } from "./lib/messages.mjs";
 import { getCurrentUser } from "./lib/auth";
 import { conversationIdFromSearch, conversationUrl, nearHistoryBottom, reconnectDelay } from "./lib/mobile-chat.mjs";
 import { useChatViewport } from "./lib/use-chat-viewport";
+import { motionDuration, useMessageMotion, useScrollAtmosphere, useRailIndicator, Skeleton, TypingDots, ConnectionNotice } from "./lib/motion";
 
 const subscribeNetwork = (callback) => {
   window.addEventListener("online", callback);
@@ -114,6 +115,18 @@ function MessageReadStatus({ isRead, savedLabel, readLabel }) {
 
 function GlassDialog({ title, eyebrow, closeLabel, onClose, children }) {
   const dialogRef = useRef(null);
+  const closingRef = useRef(false);
+  async function requestClose() {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    const node = dialogRef.current;
+    const duration = node ? motionDuration(node, "--motion-exit") : 0;
+    if (duration) {
+      node.parentElement.animate([{ opacity: 1 }, { opacity: 0 }], { duration, fill: "forwards" });
+      try { await node.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(8px) scale(.98)" }], { duration, easing: "ease-in", fill: "forwards" }).finished; } catch { /* Unmounted during navigation. */ }
+    }
+    onClose();
+  }
   useEffect(() => {
     const previousFocus = document.activeElement;
     const target = dialogRef.current?.querySelector("#username-discovery") || dialogRef.current?.querySelector("button");
@@ -122,20 +135,21 @@ function GlassDialog({ title, eyebrow, closeLabel, onClose, children }) {
   }, []);
   function handleDialogKeyDown(event) {
     if (event.key === "Escape") {
-      onClose();
+      requestClose();
       return;
     }
     if (event.key !== "Tab") return;
-    const controls = [...event.currentTarget.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href]")];
+    const controls = [...event.currentTarget.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], summary, [tabindex]")]
+      .filter(control => control.tabIndex >= 0 && control.getClientRects().length > 0);
     if (!controls.length) return;
     const first = controls[0];
     const last = controls.at(-1);
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   }
-  return <div className={styles.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-    <section ref={dialogRef} className={styles.modal} role="dialog" aria-modal="true" aria-label={title} onKeyDown={handleDialogKeyDown}>
-      <header className={styles.modalHeader}><div><p className={styles.modalEyebrow}>{eyebrow}</p><h2>{title}</h2></div><button className={styles.iconButton} onClick={onClose} aria-label={closeLabel}>×</button></header>
+  return <div className={styles.modalBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) requestClose(); }}>
+    <section ref={dialogRef} className={styles.modal} role="dialog" aria-modal="true" aria-label={title} onClickCapture={event => { if (event.target.closest("[data-dialog-close]")) requestClose(); }} onKeyDown={handleDialogKeyDown}>
+      <header className={styles.modalHeader}><div><p className={styles.modalEyebrow}>{eyebrow}</p><h2>{title}</h2></div><button className={styles.iconButton} onClick={requestClose} aria-label={closeLabel}>×</button></header>
       {children}
     </section>
   </div>;
@@ -143,7 +157,13 @@ function GlassDialog({ title, eyebrow, closeLabel, onClose, children }) {
 
 export default function Home() {
   const router = useRouter();
-  const appRef = useChatViewport();
+  const viewportRef = useChatViewport();
+  const appRef = useRef(null);
+  const attachApp = useCallback(element => {
+    appRef.current = element;
+    const cleanup = viewportRef(element);
+    return () => { appRef.current = null; cleanup?.(); };
+  }, [viewportRef]);
   const networkOnline = useSyncExternalStore(subscribeNetwork, () => navigator.onLine, () => true);
   const { user, status, signOut, refreshUser, clearSession } = useAuth();
   const language = useSyncExternalStore(
@@ -288,6 +308,10 @@ export default function Home() {
       prependPositionRef.current = null;
     } else if (position.pinned && !touchPressActiveRef.current) element.scrollTop = element.scrollHeight;
   }, [draft, messages, loadedConversationId, activeConversationId]);
+
+  useMessageMotion(messagesRef, messages, loadedConversationId, activeConversationId);
+  useScrollAtmosphere(appRef, `${status}:${loadingApp}:${activeConversationId}`, language);
+  useRailIndicator(appRef, settingsOpen ? "settings" : profileOpen ? "profile" : newConversationOpen ? "compose" : "chat", !loadingApp && status === "authenticated");
 
   function handleHistoryScroll(event) {
     const pinned = nearHistoryBottom(event.currentTarget);
@@ -985,7 +1009,7 @@ export default function Home() {
   }
 
   if (status === "loading" || (status === "authenticated" && loadingApp)) {
-    return <main className={styles.authLoading} role="status">{t.loading}</main>;
+    return <main className={styles.authLoading}><Skeleton label={t.loading} /></main>;
   }
   if (status === "anonymous") return null;
   if (status === "error") {
@@ -999,15 +1023,15 @@ export default function Home() {
   }
 
   return (
-    <main ref={appRef} className={`${styles.app} ${activeConversationId ? styles.chatOpen : ""}`}>
+    <main ref={attachApp} className={`${styles.app} ${activeConversationId ? styles.chatOpen : ""}`}>
       <div className={styles.glassBackdrop} data-glisse-backdrop="" aria-hidden="true" />
-      <nav className={styles.navigationRail} aria-label={t.navigation}>
+      <nav data-motion-rail className={styles.navigationRail} aria-label={t.navigation}>
         <Image src="/branding/devchat-avatar.png" alt="DevChat" width={40} height={40} />
-        <button className={styles.railActive} aria-label={`${t.navigation}: ${t.messages}`} onClick={backToConversations}><UiIcon name="chat" /></button>
-        <button aria-label={`${t.navigation}: ${t.newConversation}`} onClick={() => setNewConversationOpen(true)}><UiIcon name="compose" /></button>
+        <button data-rail-item="chat" className={!settingsOpen && !profileOpen && !newConversationOpen ? styles.railActive : ""} aria-label={`${t.navigation}: ${t.messages}`} onClick={backToConversations}><UiIcon name="chat" /></button>
+        <button data-rail-item="compose" aria-label={`${t.navigation}: ${t.newConversation}`} onClick={() => setNewConversationOpen(true)}><UiIcon name="compose" /></button>
         <div className={styles.railSpacer} />
-        <button aria-label={`${t.navigation}: ${t.settings}`} onClick={() => setSettingsOpen(true)}><UiIcon name="settings" /></button>
-        <button aria-label={`${t.navigation}: ${t.profile}`} onClick={() => { setProfileDraft(profile); setProfileOpen(true); }}><UiIcon name="profile" /></button>
+        <button data-rail-item="settings" aria-label={`${t.navigation}: ${t.settings}`} onClick={() => setSettingsOpen(true)}><UiIcon name="settings" /></button>
+        <button data-rail-item="profile" aria-label={`${t.navigation}: ${t.profile}`} onClick={() => { setProfileDraft(profile); setProfileOpen(true); }}><UiIcon name="profile" /></button>
       </nav>
       <aside className={styles.sidebar} aria-label={t.messages}>
         <header className={styles.sidebarHeader}>
@@ -1020,7 +1044,7 @@ export default function Home() {
             <button className={`${styles.iconButton} ${styles.newConversationButton}`} aria-label={t.newConversation} title={t.newConversation} onClick={() => setNewConversationOpen(true)}><UiIcon name="compose" /></button>
           </div>
         </header>
-        {!networkOnline && <p className={styles.connectionBanner} role="status">{t.offlineDraft}</p>}
+        <ConnectionNotice connected={networkOnline} className={styles.connectionBanner} label={networkOnline ? t.realtimeConnected : t.offlineDraft} />
 
         <div className={styles.listHeading}><h1>{t.inboxTitle}</h1><p>{t.inboxDescription}</p></div>
         <div className={styles.searchBox}>
@@ -1029,7 +1053,7 @@ export default function Home() {
         </div>
 
         <div className={styles.sectionLabel}>{t.messages}<span>{conversations.length}</span></div>
-        <div ref={listRef} className={styles.chatList}>
+        <div ref={listRef} data-scroll-surface="list" className={styles.chatList}>
           {filteredConversations.map((conversation) => {
             const other = conversation.other_user;
             const name = other.display_name || other.username;
@@ -1041,7 +1065,7 @@ export default function Home() {
                 <Avatar name={name} url={other.avatar_url} />
                 <span className={styles.chatInfo}>
                   <span className={styles.chatTopLine}><span className={styles.chatName}>{name}</span><span className={styles.chatTime}>{formatTime(conversation.last_message?.created_at, language)}</span></span>
-                  <span className={styles.chatBottomLine}><span className={styles.lastMessage}>{preview}</span>{conversation.unread_count > 0 && <span className={styles.unreadBadge} aria-label={`${conversation.unread_count} ${t.unread}`}>{conversation.unread_count}</span>}</span>
+                  <span className={styles.chatBottomLine}><span className={styles.lastMessage}>{preview}</span>{conversation.unread_count > 0 && <span key={conversation.unread_count} className={styles.unreadBadge} aria-label={`${conversation.unread_count} ${t.unread}`}>{conversation.unread_count}</span>}</span>
                 </span>
               </button>
             );
@@ -1070,13 +1094,14 @@ export default function Home() {
             <header className={styles.conversationHeader}>
               <button type="button" className={`${styles.iconButton} ${styles.mobileBack}`} aria-label={t.backToConversations} onClick={backToConversations}>‹</button>
               <Avatar name={contact.display_name || contact.username} url={contact.avatar_url} />
-              <div className={styles.contactInfo}><strong>{contact.display_name || contact.username}</strong><span>{partnerTyping ? t.typing : `@${contact.username}`}</span></div>
+              <div className={styles.contactInfo}><strong>{contact.display_name || contact.username}</strong><span>{partnerTyping ? <>{t.typing}<TypingDots /></> : `@${contact.username}`}</span></div>
               <button type="button" className={`${styles.iconButton} ${styles.mobileSettings}`} aria-label={t.settings} onClick={() => setSettingsOpen(true)}><UiIcon name="settings" /></button>
             </header>
-            {(!networkOnline || realtimeStatus !== "connected") && <p className={styles.connectionBanner} role="status">{!networkOnline ? t.offlineDraft : realtimeStatus === "connecting" ? t.realtimeConnecting : t.realtimeReconnecting}</p>}
-            <div ref={messagesRef} onScroll={handleHistoryScroll} className={styles.messages} role="log" aria-label={t.messageHistory} aria-live="polite" aria-busy={loadingMessages}>
+            <ConnectionNotice connected={networkOnline && realtimeStatus === "connected"} className={styles.connectionBanner} label={!networkOnline ? t.offlineDraft : realtimeStatus === "connected" ? t.realtimeConnected : realtimeStatus === "connecting" ? t.realtimeConnecting : t.realtimeReconnecting} />
+            <div className={styles.scrollDate} data-scroll-date data-visible="false" aria-hidden="true" />
+            <div ref={messagesRef} data-scroll-surface="history" onScroll={handleHistoryScroll} className={styles.messages} role="log" aria-label={t.messageHistory} aria-live="polite" aria-busy={loadingMessages}>
               {nextBefore && <button className={styles.loadOlder} disabled={loadingOlder} onClick={loadOlderMessages}>{loadingOlder ? t.loading : t.loadOlder}</button>}
-              {loadingMessages ? <p className={styles.emptyConversation}>{t.loading}</p> : messages.length === 0 ? <p className={styles.emptyConversation}>{t.noMessages}</p> : messages.map((message) => {
+              {loadingMessages ? <Skeleton label={t.loading} /> : messages.length === 0 ? <p className={styles.emptyConversation}>{t.noMessages}</p> : messages.map((message) => {
                 const mine = message.sender.id === user.id;
                 const readStatus = mine
                   ? getMessageReadStatus(message, activeConversation?.other_last_read_message_id)
@@ -1141,7 +1166,7 @@ export default function Home() {
                               aria-label={t.toggleReaction.replace("{emoji}", reaction.emoji).replace("{count}", reaction.count)}
                               onClick={() => reactToMessage(message, reaction.emoji)}
                             >
-                              <span aria-hidden="true">{reaction.emoji}</span><span>{reaction.count}</span>
+                              <span aria-hidden="true">{reaction.emoji}</span><span key={reaction.count} className={styles.reactionCount}>{reaction.count}</span>
                             </button>
                           ))}
                         </div>
@@ -1207,7 +1232,7 @@ export default function Home() {
                 );
               })}
             </div>
-            {!historyAtBottom && <button type="button" className={styles.latestButton} onClick={jumpToLatest}>{t.latestMessages} ↓</button>}
+            <button type="button" className={styles.latestButton} data-visible={!historyAtBottom} disabled={historyAtBottom} aria-hidden={historyAtBottom} tabIndex={historyAtBottom ? -1 : 0} onClick={jumpToLatest}>{t.latestMessages} ↓</button>
             {(replyTarget || editingMessageId) && (
               <div className={styles.composerContext}>
                 <span>
@@ -1264,7 +1289,7 @@ export default function Home() {
             <form className={styles.discoveryForm} onSubmit={submitContactSearch} role="search">
               <label htmlFor="username-discovery">{t.exactUsernameLabel}</label>
               <div className={styles.discoveryControls}>
-                <GlassSearchField id="username-discovery" className={styles.modalSearch} value={contactSearch} onValueChange={changeContactSearch} placeholder={t.exactUsernamePlaceholder} autoComplete="off" maxLength={150} autoFocus />
+                <GlassSearchField id="username-discovery" className={styles.modalSearch} value={contactSearch} onValueChange={changeContactSearch} placeholder={t.exactUsernamePlaceholder} autoComplete="off" maxLength={150} />
                 <GlassButton type="submit" variant="filled" className={styles.saveButton} loading={discoveryStatus === "loading"} disabled={!contactSearch.trim()}>{t.searchUsername}</GlassButton>
               </div>
             </form>
@@ -1294,7 +1319,7 @@ export default function Home() {
               <label>{t.description}<textarea maxLength={500} rows={4} value={profileDraft.description || ""} onChange={(event) => setProfileDraft({ ...profileDraft, description: event.target.value })} /></label>
               <label>{t.language}<select value={profileDraft.preferred_language || "en"} onChange={(event) => setProfileDraft({ ...profileDraft, preferred_language: event.target.value })}><option value="en">English</option><option value="ru">Русский</option></select></label>
               <ThemeControls />
-              <div className={styles.modalActions}><button type="button" className={styles.cancelButton} onClick={() => setProfileOpen(false)}>{t.cancel}</button><button className={styles.saveButton} disabled={savingProfile}>{savingProfile ? t.saving : t.save}</button></div>
+              <div className={styles.modalActions}><button type="button" className={styles.cancelButton} data-dialog-close>{t.cancel}</button><button className={styles.saveButton} disabled={savingProfile}>{savingProfile ? t.saving : t.save}</button></div>
             </form>
         </GlassDialog>
       )}

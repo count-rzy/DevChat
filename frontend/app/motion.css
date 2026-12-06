@@ -1,0 +1,64 @@
+/* MOTION-01: milliseconds are also read by the Web Animations helpers. */
+:root {
+  --motion-fast: 140ms;
+  --motion-enter: 360ms;
+  --motion-exit: 180ms;
+  --motion-theme: 320ms;
+  --motion-stagger: 55ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-spring: cubic-bezier(.2,1.35,.35,1);
+  --press-scale: .96;
+  --motion-travel: 12px;
+}
+:root[data-glass-intensity="balanced"] { --motion-enter: 260ms; --motion-travel: 6px; --press-scale: .98; }
+:root[data-glass-intensity="reduced"] { --motion-enter: 1ms; --motion-exit: 1ms; --motion-fast: 1ms; --motion-theme: 1ms; --motion-travel: 0px; --press-scale: 1; }
+body, main, aside, section, header, footer, input, textarea, select {
+  transition: background-color var(--motion-theme) var(--ease-out), color var(--motion-theme) var(--ease-out), border-color var(--motion-fast) var(--ease-out);
+}
+:root button, :root a { transition: transform var(--motion-enter) var(--ease-spring), background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out), border-color var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out), opacity var(--motion-fast), visibility var(--motion-fast); }
+button:active:not(:disabled) { transform: scale(var(--press-scale)); transition-duration: var(--motion-fast); }
+input, textarea, select { transition: border-color var(--motion-fast), box-shadow var(--motion-fast), background-color var(--motion-theme), color var(--motion-theme); }
+input:hover, textarea:hover, select:hover { border-color: color-mix(in srgb,var(--accent) 55%,var(--border)); }
+input:user-invalid, textarea:user-invalid { border-color: #df797e; box-shadow: 0 0 0 3px #df797e18; }
+/* Use a real opaque inset fill: works with Chromium's forced autofill paint.
+   The standard selector handles Firefox without a multi-hour transition hack. */
+:root input:autofill { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1000px var(--panel) inset; caret-color: var(--text); }
+:root input:-webkit-autofill, :root input:-webkit-autofill:hover, :root input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text); -webkit-box-shadow: 0 0 0 1000px var(--panel) inset; caret-color: var(--text);
+}
+:root body * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb,var(--muted) 48%,transparent) transparent; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 20px; background: color-mix(in srgb,var(--muted) 48%,transparent); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
+[data-scroll-surface] {
+  --edge-top: 0px; --edge-bottom: 0px;
+  mask-image: linear-gradient(to bottom,transparent,#000 var(--edge-top),#000 calc(100% - var(--edge-bottom)),transparent);
+}
+[data-edge-top="true"] { --edge-top: 18px; }
+[data-edge-bottom="true"] { --edge-bottom: 22px; }
+.motion-skeleton { display: grid; gap: 18px; width: min(380px,80vw); padding: 24px; }
+.motion-skeleton > span[aria-hidden] { display: block; height: 52px; border-radius: 18px; background: var(--surface); animation: motion-breathe 1.5s ease-in-out infinite alternate; animation-delay: calc(var(--stagger-index) * var(--motion-stagger)); }
+.motion-skeleton > span:nth-child(3) { width: 76%; justify-self: end; }
+.motion-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.motion-typing { display:inline-flex; gap:3px; align-items:center; margin-inline-start:7px; }
+.motion-typing i { width:4px; height:4px; border-radius:50%; background:currentColor; animation:motion-type 900ms ease-in-out infinite; }
+.motion-typing i:nth-child(2) { animation-delay:120ms; }.motion-typing i:nth-child(3) { animation-delay:240ms; }
+@keyframes motion-type { 0%,60%,100% { transform:translateY(0); opacity:.4; } 30% { transform:translateY(-3px); opacity:1; } }
+@keyframes motion-breathe { from { opacity:.4; } to { opacity:.85; } }
+@keyframes motion-in { from { opacity:0; transform:translateY(var(--motion-travel)); } to { opacity:1; transform:none; } }
+@keyframes motion-pop { from { opacity:0; transform:scale(.85); } to { opacity:1; transform:scale(1); } }
+@media (prefers-reduced-motion:reduce) {
+  :root { --motion-enter:1ms; --motion-exit:1ms; --motion-fast:1ms; --motion-theme:1ms; --motion-travel:0px; --press-scale:1; }
+  *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+:root[data-glass-intensity="reduced"] *, :root[data-glass-intensity="reduced"] *::before, :root[data-glass-intensity="reduced"] *::after { animation:none !important; }
+@media (prefers-reduced-transparency:reduce) {
+  [data-scroll-surface] { mask-image:none; }
+  *, *::before, *::after { backdrop-filter:none !important; }
+}
+
+[data-optical-lens] { isolation:isolate; }
+[data-optical-lens]::before { content:""; position:absolute; z-index:2; inset:-30%; border-radius:inherit; pointer-events:none; background:linear-gradient(115deg,transparent 36%,#ffffff38 50%,transparent 64%); opacity:.22; transform:translateX(-35%); transition:transform var(--motion-enter) var(--ease-out),opacity var(--motion-enter); }
+:root[data-glass-intensity="full"] [data-optical-lens]::before { animation:motion-glint 9s ease-in-out infinite; }
+:root[data-glass-intensity="reduced"] [data-optical-lens]::before { display:none; }
+@keyframes motion-glint { 0%,100% { transform:translateX(-35%); opacity:.15; } 50% { transform:translateX(35%); opacity:.5; } }

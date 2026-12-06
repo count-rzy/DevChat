@@ -44,3 +44,12 @@
 @media(max-width:700px) { .screen { padding:max(20px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom)); } .topbar { align-items:flex-start; flex-wrap:wrap; gap:20px; } .topbarControls { width:100%; } .authLayout { display:block; max-width:430px; padding:32px 0; } .story { display:none; } .card { padding:30px 25px; border-radius:28px; } .cardMark { margin-bottom:22px; } .form input { font-size:16px; } }
 @media(max-width:360px) { .screen { padding-left:14px; padding-right:14px; } .card { padding:25px 20px; } .card h1 { font-size:26px; } }
 @supports not (backdrop-filter:blur(1px)) { .card,.lens { background:var(--panel); } }
+
+/* Hero and form animate once on mount; settings never remount either. */
+.story { animation:motion-in var(--motion-enter) var(--ease-out) both; }
+.card { animation:motion-in var(--motion-enter) var(--ease-out) both; animation-delay:var(--motion-stagger); }
+.error { animation:motion-in var(--motion-enter) var(--ease-out) both; }
+:global(html[data-glass-intensity="full"]) .sculptureMark { animation:emblem-float 7s ease-in-out infinite; }
+:global(html[data-glass-intensity="full"]) .lens::after { background:linear-gradient(115deg,transparent 30%,#ffffff26 49%,transparent 65%); animation:lens-shine 8s ease-in-out infinite; }
+@keyframes emblem-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-6px) rotate(1deg); } }
+@keyframes lens-shine { 0%,100% { transform:translateX(-65%); opacity:.2; } 50% { transform:translateX(65%); opacity:.8; } }

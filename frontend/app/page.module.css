@@ -965,3 +965,41 @@
  .modal { padding:24px 20px; border-radius:27px; max-height:calc(100dvh - 24px); }.modalHeader h2 { font-size:25px; }.settingsSection { padding:16px; }.profileForm input,.profileForm textarea,.profileForm select { font-size:16px; }
 }
 @media(max-width:360px) { .conversationHeader { margin-left:6px; margin-right:6px; padding-left:6px; padding-right:6px; }.messages { padding-left:10px; padding-right:10px; }.modal { padding:22px 16px; }.settingsSection { padding:12px; } }
+
+/* MOTION-01: decoration stays outside layout and pointer targets. */
+.navigationRail { position:relative; isolation:isolate; }
+.navigationRail::before { content:""; position:absolute; z-index:-1; top:0; left:0; width:46px; height:46px; border:1px solid var(--glass-line); border-radius:17px; background:var(--glass); box-shadow:var(--rim),0 8px 22px var(--shadow); transform:translate(var(--rail-x,9px),var(--rail-y,102px)); transition:transform var(--motion-enter) var(--ease-spring); pointer-events:none; }
+.navigationRail .railActive { border-color:transparent; background:transparent; box-shadow:none; }
+.navigationRail button { transition:transform var(--motion-enter) var(--ease-spring),color var(--motion-fast),background-color var(--motion-fast); }
+.chatItem { transition:background-color var(--motion-fast),border-color var(--motion-fast),transform var(--motion-enter) var(--ease-spring); }
+.messagePopover { transform-origin:top right; animation:motion-pop var(--motion-enter) var(--ease-spring) both; }
+.unreadBadge,.reactionCount { animation:motion-pop var(--motion-enter) var(--ease-spring) both; }
+.reactionCount { display:inline-block; }
+.reactionList button { transition:transform var(--motion-enter) var(--ease-spring),background-color var(--motion-fast); }
+.modal { animation:motion-in var(--motion-enter) var(--ease-out) both; }
+.modalBackdrop { animation:motion-backdrop var(--motion-enter) var(--ease-out) both; }
+.connectionBanner,.inlineError,.composerContext { animation:motion-in var(--motion-enter) var(--ease-out) both; }
+.latestButton { transition:opacity var(--motion-fast),transform var(--motion-enter) var(--ease-spring),visibility var(--motion-fast); }
+.latestButton[data-visible="false"] { opacity:0; transform:translateY(12px) scale(.94); visibility:hidden; pointer-events:none; }
+.scrollDate { position:absolute; z-index:4; top:98px; left:50%; max-width:80%; padding:7px 14px; border:1px solid var(--glass-line); border-radius:20px; background:var(--panel); box-shadow:var(--rim),0 4px 18px var(--shadow); color:var(--muted); font-size:11px; white-space:nowrap; pointer-events:none; opacity:0; transform:translate(-50%,-6px); transition:opacity var(--motion-fast),transform var(--motion-enter) var(--ease-out); }
+.scrollDate[data-visible="true"] { opacity:1; transform:translate(-50%,0); }
+.composer:focus-within { border-color:color-mix(in srgb,var(--accent) 60%,var(--glass-line)); }
+@keyframes motion-backdrop { from { opacity:0; } to { opacity:1; } }
+@media(max-width:767px) {
+ .sidebar { animation:motion-list var(--motion-enter) var(--ease-out) both; }
+ .chatOpen .conversation { animation:motion-chat var(--motion-enter) var(--ease-out) both; }
+ .scrollDate { top:88px; }
+}
+@keyframes motion-list { from { opacity:.5; transform:translateX(calc(-1 * var(--motion-travel))); } to { opacity:1; transform:none; } }
+@keyframes motion-chat { from { opacity:.5; transform:translateX(var(--motion-travel)); } to { opacity:1; transform:none; } }
+
+.connectionBanner[data-connection-notice] { position:absolute; z-index:6; top:92px; left:0; right:0; pointer-events:none; opacity:0; transform:translateY(-6px); visibility:hidden; transition:opacity var(--motion-fast),transform var(--motion-enter) var(--ease-out),visibility var(--motion-fast); }
+.sidebar > .connectionBanner { top:72px; }
+.connectionBanner[data-visible="true"] { opacity:1; transform:none; visibility:visible; }
+@media(max-width:767px) { .connectionBanner[data-connection-notice] { top:82px; } .sidebar > .connectionBanner { top:64px; } }
+
+.conversationHeader,.composer { position:relative; }
+.conversationHeader::after,.composer::after { content:""; position:absolute; inset:1px; border-radius:inherit; pointer-events:none; background:linear-gradient(115deg,transparent 15%,#ffffff18 48%,transparent 75%); opacity:0; transform:scaleX(.7); transition:opacity var(--motion-enter),transform var(--motion-enter) var(--ease-out); }
+.conversationHeader:hover::after,.composer:focus-within::after { opacity:.45; transform:scaleX(1); }
+:global(html[data-glass-intensity="full"]) .conversationHeader:hover::after,:global(html[data-glass-intensity="full"]) .composer:focus-within::after { opacity:1; }
+:global(html[data-glass-intensity="reduced"]) .conversationHeader::after,:global(html[data-glass-intensity="reduced"]) .composer::after { display:none; }

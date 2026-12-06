@@ -15,6 +15,7 @@ assert(evidence,"Set a private evidence directory"); mkdirSync(evidence,{recursi
 const result = {scope:process.env.MOB_ONLY_CORE?"core":process.env.MOB_MATRIX_ONLY?"matrix":"all",physicalDevices:false,apiFixtures:false,versions:{},matrix:[],regressions:[],errors:[]};
 const sizes = [[320,568],[360,800],[390,844],[430,932],[768,1024],[1366,768],[1920,1080]];
 const engines = {chromium,firefox,webkit};
+const runLabel = `MOB-01-${Date.now()}`;
 const primary = `[data-conversation-id="${fixture.primaryConversationId}"]`;
 const log = page => page.getByRole("log");
 const input = page => page.locator("textarea[maxlength='4000']");
@@ -108,11 +109,11 @@ for(const [engine,type] of Object.entries(engines)) {
           const box=await page.locator("aside").boundingBox(); assert(Math.abs(box.width-width)<=1);
           await page.getByRole("button",{name:t.settings,exact:true}).first().click();
           await page.getByRole("dialog").waitFor();
-          await page.getByRole("dialog").getByLabel(t.appearance,{exact:true}).selectOption("crystal");
-          await page.getByRole("dialog").getByLabel(t.appearance,{exact:true}).selectOption(theme);
-          await page.keyboard.press("Escape");
+          await page.getByRole("dialog").getByRole("group",{name:t.appearance,exact:true}).getByRole("button",{name:t.themeCrystal,exact:true}).click();
+          await page.getByRole("dialog").getByRole("group",{name:t.appearance,exact:true}).getByRole("button",{name:theme === "crystal" ? t.themeCrystal : t.themeMidnight,exact:true}).click();
+          await page.keyboard.press("Escape"); await page.getByRole("dialog").waitFor({state:"detached"});
           await page.locator("aside").getByRole("button",{name:t.profile,exact:true}).click();
-          await page.getByRole("dialog").locator("input[maxlength='80']").waitFor();await page.keyboard.press("Escape");
+          await page.getByRole("dialog").locator("input[maxlength='80']").waitFor();await page.keyboard.press("Escape"); await page.getByRole("dialog").waitFor({state:"detached"});
           await page.locator("aside input").fill("no-such-dialog");
           await page.getByText(t.noResults,{exact:true}).waitFor(); await page.locator("aside input").fill("");
           if(width===390&&language==="en"&&engine==="chromium") await screenshot(page,`mobile-${theme}-list`);
@@ -125,7 +126,9 @@ for(const [engine,type] of Object.entries(engines)) {
         await input(page).fill(draft);
         if(mobile) {
           await page.getByRole("button",{name:t.backToConversations,exact:true}).click();
-          await page.waitForURL(base+"/"); await page.locator("aside").waitFor(); await page.goForward(); await input(page).waitFor();
+          await page.waitForURL(base+"/"); await page.locator("aside").waitFor();
+          await page.waitForFunction(()=>document.querySelector("aside").getAnimations().every(animation=>animation.playState!=="running"));
+          await page.goForward(); await page.waitForURL(`${base}/?chat=${fixture.primaryConversationId}`); await input(page).waitFor();
           assert.equal(await input(page).inputValue(),draft);
         }
         await input(page).fill("");
@@ -133,6 +136,13 @@ for(const [engine,type] of Object.entries(engines)) {
         if(width===320&&language==="ru"&&theme==="crystal"&&engine==="chromium") await screenshot(page,"mobile-320-ru-chat");
         result.matrix.push({engine,width,height,language,theme,pass:true});
         writeFileSync(path.join(evidence,"browser-results.json"),JSON.stringify(result,null,2));
+      } catch(error) {
+        const page=context.pages()[0];
+        if(page) {
+          await screenshot(page, `${engine}-${width}-${language}-${theme}-failure`);
+          result.failedCase={engine,width,language,theme,url:page.url(),state:await page.evaluate(()=>({history:history.state,search:document.querySelector("aside input")?.value,lang:document.documentElement.lang}))};
+        }
+        throw error;
       } finally {await context.close();}
     }
 
@@ -168,7 +178,7 @@ for(const [engine,type] of Object.entries(engines)) {
       await page.waitForFunction(id=>document.querySelector("[data-message-id]")?.dataset.messageId!==id,first);
       assert((await log(page).evaluate(el=>el.scrollTop))>0);
       await page.getByRole("button",{name:new RegExp(translations.en.latestMessages)}).click();
-      const text=`MOB-01 touch ${engine}`; await sendUi(page,text);
+      const text=`${runLabel} touch ${engine}`; await sendUi(page,text);
       await log(peerPage).getByText(text,{exact:true}).waitFor();
       const id=await page.locator("[data-message-id]").filter({hasText:text}).last().getAttribute("data-message-id");
       const bubble=page.locator(`[data-message-id="${id}"]`);
@@ -180,8 +190,8 @@ for(const [engine,type] of Object.entries(engines)) {
       await input(page).fill(text+" edited"); await page.getByRole("button",{name:translations.en.sendMessage,exact:true}).click();
       await bubble.getByText(text+" edited",{exact:true}).waitFor();
       await longPress(page,bubble); await bubble.getByRole("button",{name:translations.en.reply,exact:true}).click();
-      await sendUi(page,`MOB-01 reply ${engine}`);
-      const reply=page.locator("[data-message-id]").filter({hasText:`MOB-01 reply ${engine}`}).last();
+      await sendUi(page,`${runLabel} reply ${engine}`);
+      const reply=page.locator("[data-message-id]").filter({hasText:`${runLabel} reply ${engine}`}).last();
       assert((await reply.innerText()).includes(text+" edited"));
       await longPress(page,bubble); await bubble.locator("[data-more-trigger]").click();
       await bubble.getByRole("button",{name:translations.en.delete,exact:true}).click();
@@ -195,15 +205,15 @@ for(const [engine,type] of Object.entries(engines)) {
       await context.setOffline(true); await page.getByText(translations.en.offlineDraft,{exact:true}).last().waitFor();
       assert(await page.getByRole("button",{name:translations.en.sendMessage,exact:true}).isDisabled());
       let last;
-      for(let i=0;i<61;i++) last=await postMessage(peer,`MOB-01 missed ${engine} ${i}`);
+      for(let i=0;i<61;i++) last=await postMessage(peer,`${runLabel} missed ${engine} ${i}`);
       await context.setOffline(false);
       await page.locator(`[data-message-id="${last.id}"]`).waitFor({timeout:30000});
       assert.equal(await input(page).inputValue(),"offline draft survives resume");
       const ids=await page.locator("[data-message-id]").evaluateAll(nodes=>nodes.map(n=>n.dataset.messageId));
       assert.equal(new Set(ids).size,ids.length);
-      for(let i=0;i<61;i++) assert.equal(await log(page).getByText(`MOB-01 missed ${engine} ${i}`,{exact:true}).count(),1);
+      for(let i=0;i<61;i++) assert.equal(await log(page).getByText(`${runLabel} missed ${engine} ${i}`,{exact:true}).count(),1);
       await page.evaluate(()=>{Object.defineProperty(document,"visibilityState",{configurable:true,get:()=>"hidden"});document.dispatchEvent(new Event("visibilitychange"));});
-      const resumed=await postMessage(peer,`MOB-01 background ${engine}`);
+      const resumed=await postMessage(peer,`${runLabel} background ${engine}`);
       const authRefresh=page.waitForResponse(r=>r.url()===api+"/accounts/me/"&&r.status()===200);
       await page.evaluate(()=>{Object.defineProperty(document,"visibilityState",{configurable:true,get:()=>"visible"});document.dispatchEvent(new Event("visibilitychange"));});
       await authRefresh; await page.locator(`[data-message-id="${resumed.id}"]`).waitFor();
@@ -235,6 +245,13 @@ for(const [engine,type] of Object.entries(engines)) {
         await page.emulateMedia({reducedMotion:"reduce"});
         await page.waitForFunction(()=>document.documentElement.dataset.glassIntensity!=="full");
         assert.equal(await page.evaluate(()=>localStorage.getItem("devchat-glass-intensity")),level);
+      } catch(error) {
+        const page=context.pages()[0];
+        if(page) {
+          await screenshot(page, `${engine}-${width}-${language}-${theme}-failure`);
+          result.failedCase={engine,width,language,theme,url:page.url(),state:await page.evaluate(()=>({history:history.state,search:document.querySelector("aside input")?.value,lang:document.documentElement.lang}))};
+        }
+        throw error;
       } finally {await context.close();}
     }
     }
