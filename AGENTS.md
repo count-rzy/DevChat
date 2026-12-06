@@ -194,11 +194,14 @@ If a requirement is ambiguous, destructive, security-sensitive, or conflicts wit
 
 Prefer simple, maintainable solutions over unnecessary abstractions.
 
-## LIC-01 ownership and third-party notices
+## LIC-01 / LIC-02 ownership, licensing and third-party notices
 
-- DevChat's original materials are proprietary, Copyright (c) 2026 count-rzy, All Rights Reserved; read LICENSE and THIRD_PARTY_NOTICES.md before reuse or distribution.
-- This is a custom proprietary license, not an OSI-approved license. Keep mandatory law/GitHub platform exceptions and third-party rights intact.
-- Do not remove third-party copyright/license/NOTICE files or impose DevChat restrictions on separately licensed components.
-- Keep frontend private:true and license:UNLICENSED, with matching lock root metadata. Do not change runtime versions while updating legal notices.
-- Maintain docs/security/lic-01-license-review.md, exact-version component evidence and third_party/licenses. Analyse copyleft by actual linking/distribution; unresolved rights/provenance are blockers, not permission to replace dependencies.
-- Do not assume Git authorship proves rights ownership or that a new proprietary notice revokes earlier grants. Record and escalate unknown asset/contribution provenance.
+- DevChat's original covered materials are licensed under AGPL-3.0-only, Copyright (c) 2026 count-rzy. LIC-02 supersedes the former proprietary restrictions for the covered materials in the adopted revision.
+- Read LICENSE, COPYRIGHT.md, TRADEMARK.md, CORRESPONDING_SOURCE.md and THIRD_PARTY_NOTICES.md before changes involving licensing, distribution or deployment.
+- Permit use, modification, forks, redistribution, commercial use and self-hosting in accordance with AGPLv3. Do not add incompatible restrictions. Trademark rights are separate; do not claim registration, prohibit lawful code modifications or imply endorsement.
+- Preserve third-party copyright/license/NOTICE files and applicable terms, including GPL terms for any future Wire CoreCrypto integration. Do not relicense upstream code as original DevChat material.
+- Keep frontend private:true (prevents accidental npm publication) and license:AGPL-3.0-only, with matching lock root metadata. Do not change runtime versions while updating legal notices.
+- Maintain docs/security/lic-01-license-review.md, docs/legal/lic-02/README.md, exact-version component evidence and third_party/licenses. Analyse copyleft by actual linking/distribution; unresolved rights/provenance remain blockers.
+- Before deployment or distribution, verify the complete Corresponding Source and notices for the exact build, including required third-party source and build inputs. Provide the prominent EN/RU source link required by CORRESPONDING_SOURCE.md. Do not include real user data, secrets or private lab fixtures.
+- Do not assume Git authorship proves rights ownership or that later licensing changes revoke valid earlier grants. Record and escalate unknown asset/contribution provenance.
+- The license transition does not authorize Wire integration, publication of laboratory evidence, or production deployment. Observe the outstanding E2EE security, licensing, review and release gates.
