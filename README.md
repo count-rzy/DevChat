@@ -138,6 +138,6 @@ This branch contains the project showcase and legal documents only; application 
 
 *Private by design. Personal by nature.*
 
-© 2026 count-rzy
+Suren Ayvazyan - ©2026 - count-rzy
 
 </div>
