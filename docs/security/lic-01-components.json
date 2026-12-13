@@ -656,175 +656,175 @@
       "license_display": "BSD-3-Clause"
     },
     {
-      "ecosystem": "PyPI",
-      "name": "django",
-      "version": "5.2.18",
-      "license": "BSD-3-Clause",
-      "classifiers": [],
-      "source": "https://pypi.org/pypi/django/5.2.18/json",
-      "archives": [
-        {
-          "url": "https://files.pythonhosted.org/packages/85/fe/79e692b430c7721bf4b812c328bfe687e73e3f28f56611a6a18a97e887cc/django-5.2.18.tar.gz",
-          "filename": "django-5.2.18.tar.gz",
-          "sha256": "461c5dd06d2ea16bd5ca37d3f46e4def1d6b0fe7588c6f4e2119517bb0af8b2d"
-        },
-        {
-          "url": "https://files.pythonhosted.org/packages/d6/01/6568ec52b26548ca1b83d33249f7274db3bf74698f42c0da42ec9db1a24a/django-5.2.18-py3-none-any.whl",
-          "filename": "django-5.2.18-py3-none-any.whl",
-          "sha256": "92ed81d500be6408ecd704d7bd1366c534f30427bffcc63c5fefb129561aec7c"
-        }
-      ],
-      "notices": [
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/AUTHORS",
-          "file": "third_party/licenses/cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629.txt",
-          "sha256": "cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/LICENSE",
-          "file": "third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt",
-          "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/LICENSE.python",
-          "file": "third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt",
-          "sha256": "765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md",
-          "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
-          "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/img/LICENSE",
-          "file": "third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt",
-          "sha256": "d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt",
-          "file": "third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt",
-          "sha256": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md",
-          "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
-          "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt",
-          "file": "third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt",
-          "sha256": "73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/gis/gdal/LICENSE",
-          "file": "third_party/licenses/03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee.txt",
-          "sha256": "03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/gis/geos/LICENSE",
-          "file": "third_party/licenses/effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182.txt",
-          "sha256": "effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/dispatch/license.txt",
-          "file": "third_party/licenses/9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4.txt",
-          "sha256": "9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/docs/_theme/djangodocs/static/fontawesome/LICENSE.txt",
-          "file": "third_party/licenses/36da482ce181814f21b7063ae8b19c9be725fa5758a7f0a29157ff86eaf5ec84.txt",
-          "sha256": "36da482ce181814f21b7063ae8b19c9be725fa5758a7f0a29157ff86eaf5ec84"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md",
-          "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
-          "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django/contrib/admin/static/admin/img/LICENSE",
-          "file": "third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt",
-          "sha256": "d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt",
-          "file": "third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt",
-          "sha256": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md",
-          "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
-          "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt",
-          "file": "third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt",
-          "sha256": "73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django/contrib/gis/gdal/LICENSE",
-          "file": "third_party/licenses/03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee.txt",
-          "sha256": "03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django/contrib/gis/geos/LICENSE",
-          "file": "third_party/licenses/effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182.txt",
-          "sha256": "effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django/dispatch/license.txt",
-          "file": "third_party/licenses/9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4.txt",
-          "sha256": "9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django-5.2.18.dist-info/licenses/AUTHORS",
-          "file": "third_party/licenses/cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629.txt",
-          "sha256": "cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django-5.2.18.dist-info/licenses/LICENSE",
-          "file": "third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt",
-          "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django-5.2.18.dist-info/licenses/LICENSE.python",
-          "file": "third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt",
-          "sha256": "765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4"
-        }
-      ],
-      "repository": {
-        "Documentation": "https://docs.djangoproject.com/",
-        "Funding": "https://www.djangoproject.com/fundraising/",
-        "Homepage": "https://www.djangoproject.com/",
-        "Release notes": "https://docs.djangoproject.com/en/stable/releases/",
-        "Source": "https://github.com/django/django",
-        "Tracker": "https://code.djangoproject.com/"
-      },
-      "direct": true,
-      "license_display": "BSD-3-Clause"
+  "ecosystem": "PyPI",
+  "name": "django",
+  "version": "5.2.20",
+  "license": "BSD-3-Clause",
+  "classifiers": [],
+  "source": "https://pypi.org/pypi/django/5.2.20/json",
+  "archives": [
+    {
+      "url": "https://files.pythonhosted.org/packages/57/23/f91e3911198229e639be6984c690dba7aef21c05f72390ebc5d517c01f8b/django-5.2.20-py3-none-any.whl",
+      "filename": "django-5.2.20-py3-none-any.whl",
+      "sha256": "3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0"
     },
+    {
+      "url": "https://files.pythonhosted.org/packages/f3/8d/6acf296dc3bbc421d0f6b763aea6921083ae531e1c9a2b6840c1c8f3ce21/django-5.2.20.tar.gz",
+      "filename": "django-5.2.20.tar.gz",
+      "sha256": "37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57"
+    }
+  ],
+  "notices": [
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/AUTHORS",
+      "file": "third_party/licenses/32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.txt",
+      "sha256": "32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/LICENSE",
+      "file": "third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt",
+      "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/LICENSE.python",
+      "file": "third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt",
+      "sha256": "765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md",
+      "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
+      "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/django/contrib/admin/static/admin/img/LICENSE",
+      "file": "third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt",
+      "sha256": "d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt",
+      "file": "third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt",
+      "sha256": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md",
+      "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
+      "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt",
+      "file": "third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt",
+      "sha256": "73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/django/contrib/gis/gdal/LICENSE",
+      "file": "third_party/licenses/570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.txt",
+      "sha256": "570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/django/contrib/gis/geos/LICENSE",
+      "file": "third_party/licenses/08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.txt",
+      "sha256": "08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/django/dispatch/license.txt",
+      "file": "third_party/licenses/54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.txt",
+      "sha256": "54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f"
+    },
+    {
+      "archive": "django-5.2.20.tar.gz",
+      "path": "django-5.2.20/docs/_theme/djangodocs/static/fontawesome/LICENSE.txt",
+      "file": "third_party/licenses/6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b.txt",
+      "sha256": "6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md",
+      "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
+      "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django/contrib/admin/static/admin/img/LICENSE",
+      "file": "third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt",
+      "sha256": "d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt",
+      "file": "third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt",
+      "sha256": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md",
+      "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
+      "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt",
+      "file": "third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt",
+      "sha256": "73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django/contrib/gis/gdal/LICENSE",
+      "file": "third_party/licenses/570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.txt",
+      "sha256": "570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django/contrib/gis/geos/LICENSE",
+      "file": "third_party/licenses/08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.txt",
+      "sha256": "08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django/dispatch/license.txt",
+      "file": "third_party/licenses/54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.txt",
+      "sha256": "54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django-5.2.20.dist-info/licenses/AUTHORS",
+      "file": "third_party/licenses/32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.txt",
+      "sha256": "32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django-5.2.20.dist-info/licenses/LICENSE",
+      "file": "third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt",
+      "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
+    },
+    {
+      "archive": "django-5.2.20-py3-none-any.whl",
+      "path": "django-5.2.20.dist-info/licenses/LICENSE.python",
+      "file": "third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt",
+      "sha256": "765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4"
+    }
+  ],
+  "repository": {
+    "Documentation": "https://docs.djangoproject.com/",
+    "Funding": "https://www.djangoproject.com/fundraising/",
+    "Homepage": "https://www.djangoproject.com/",
+    "Release notes": "https://docs.djangoproject.com/en/stable/releases/",
+    "Source": "https://github.com/django/django",
+    "Tracker": "https://code.djangoproject.com/"
+  },
+  "direct": true,
+  "license_display": "BSD-3-Clause"
+},
     {
       "ecosystem": "PyPI",
       "name": "django-cors-headers",

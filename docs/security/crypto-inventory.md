@@ -4,7 +4,7 @@
 
 ## Подтверждённые назначения
 
-- **PBKDF2-HMAC-SHA-256**: Django5.2.18 default password hasher, 1 000 000 iterations в установленном django/contrib/auth/hashers.py. Приложение вызывает create_user/set_password/authenticate. Алгоритмы существующих записей реальной БД не читались.
+- **PBKDF2-HMAC-SHA-256**: Django5.2.20 default password hasher, 1 000 000 iterations в установленном django/contrib/auth/hashers.py. Приложение вызывает create_user/set_password/authenticate. Алгоритмы существующих записей реальной БД не читались.
 - **HMAC-SHA-256**: Django signing, DB session payload и session auth hash (django/core/signing.py, django/contrib/auth/base_user.py). messaging/consumers.py:authorized_user вызывает стандартные hash/fallback API и constant_time_compare. Это MAC, не цифровая подпись RSA/ML-DSA, и не шифрование переписки.
 - **SHA-256**: accounts/models.py:invite_digest и accounts/0004_invitation_lifecycle.py — digest случайного bearer-кода. accounts/throttling.py:rate_limit — cache key по identity; это не шифрование и не надёжная анонимизация IP/username с малым пространством перебора.
 - **CSPRNG**: secrets.token_urlsafe(12) —96 бит случайности invite; token_urlsafe(50) — временный development SECRET_KEY. Production требует внешний стабильный случайный ключ. Django генерирует session keys/CSRF secret поддерживаемыми функциями; UUID4 только именует аватар.

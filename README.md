@@ -118,7 +118,7 @@ The application is not intended to be a public social network. Features should b
 |---|---|
 | Frontend | Next.js 16.4.6, React 19.3.0, JavaScript |
 | Styling | CSS Modules, global CSS, Glisse 1.0.1 |
-| Backend | Python, Django 5.2.18, Django REST Framework 3.18.3, Django Channels 4.3.2 |
+| Backend | Python, Django 5.2.20, Django REST Framework 3.18.3, Django Channels 4.3.2 |
 | Database | PostgreSQL 18 |
 | Realtime | Django Channels 4.3.2 and authenticated WebSockets |
 | Realtime infrastructure | In-memory layer for single-process development; a shared Redis layer is required for multi-process deployment |
