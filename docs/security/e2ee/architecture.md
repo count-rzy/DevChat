@@ -1,5 +1,11 @@
 > **LIC-02.1 supersession, 2026-12-06:** original DevChat materials in this revision are AGPL-3.0-only, approved by count-rzy with original code/artwork rights confirmed. Proprietary licensing constraints below describe the historical LIC-01/E2EE-00 snapshot, not current copyright conditions. Library, artifact-source and security review gates remain separate; this change does not publish or enable E2EE. See [current license](../../../LICENSE).
 
+> **2026-12-12 — [E2EE-04A](e2ee-04a-delivery.md)**. Текущий изолированный
+> backend реализует [транспорт v1](e2ee-04b-api.md) для Wire CoreCrypto 11.0.4.
+> Ниже сохранён первоначальный проект E2EE-00. Legacy остаётся plaintext.
+> [04B](e2ee-04b-browser.md) добавляет изолированный экран одного диалога.
+> Synthetic Chrome integration only. Production NO-GO.
+
 # E2EE-00 — целевая архитектура
 
 Статус: **DESIGN ONLY / implementation BLOCKED**, 2026-12-05. Основа: remote dev `9f2e094c147ac35b7661d4102b38c59f2c66f373`, merged PR #2. Сейчас сервер читает plaintext сообщений. Проектирование не означает внедрение E2EE/PWA или production readiness.

@@ -1,3 +1,49 @@
+## E2EE-04AB-FIX · 2026-12-13
+
+- [x] F01–F03. Запрет отправки при противоречии, отдельный блок при смене
+  закреплённых отпечатков, защита обычного редактора и общей отправки.
+- [x] F05–F06. Проверка semantic UUID истории, реальный повтор запроса клиентом
+  и раздельный учёт ошибок браузера.
+- [ ] F04. Сохранение предыдущей публикации, пополнение пула и блокировка
+  просроченного claim реализованы. Его безопасная замена требует решения владельца.
+- [ ] Направленная повторная приёмка, реальная смена ключа для того же ClientId,
+  независимое review, Android QA и полный Corresponding Source.
+
+English — [updated recovery and legacy rules](docs/security/e2ee/e2ee-04b-api.md).
+Expired claim replacement is open. Production NO-GO.
+
+## E2EE-04B — 2026-12-12 / Browser Crypto Integration
+
+- [x] Один синтетический диалог CoreCrypto 11.0.4 ↔ Django v1, JS,
+  зашифрованный журнал и история, ручная сверка отпечатков, EN/RU.
+- [x] Потеря ACK, повторная доставка, persistent outbox, перезапуск профилей,
+  смена epoch, конкурирующая вкладка и карантин. [Отчёт](docs/security/e2ee/e2ee-04b-browser.md).
+- [x] 6/6 целевых тестов протокола и 19/19 проверок одного сценария Chrome.
+- [ ] Мультидиалоговый клиент, полная матрица сбоев, миграция интерфейса,
+  замена устройства и восстановление с новым authority.
+- [ ] Независимый review, Android QA, эксплуатационные решения и полный
+  Corresponding Source. Production NO-GO.
+
+English — the isolated two-profile exchange passed. The normal messenger
+remains plaintext. No production or release approval.
+
+## E2EE-04A — 2026-12-12 / Delivery Service
+
+- [x] Django delivery v1 на реальных парах Conversation, одно активное устройство,
+  обновляемый пул KeyPackage, фиксированный инициатор, staged commit и журнал.
+- [x] Защита legacy-записи от downgrade, отзыв, карантин восстановления,
+  аддитивная миграция и [контракт 04B](docs/security/e2ee/e2ee-04b-api.md).
+- [x] PostgreSQL 18.4 на синтетических данных, 20 тестов delivery и 20 целевых
+  регрессий, Django check, migration drift, два процесса и отдельная копия БД.
+- [x] 04B — изолированный клиент CoreCrypto 11.0.4, идентичность, проверка настоящих пакетов
+  и кадров, ограниченный журнал, outbox и перенос истории, EN/RU.
+- [ ] Независимый review, защищённое внешнее поколение и эксплуатационный
+  restore, RPO/retention, лицензии, физические устройства и решение владельца.
+
+English — server transport only. Synthetic backend checks passed. Client,
+independent review and operational acceptance remain open. **Production NO-GO.**
+Earlier E2EE-00 entries describe the original design phase.
+
 ## LIC-02.1 — 2026-12-06 / License adoption
 
 Owner count-rzy approved AGPL-3.0-only and confirmed rights over original code and

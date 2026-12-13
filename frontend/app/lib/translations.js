@@ -3,6 +3,7 @@ export const SUPPORTED_LANGUAGES = ["en", "ru"];
 
 export const translations = {
   en: {
+    legacyReadOnly: "Read-only history. Plaintext sending is unavailable.",
     navigation: "Navigation",
     inboxTitle: "Conversations",
     inboxDescription: "Your people. Your space.",
@@ -68,6 +69,7 @@ export const translations = {
     read: "Read",
   },
   ru: {
+    legacyReadOnly: "История доступна только для чтения. Отправка открытого текста недоступна.",
     navigation: "Навигация",
     inboxTitle: "Диалоги",
     inboxDescription: "Свои люди. Своё пространство.",
@@ -298,3 +300,62 @@ Object.assign(translations.ru, {
   copyrightNotice: "© 2026 count-rzy",
   proprietaryNotice: "AGPL-3.0-only. Авторские права (c) 2026 count-rzy.",
 });
+
+translations.en.encrypted = {
+  title: "DevChat · Encrypted session", login: "Sign in to DevChat first.",
+  scope: "Isolated test · One conversation per device. Legacy history remains unencrypted.",
+  passphrase: "Separate local passphrase (12+ characters)", password: "Account password for enrollment only",
+  register: "Register this browser or retry interrupted enrollment", unlock: "Unlock device",
+  warning: "Only use a synthetic conversation. Initializing permanently disables ordinary text messages here.",
+  initialize: "Initialize or join MLS", mine: "Your fingerprint", epoch: "Epoch",
+  compare: "Contact your partner independently and enter their fingerprint", verify: "Verify fingerprint",
+  verified: "Fingerprints verified", message: "Message", send: "Encrypt and send", older: "Earlier messages",
+  rotate: "Update group keys", sync: "Sync and recover", pending: "Saved locally · Awaiting confirmation",
+  lock: "Lock device", recheck: "Recheck the delivery log",
+  errors: {
+    conflict: "Quarantined. The delivery log is inconsistent. Sending is locked until a successful recheck.",
+    pin_changed: "A verified key changed. Sending is locked. Preserve this device and contact the operator.",
+    membership: "Group membership changed. Sending is locked.",
+    reconcile: "Sync the conversation before sending.",
+    storage: "Cannot verify local storage. Sending is locked.",
+    history_conflict: "Conflicting history records. Preserve local data and contact the operator.",
+    claim_expired: "The claimed KeyPackage expired. Setup stopped. Device recovery requires the operator.",
+    claim_invalid: "Invalid KeyPackage. Setup stopped. Preserve local data.",
+    blocked: "Action stopped. Check your connection, local passphrase and device state before retrying.",
+    tab: "Another tab owns this device. Close it before unlocking here.",
+    restore: "Server state changed. Stop delivery and reconcile the restore with the operator.",
+    identity: "Fingerprint mismatch. Sending blocked.", device_loss: "Device unavailable. Do not reset local data.",
+    peer_unavailable: "Your partner needs to enroll first.", no_keypackage: "Waiting for a new KeyPackage.",
+    unsupported: "This browser lacks required cryptographic storage or WebAssembly support.",
+    size: "Enter a message up to 8192 UTF-8 bytes.", quota: "Local journal full. Sending stopped.",
+  },
+};
+translations.ru.encrypted = {
+  title: "DevChat · Зашифрованный сеанс", login: "Сначала войдите в DevChat.",
+  scope: "Изолированный тест · Один диалог на устройство. Прежняя история остаётся незашифрованной.",
+  passphrase: "Отдельная локальная парольная фраза (от 12 символов)", password: "Пароль аккаунта только для регистрации",
+  register: "Зарегистрировать браузер или продолжить прерванную регистрацию", unlock: "Разблокировать устройство",
+  warning: "Только для синтетического диалога. Инициализация навсегда запретит отправку обычных текстовых сообщений здесь.",
+  initialize: "Создать группу MLS или присоединиться", mine: "Ваш отпечаток", epoch: "Эпоха",
+  compare: "Узнайте отпечаток собеседника по независимому каналу и введите его", verify: "Сверить отпечаток",
+  verified: "Отпечатки проверены", message: "Сообщение", send: "Зашифровать и отправить", older: "Предыдущие сообщения",
+  rotate: "Обновить ключи группы", sync: "Синхронизировать и восстановить", pending: "Сохранено локально · Ожидается подтверждение",
+  lock: "Заблокировать устройство", recheck: "Перепроверить журнал доставки",
+  errors: {
+    conflict: "Карантин. Обнаружено расхождение в журнале. Отправка заблокирована до успешной повторной сверки.",
+    pin_changed: "Проверенный ключ изменился. Отправка заблокирована. Сохраните данные устройства и обратитесь к оператору.",
+    membership: "Состав группы изменился. Отправка заблокирована.",
+    reconcile: "Синхронизируйте диалог перед отправкой.",
+    storage: "Проверить локальное хранилище не удалось. Отправка заблокирована.",
+    history_conflict: "Конфликт записей истории. Сохраните данные и обратитесь к оператору.",
+    claim_expired: "Срок выданного KeyPackage истёк. Создание остановлено. Для восстановления обратитесь к оператору.",
+    claim_invalid: "Некорректный KeyPackage. Создание остановлено. Сохраните локальные данные.",
+    blocked: "Операция остановлена. Проверьте соединение, локальную парольную фразу и состояние устройства.",
+    tab: "Устройство открыто в другой вкладке. Сначала закройте её.",
+    restore: "Состояние сервера изменилось. Остановите доставку и сверьте восстановление с оператором.",
+    identity: "Отпечатки не совпадают. Отправка заблокирована.", device_loss: "Устройство недоступно. Не сбрасывайте данные.",
+    peer_unavailable: "Сначала собеседник должен зарегистрировать устройство.", no_keypackage: "Ожидание нового KeyPackage.",
+    unsupported: "Браузер не поддерживает необходимое хранилище или WebAssembly.",
+    size: "Введите сообщение до 8192 байт UTF-8.", quota: "Локальный журнал заполнен. Отправка остановлена.",
+  },
+};

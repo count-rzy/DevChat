@@ -1,3 +1,111 @@
+## E2EE-04AB-FIX · 2026-12-13
+
+Локальные изменения в том же незакоммиченном worktree. Production NO-GO.
+[Правила блокировки и ручной перепроверки](docs/security/e2ee/e2ee-04b-api.md).
+F01, F02, F03, F05 и F06 исправлены в проверенных границах. F04 частично
+закрыт. Новая публикация пакета после истечения возможна при проверке пула.
+Для истёкшего уже выданного claim нет согласованного перехода на новую
+инкарнацию. Не менять привязку, не переиспользовать пакет и не удалять
+запись. Сначала требуется решение владельца, далее направленный REGATE.
+Отдельно проверить смену pins при настоящем peer commit с прежним ClientId,
+двухклиентские гонки переключения, перенос истории при отказах и rollback.
+Локальный отчёт расположен в игнорируемом каталоге
+`.pqs-test/e2ee-04ab-fix/e2ee-04ab-fix-report.md`. Не публиковать evidence
+и профили браузеров. Предыдущие разделы ниже относятся к ранним версиям.
+
+English — local remediation only. Expired claims require an owner-approved
+group retirement policy. No publication or deployment authorization.
+
+## E2EE-04B — 2026-12-12 / Browser handoff
+
+**Production NO-GO.** [Отчёт, доказательства и ограничения rollback](docs/security/e2ee/e2ee-04b-browser.md).
+Продолжать в этом же worktree `feature/e2ee-04a`. Изменения 04A и 04B
+не закоммичены. Backend 04A сохранён. Не применять миграции к пользовательским
+данным. Клиентская проверка использует отдельную синтетическую БД и два профиля.
+Результат — 6/6 client tests и 19/19 Chrome, 3 сообщения плюс 2 commit,
+ACK 5/5, 0 записей в legacy Message. Штатные перезапуски Chrome подтвердили
+сохранность идентичностей и восстановление при потере ответов message/activate.
+
+Исходники — `frontend/app/lib/e2ee/`, `frontend/app/encrypted/page.js`,
+ресурсы EN/RU и инструменты `frontend/tools/e2ee-*`, `prepare-wire.mjs`.
+Команда подготовки SDK — `npm run wire:prepare` из frontend.
+Сценарий проверяет физический путь отдельного кластера, создаёт свою БД
+и сам запускает временные Next и Django. Профили, тестовые БД и generated
+assets находятся вне состава Git. В этой сессии тестовый кластер остановлен.
+
+1. Сначала независимо проверить staged recovery, идентичности, outbox,
+   replay, защиту от отката и границы между OPFS и IndexedDB. Подтвердить
+   аварийное завершение, квоты и поведение при частичном удалении данных.
+2. Отдельно спроектировать переход старого UI, блокировку ввода секрета
+   в legacy-клиенте, смену устройства, отзыв сессий и повторную регистрацию
+   после restore. Нельзя автоматически перепривязывать старый outbox.
+3. Проверить Android Chrome/Firefox, целевую сборку и CSP. До распространения
+   закрыть Corresponding Source, транзитивные notices, исходники и параметры
+   сборки именно этих JS/WASM. Корневая LICENSE не менялась.
+
+English — the isolated screen is disabled by default. One conversation per
+device. No authorization to publish, merge or deploy.
+
+## E2EE-04A — 2026-12-12 / Handoff to 04B
+
+**Production NO-GO.** Server transport only. Legacy messages remain plaintext.
+No production migration or publication. Ориентир для следующего этапа —
+[контракт v1](docs/security/e2ee/e2ee-04b-api.md) и
+[решения и порядок восстановления](docs/security/e2ee/e2ee-04a-delivery.md).
+
+База `origin/dev` на старте — `8e903dd0c0611897f78d7903a53021ee28fa3247`.
+Работа в `feature/e2ee-04a`, без staging и commit. Исходники в
+`backend/delivery/`. Изменения существующего runtime ограничены подключением
+приложения и маршрутов, no-store и защитой legacy-записи. Отдельная миграция
+создаёт только новые таблицы и ограничения. Библиотеки и Wire SDK не добавлены.
+Старые записи handoff ниже фиксируют предыдущие этапы.
+
+### Проверки
+
+На выделенном loopback-кластере PostgreSQL 18.4 через `config.test_settings`
+без чтения .env и подключения к пользовательским данным прошли Django check,
+makemigrations --check --dry-run и 40/40 тестов. Повторять только на выделенном
+синтетическом кластере с проверенным портом в PQS_TEST_DB_PORT и PQS_TEST_REDIS=0.
+Из backend с существующим окружением и DJANGO_SETTINGS_MODULE=config.test_settings
+выполнены следующие команды.
+
+```powershell
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test delivery messaging.tests.ConversationApiTests messaging.tests.MessageOperationsApiTests messaging.tests.ConcurrentConversationCreationTests accounts.tests.AccountEndpointTests.test_login_and_failed_login accounts.tests_security.InvitationSecurityTests accounts.tests.ProfileEndpointTests.test_authenticated_user_can_read_and_update_own_profile --noinput
+```
+
+20 тестов delivery используют отдельные соединения PostgreSQL, управляемый
+откат суффикса журнала, синтетические кадры и действительные Django sessions.
+20 регрессий охватывают затронутые операции, приглашения, профиль и логин.
+В дополнительном локальном сценарии до delivery.0001 созданы пользователи
+(включая hp), диалог и сообщение. Сравнение всех полей этих строк после
+миграции прошло. Два процесса одновременно получили один UUID. После prepare
+создана отдельная копия PostgreSQL через CREATE DATABASE TEMPLATE. Исходная
+БД приняла activate, message и отмену. На более ранней копии после повышения
+внешнего счётчика запросы status, activate и prepare вернули 503.
+После restore старые поколение и токен отклонены, прежняя группа закрыта,
+резерв и legacy-строка сохранены. Вспомогательные сценарии и данные остаются
+в локальном игнорируемом каталоге. Это не проверка боевых резервных копий,
+Redis, браузеров, устройства или криптографии SDK.
+
+### Порядок продолжения
+
+1. Сначала проверить настоящие кадры Wire 11.0.4 в изолированном клиенте,
+   привязку D к Basic ClientId, ручную сверку двух отпечатков, Welcome и
+   отказ при изменении состава. Не запускать initialize автоматически при
+   открытии старой переписки.
+2. Сохранить в SDK-транзакции минимальный журнал credentials, publication,
+   creation/claim, staged intent, receipt, verified pins, cursor и sealed outbox.
+   До изменения ratchet проверять квоты. Перенос истории в отдельное зашифрованное
+   хранилище делать по устойчивому transfer ID с идемпотентной записью
+   и последующей очисткой журнала. Не заявлять общую транзакцию двух хранилищ.
+3. Проверить прерывание на каждом шаге, stale/offline клиента после restore,
+   исчерпание места, отсутствие fallback и двуязычные состояния. До выпуска
+   нужны независимое review, согласование границ восстановления и хранения,
+   требования по исходникам и лицензиям, физические Android Chrome/Firefox.
+   Автоматического обнаружения отката одновременно с внешним счётчиком нет.
+
 ## LIC-02.1 — 2026-12-06 / License adoption
 
 Owner count-rzy approved AGPL-3.0-only and confirmed rights over original code and

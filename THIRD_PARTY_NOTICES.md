@@ -6,6 +6,23 @@ Scope:408 unique npm versions/412 lock paths and36 Python pin entries, including
 
 MAINT-01 delta2026-12-05: Next/eslint-config-next16.5.0 and required transitive changes audited from official integrity-verified archives; historical LIC-01 base above retained. [Maintenance review](docs/security/maint-01-next-upgrade.md). Vendor notices include new safe-image native packages; avif-parse2.1.0 is MPL-2.0, analysed in the review. No new binary/container clearance.
 
+## E2EE-04B — isolated browser integration, 2026-12-12
+
+The only new direct dependency is `@wireapp/core-crypto@11.0.4` by the Wire
+CoreCrypto team (Wire Swiss GmbH). Its npm metadata declares GPL-3.0.
+Original Wire licensing and copyright notices are retained.
+[GPL text from the pinned source](third_party/licenses/198fa22b0f276c8810470fbb3cec7fac6fb48473092daeb150668c1610a7f52f.txt)
+and [exact upstream revision](https://github.com/wireapp/core-crypto/tree/7a921e3514bd2378b388513579e147d94f04a726).
+The [release](https://github.com/wireapp/core-crypto/releases/tag/v11.0.4)
+and [local artifact checks](frontend/tools/prepare-wire.mjs) identify inputs,
+without establishing a reproducible build or complete source coverage.
+The browser uses unmodified JS/WASM staged locally from the locked npm package.
+The previous inventory predates this addition. Playwright and Chrome are separate
+test tools. No license change to DevChat or the SDK. The exact native/WASM
+dependency graph, full transitive notices, build inputs and [Corresponding
+Source](CORRESPONDING_SOURCE.md) remain release blockers. No distribution
+or deployment is authorized by this test.
+
 ## LIC-02 adoption — 2026-12-06
 
 Original DevChat materials now use AGPL-3.0-only; third-party licenses, notices,
@@ -23,7 +40,7 @@ transition does not certify future browser/WASM/container distributions.
 - **Next.js16.5.0, React/React DOM19.3.0 — MIT.** Release notices and notices bundled inside Next are retained below.
 - **Geist1.800 / Geist Mono1.701 — OFL1.1; Copyright2024 The Geist Project Authors.** Versions read from actual next/font WOFF2 metadata. [Full OFL notice](third_party/licenses/f12f59163d92084b0473315ae4566cde0c1233d940ae464f5225a69c347cc691.txt). Font licensing/reserved-name conditions remain; fonts not modified by LIC-01 or sold separately.
 - **create-next-app16.4.3 / Vercel template — MIT.** Five SVGs `frontend/public/{file,globe,next,vercel,window}.svg` and `frontend/app/favicon.ico` match the official template archive byte-for-byte. [Original template notice](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt). Next/Vercel marks are third-party marks, without trademark permission or endorsement inferred from MIT.
-- **Django5.2.18 — BSD-3-Clause.** Standard scaffold/framework-origin material retains Django’s rights; notice below.
+- **Django5.2.18 and 5.2.20 — BSD-3-Clause.** Standard scaffold/framework-origin material retains Django’s rights; notice below.
 - The user confirmed ownership/publication rights for DevChat branding `frontend/public/branding/devchat-avatar.png` on2026-12-05. UI symbols are text/Unicode/CSS, not a separate icon pack.
 
 ## Copyleft and distribution boundaries
@@ -3141,6 +3158,34 @@ Both marker-selected cbor2 versions are included; inspected archives include sou
 - [Official exact-version metadata](https://pypi.org/pypi/daphne/4.2.3/json).
 - [daphne-4.2.3/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt).
 - [daphne-4.2.3.dist-info/licenses/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt).
+
+### django@5.2.20
+
+- Terms: **BSD-3-Clause**; direct.
+- [Official exact-version metadata](https://pypi.org/pypi/django/5.2.20/json).
+- [django-5.2.20/AUTHORS](third_party/licenses/32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.txt). SHA-256 32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.
+- [django-5.2.20/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt). SHA-256 b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.
+- [django-5.2.20/LICENSE.python](third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt). SHA-256 765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.
+- [django-5.2.20/django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt). SHA-256 4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.
+- [django-5.2.20/django/contrib/admin/static/admin/img/LICENSE](third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt). SHA-256 d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.
+- [django-5.2.20/django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt](third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt). SHA-256 d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.
+- [django-5.2.20/django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt). SHA-256 4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.
+- [django-5.2.20/django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt](third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt). SHA-256 73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.
+- [django-5.2.20/django/contrib/gis/gdal/LICENSE](third_party/licenses/570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.txt). SHA-256 570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.
+- [django-5.2.20/django/contrib/gis/geos/LICENSE](third_party/licenses/08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.txt). SHA-256 08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.
+- [django-5.2.20/django/dispatch/license.txt](third_party/licenses/54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.txt). SHA-256 54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.
+- [django-5.2.20/docs/_theme/djangodocs/static/fontawesome/LICENSE.txt](third_party/licenses/6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b.txt). SHA-256 6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b.
+- [django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt). SHA-256 4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.
+- [django/contrib/admin/static/admin/img/LICENSE](third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt). SHA-256 d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.
+- [django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt](third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt). SHA-256 d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.
+- [django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt). SHA-256 4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.
+- [django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt](third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt). SHA-256 73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.
+- [django/contrib/gis/gdal/LICENSE](third_party/licenses/570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.txt). SHA-256 570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.
+- [django/contrib/gis/geos/LICENSE](third_party/licenses/08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.txt). SHA-256 08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.
+- [django/dispatch/license.txt](third_party/licenses/54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.txt). SHA-256 54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.
+- [django-5.2.20.dist-info/licenses/AUTHORS](third_party/licenses/32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.txt). SHA-256 32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.
+- [django-5.2.20.dist-info/licenses/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt). SHA-256 b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.
+- [django-5.2.20.dist-info/licenses/LICENSE.python](third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt). SHA-256 765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.
 
 ### django@5.2.18
 

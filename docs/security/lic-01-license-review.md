@@ -1,5 +1,10 @@
 > **LIC-02.1 supersession, 2026-12-06:** original DevChat materials in this revision are AGPL-3.0-only, approved by count-rzy with original code/artwork rights confirmed. Proprietary licensing constraints below describe the historical LIC-01/E2EE-00 snapshot, not current copyright conditions. Library, artifact-source and security review gates remain separate; this change does not publish or enable E2EE. See [current license](../../LICENSE).
 
+> **2026-12-12** — The [E2EE-04B delta](e2ee/e2ee-04b-browser.md) pins
+> @wireapp/core-crypto 11.0.4 separately from the historical inventory.
+> [Notices](../../THIRD_PARTY_NOTICES.md) and file hashes identify the inputs.
+> Full WASM source and notices review remains open. Production NO-GO.
+
 # LIC-01 — Proprietary licensing review, 2026-12-05
 
 ## Scope and finding

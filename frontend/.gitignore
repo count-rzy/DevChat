@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/public/wire-11.0.4/
 /.pnp
 .pnp.*
 .yarn/*
