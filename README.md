@@ -1,5 +1,39 @@
 # DevChat
 
+### E2EE-04AB-FIX / 2026-12-13
+
+[Правила восстановления и ограничения](docs/security/e2ee/e2ee-04b-api.md).
+Исправленный клиент блокирует запись при конфликте журнала и смене доверенного
+ключа. Обычный редактор проверяет режим перед отправкой. Восстановление после
+истечения уже выданного claim остаётся открытым вопросом.
+
+English — the corrected client checks delivery consistency and legacy write
+permissions. Recovery of an expired claim remains blocked. Production NO-GO.
+
+### E2EE-04B / Browser Crypto Integration
+
+The optional [encrypted conversation screen](docs/security/e2ee/e2ee-04b-browser.md)
+uses official Wire CoreCrypto 11.0.4 and Django v1 in a synthetic Chrome test.
+One conversation per device. No automatic conversion or plaintext fallback
+from this screen. Production NO-GO pending independent review, Android QA
+and Corresponding Source verification.
+
+Изолированный экран проверен с двумя синтетическими пользователями в Chrome.
+Обычный интерфейс и прежняя история остаются незашифрованными.
+Инструкции, ограничения и восстановление приведены в отчёте выше.
+
+### E2EE-04A / Delivery Service
+
+The isolated [Django delivery service](docs/security/e2ee/e2ee-04a-delivery.md)
+implements the [v1 transport for 04B](docs/security/e2ee/e2ee-04b-api.md).
+It requires explicit operator initialization. The current UI and legacy history
+remain plaintext. Production NO-GO pending client integration and independent review.
+
+Изолированный backend требует отдельной инициализации. Прежняя переписка
+остаётся открытым текстом. После initialize в выбранном диалоге новые текстовые
+записи запрещены даже после отзыва устройства. До клиентской интеграции
+и независимого review эксплуатация запрещена.
+
 ### MOTION-01 / Living Liquid Glass
 
 Motion tokens, animated navigation/settings, message arrivals, native-scroll
@@ -336,7 +370,7 @@ Planned messaging features:
 
 The frontend uses backend-backed private conversations and persistent text messages. HTTP remains the source of truth for message persistence; authenticated WebSockets deliver message and read-cursor updates to conversation participants. Reconnection and history reconciliation are enabled, with periodic HTTP history sync while the socket is unavailable. Editing, soft deletion, replies, reactions, typing indicators, and read/unread state are implemented. Attachments are not implemented.
 
-Текущий интерфейс содержит прототип переписки с данными в React state. Эти сообщения не сохраняются в базе и не должны описываться как полноценные диалоги.
+Текущий интерфейс сохраняет обычные сообщения через HTTP и получает обновления по WebSocket. Переписка в этом интерфейсе остаётся незашифрованной на сервере.
 
 Every conversation and message request must be authorized on the backend. Hiding a button in the frontend is not sufficient access control.
 
@@ -354,7 +388,7 @@ Every conversation and message request must be authorized on the backend. Hiding
 - Prevent unauthorized access to conversations, messages, profiles, and media.
 - Add appropriate throttling and brute-force protections before public deployment.
 - Use HTTPS in production.
-- Do not claim end-to-end encryption (E2EE): it is not currently part of the requirements.
+- Do not claim end-to-end encryption before client integration and independent verification.
 - Do not disable security controls to make development easier.
 
 ## 9. Development workflow / Процесс разработки
@@ -473,6 +507,7 @@ The frontend uses `NEXT_PUBLIC_API_URL` when set. Otherwise, it targets port `80
 
 | Endpoint | Purpose | Status |
 |---|---|---|
+| `POST /api/e2ee/v1/…` | [Device and conversation contracts](docs/security/e2ee/e2ee-04b-api.md) | Isolated backend only |
 | `GET /api/health/` | Backend and database health check | Implemented |
 | `GET /api/accounts/csrf/` | CSRF bootstrap for browser clients | Implemented |
 | `POST /api/accounts/register/` | Invite-only registration | Implemented |
@@ -641,8 +676,8 @@ The order can change when a dependency requires it, but each stage should have c
 - Localization covers current interface labels; dates, backend responses, and future screens are not fully localized.
 - The frontend uses local storage for language preference before sign-in; the authenticated profile preference is synchronized after login.
 - Explicit `DJANGO_ENV=development` defaults to `DEBUG=True`; production must set `DJANGO_DEBUG=False`, a secret `DJANGO_SECRET_KEY`, allowed hosts, exact CORS/CSRF frontend origins, and HTTPS.
-- Attachments and device-delivery receipts remain planned.
-- End-to-end encryption is not implemented or promised.
+- Attachments and client integration of device receipts remain planned.
+- The isolated E2EE-04B test does not enable encryption in the ordinary messenger.
 - Production hosting and storage have not yet been selected.
 
 ## 14. License

@@ -1,5 +1,6 @@
 import { getApiBaseUrl } from "./api";
-import { postWithCsrf, request } from "./auth";
+import { getCsrfToken, postWithCsrf, request } from "./auth";
+import { notifyProtected, withModeLock } from "./legacy-mode.mjs";
 
 export async function getConversations() {
   const data = await request("/conversations/");
@@ -23,22 +24,31 @@ export async function getMessages(conversationId, before) {
   return request(`/conversations/${conversationId}/messages/${query}`);
 }
 
-export async function sendMessage(conversationId, content, replyToId = null) {
-  const data = await postWithCsrf(
-    `/conversations/${conversationId}/messages/`,
-    { content, ...(replyToId ? { reply_to_id: replyToId } : {}) },
-  );
-  return data.message;
+// Never serialize the body on a stale list entry, missing flag, or failed lookup.
+// Fetch CSRF first so that mode verification is the last await before dispatch.
+function legacyMutation(id, suffix, method, payload) {
+  return withModeLock(id, async () => {
+    const csrfToken = await getCsrfToken();
+    const { conversation } = await request(`/conversations/${id}/`);
+    if (conversation?.id !== id || conversation.legacy_writable !== true) {
+      notifyProtected(id);
+      throw new Error("encrypted_only");
+    }
+    const data = await request(`/conversations/${id}/messages/${suffix}`, {
+      method, headers: { "X-CSRFToken": csrfToken }, body: JSON.stringify(payload),
+    });
+    return data.message;
+  });
 }
 
-export async function editMessage(conversationId, messageId, content) {
-  const csrfToken = await request("/accounts/csrf/").then((data) => data.csrfToken);
-  const data = await request(`/conversations/${conversationId}/messages/${messageId}/`, {
-    method: "PATCH",
-    headers: { "X-CSRFToken": csrfToken },
-    body: JSON.stringify({ content }),
+export function sendMessage(conversationId, content, replyToId = null) {
+  return legacyMutation(conversationId, "", "POST", {
+    content, ...(replyToId ? { reply_to_id: replyToId } : {}),
   });
-  return data.message;
+}
+
+export function editMessage(conversationId, messageId, content) {
+  return legacyMutation(conversationId, `${messageId}/`, "PATCH", { content });
 }
 
 export async function deleteMessage(conversationId, messageId) {
@@ -50,12 +60,8 @@ export async function deleteMessage(conversationId, messageId) {
   return data.message;
 }
 
-export async function toggleMessageReaction(conversationId, messageId, emoji) {
-  const data = await postWithCsrf(
-    `/conversations/${conversationId}/messages/${messageId}/reactions/`,
-    { emoji },
-  );
-  return data.message;
+export function toggleMessageReaction(conversationId, messageId, emoji) {
+  return legacyMutation(conversationId, `${messageId}/reactions/`, "POST", { emoji });
 }
 
 export async function markConversationRead(conversationId, messageId) {

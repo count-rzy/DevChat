@@ -12,6 +12,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from .models import Conversation, ConversationReadState, Message, MessageReaction
 from accounts.throttling import discovery_grant_key
+from delivery.guards import legacy_writable, legacy_write
 from .events import publish_message, publish_read_state
 from .serializers import (
     CreateConversationSerializer,
@@ -79,6 +80,7 @@ def _conversation_payload(conversation, user):
         unread = unread.filter(pk__gt=own_read_state.last_read_message_id)
     return {
         "id": conversation.pk,
+        "legacy_writable": legacy_writable(conversation),
         "other_user": _public_user(other_user),
         "last_message": (
             {
@@ -219,6 +221,9 @@ def conversation_messages(request, conversation_id):
         except Message.DoesNotExist as error:
             raise Http404 from error
     with transaction.atomic():
+        denied = legacy_write(request.user, conversation_id)
+        if denied:
+            return JsonResponse({"error": denied.error}, status=denied.status)
         message = Message.objects.create(
             conversation=conversation,
             sender=request.user,
@@ -261,6 +266,9 @@ def message_detail(request, conversation_id, message_id):
         if not serializer.is_valid():
             return JsonResponse(serializer.errors, status=400)
         with transaction.atomic():
+            denied = legacy_write(request.user, conversation_id)
+            if denied:
+                return JsonResponse({"error": denied.error}, status=denied.status)
             message = Message.objects.select_for_update().get(pk=message.pk)
             if message.deleted_at:
                 return JsonResponse({"detail": "Deleted messages cannot be edited."}, status=400)
@@ -310,6 +318,9 @@ def toggle_message_reaction(request, conversation_id, message_id):
         return JsonResponse(serializer.errors, status=400)
     try:
         with transaction.atomic():
+            denied = legacy_write(request.user, conversation_id)
+            if denied:
+                return JsonResponse({"error": denied.error}, status=denied.status)
             message = Message.objects.select_for_update().get(
                 pk=message_id,
                 conversation=conversation,

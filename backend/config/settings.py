@@ -18,6 +18,9 @@ SECRET_KEY = _security["SECRET_KEY"] or development_secret(BASE_DIR / ".developm
 ALLOWED_HOSTS = _security["ALLOWED_HOSTS"]
 
 
+# External, read-only restore counter. Delivery stays quarantined without it.
+E2EE_AUTHORITY_FILE = os.getenv("E2EE_AUTHORITY_FILE", "")
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -36,6 +39,7 @@ INSTALLED_APPS = [
 
     "accounts.apps.AccountsConfig",
     "messaging.apps.MessagingConfig",
+    "delivery",
 ]
 
 MIDDLEWARE = [

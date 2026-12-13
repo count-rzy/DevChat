@@ -6,6 +6,23 @@ Scope:408 unique npm versions/412 lock paths and36 Python pin entries, including
 
 MAINT-01 delta2026-12-05: Next/eslint-config-next16.5.0 and required transitive changes audited from official integrity-verified archives; historical LIC-01 base above retained. [Maintenance review](docs/security/maint-01-next-upgrade.md). Vendor notices include new safe-image native packages; avif-parse2.1.0 is MPL-2.0, analysed in the review. No new binary/container clearance.
 
+## E2EE-04B — isolated browser integration, 2026-12-12
+
+The only new direct dependency is `@wireapp/core-crypto@11.0.4` by the Wire
+CoreCrypto team (Wire Swiss GmbH). Its npm metadata declares GPL-3.0.
+Original Wire licensing and copyright notices are retained.
+[GPL text from the pinned source](third_party/licenses/198fa22b0f276c8810470fbb3cec7fac6fb48473092daeb150668c1610a7f52f.txt)
+and [exact upstream revision](https://github.com/wireapp/core-crypto/tree/7a921e3514bd2378b388513579e147d94f04a726).
+The [release](https://github.com/wireapp/core-crypto/releases/tag/v11.0.4)
+and [local artifact checks](frontend/tools/prepare-wire.mjs) identify inputs,
+without establishing a reproducible build or complete source coverage.
+The browser uses unmodified JS/WASM staged locally from the locked npm package.
+The previous inventory predates this addition. Playwright and Chrome are separate
+test tools. No license change to DevChat or the SDK. The exact native/WASM
+dependency graph, full transitive notices, build inputs and [Corresponding
+Source](CORRESPONDING_SOURCE.md) remain release blockers. No distribution
+or deployment is authorized by this test.
+
 ## LIC-02 adoption — 2026-12-06
 
 Original DevChat materials now use AGPL-3.0-only; third-party licenses, notices,

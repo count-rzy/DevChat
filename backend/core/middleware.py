@@ -8,7 +8,7 @@ class PrivateAPIMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        if request.path.startswith(("/api/accounts/", "/api/conversations/")):
+        if request.path.startswith(("/api/accounts/", "/api/conversations/", "/api/e2ee/")):
             response["Cache-Control"] = "private, no-store"
             patch_vary_headers(response, ["Cookie"])
         return response

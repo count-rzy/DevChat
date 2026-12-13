@@ -708,6 +708,26 @@ export default function Home() {
   );
   const loadingMessages = Boolean(activeConversationId && loadedConversationId !== activeConversationId);
   const contact = activeConversation?.other_user;
+  const [protectedIds, setProtectedIds] = useState(() => new Set());
+  const blockEditor = useCallback(id => {
+    setProtectedIds(previous => previous.has(id) ? previous : new Set(previous).add(id));
+    if (currentConversationRef.current === id) {
+      window.clearTimeout(typingStopTimerRef.current);
+      setDraft("");
+      setReplyTarget(null);
+      setEditingMessageId(null);
+      setReactionPickerMessageId(null);
+    }
+  }, []);
+  const writable = activeConversation?.legacy_writable === true && !protectedIds.has(activeConversationId);
+  useEffect(() => {
+    if (status !== "authenticated") return;
+    const channel = typeof BroadcastChannel === "function" ? new BroadcastChannel("devchat-mode") : null;
+    if (channel) channel.onmessage = event => {
+      if (Number.isSafeInteger(event.data)) blockEditor(event.data);
+    };
+    return () => channel?.close();
+  }, [status, blockEditor]);
   const filteredConversations = conversations.filter((conversation) => {
     const name = conversation.other_user.display_name || conversation.other_user.username;
     return name.toLocaleLowerCase().includes(search.toLocaleLowerCase());
@@ -779,7 +799,7 @@ export default function Home() {
   async function submitMessage(event) {
     event.preventDefault();
     const content = draft.trim();
-    if (!content || !activeConversation || sending || !networkOnline) return;
+    if (!writable || !content || !activeConversation || sending || !networkOnline) return;
     if (content.length > 4000) {
       setError(t.messageTooLong);
       return;
@@ -817,6 +837,10 @@ export default function Home() {
         setEditingMessageId(null);
       }
     } catch (requestError) {
+      if (requestError.message === "encrypted_only" || requestError.fields?.error === "encrypted_only") {
+        blockEditor(activeConversation.id);
+        return;
+      }
       if (!handleUnauthorized(requestError)) setError(editingMessageId ? t.messageOperationFailed : t.sendFailed);
     } finally {
       setSending(false);
@@ -824,6 +848,7 @@ export default function Home() {
   }
 
   function changeDraft(event) {
+    if (!writable) return;
     const value = event.target.value;
     setDraft(value);
     const socket = socketRef.current;
@@ -855,6 +880,7 @@ export default function Home() {
   }
 
   async function reactToMessage(message, emoji) {
+    if (!writable) return;
     try {
       const updated = await toggleMessageReaction(activeConversation.id, message.id, emoji);
       if (currentConversationRef.current !== activeConversation.id) return;
@@ -1162,6 +1188,7 @@ export default function Home() {
                             <button
                               key={reaction.emoji}
                               type="button"
+                              disabled={!writable}
                               aria-pressed={reaction.reacted}
                               aria-label={t.toggleReaction.replace("{emoji}", reaction.emoji).replace("{count}", reaction.count)}
                               onClick={() => reactToMessage(message, reaction.emoji)}
@@ -1174,11 +1201,12 @@ export default function Home() {
                       {!message.deleted_at && (
                         <>
                           <div className={styles.messageActionsToolbar} role="group" aria-label={t.messageActions}>
-                            <button type="button" aria-label={t.reply} title={t.reply} onClick={() => { setReplyTarget(message); setEditingMessageId(null); setDraft(""); setTouchActionsMessageId(null); composerRef.current?.focus(); }}>
+                            <button type="button" disabled={!writable} aria-label={t.reply} title={t.reply} onClick={() => { setReplyTarget(message); setEditingMessageId(null); setDraft(""); setTouchActionsMessageId(null); composerRef.current?.focus(); }}>
                               <MessageActionIcon name="reply" />
                             </button>
                             <button
                               type="button"
+                              disabled={!writable}
                               aria-label={t.addReaction}
                               title={t.addReaction}
                               data-reaction-trigger="true"
@@ -1190,7 +1218,7 @@ export default function Home() {
                               <MessageActionIcon name="reaction" />
                             </button>
                             {mine && (
-                              <button type="button" aria-label={t.edit} title={t.edit} onClick={() => { setEditingMessageId(message.id); setReplyTarget(null); setDraft(message.content); setTouchActionsMessageId(null); composerRef.current?.focus(); }}>
+                              <button type="button" disabled={!writable} aria-label={t.edit} title={t.edit} onClick={() => { setEditingMessageId(message.id); setReplyTarget(null); setDraft(message.content); setTouchActionsMessageId(null); composerRef.current?.focus(); }}>
                                 <MessageActionIcon name="edit" />
                               </button>
                             )}
@@ -1233,7 +1261,7 @@ export default function Home() {
               })}
             </div>
             <button type="button" className={styles.latestButton} data-visible={!historyAtBottom} disabled={historyAtBottom} aria-hidden={historyAtBottom} tabIndex={historyAtBottom ? -1 : 0} onClick={jumpToLatest}>{t.latestMessages} ↓</button>
-            {(replyTarget || editingMessageId) && (
+            {writable && (replyTarget || editingMessageId) && (
               <div className={styles.composerContext}>
                 <span>
                   <strong>{editingMessageId ? t.editingMessage : t.replyingTo}</strong>
@@ -1242,7 +1270,9 @@ export default function Home() {
                 <button type="button" aria-label={t.cancel} onClick={() => { setReplyTarget(null); setEditingMessageId(null); setDraft(""); }}>{t.cancel}</button>
               </div>
             )}
-            <form className={styles.composer} onSubmit={submitMessage}>
+            {!writable ? <div className={styles.composer} role="status" data-legacy-readonly="true">
+              {t.legacyReadOnly}
+            </div> : <form className={styles.composer} onSubmit={submitMessage}>
               <textarea ref={composerRef} rows={1} value={draft} onChange={changeDraft} onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && !window.matchMedia("(pointer: coarse)").matches) {
                   event.preventDefault();
@@ -1252,7 +1282,7 @@ export default function Home() {
               <button type="submit" className={styles.sendButton} aria-label={t.sendMessage} disabled={sending || !draft.trim() || !networkOnline}>
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12L20 4L14 20L11 13L4 12Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /><path d="M11 13L20 4" stroke="currentColor" strokeWidth="1.7" /></svg>
               </button>
-            </form>
+            </form>}
           </>
         ) : (
           <div className={styles.emptyState}>
