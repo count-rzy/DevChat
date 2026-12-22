@@ -1,7 +1,7 @@
 # Corresponding Source delivery policy
 
 Adopted release policy, 2026-12-06. Responsible maintainer: count-rzy.
-Canonical source: https://github.com/count-rzy/DevChat (application: `dev`).
+Canonical alpha snapshot: https://github.com/count-rzy/DevChat/tree/main (ongoing development: `dev`).
 License adoption does not authorize deployment or certify a binary source bundle.
 
 Before serving or conveying an adopted AGPL DevChat build:
@@ -48,7 +48,7 @@ provides the tracked tree only: supplement it with any required dependency sourc
 and build inputs absent from Git. A moving `dev` link is navigation, not the
 version-specific source offer.
 
-The current change updates licensing and existing legal strings only. A prominent
+The alpha source snapshot adds tracked application code and build instructions, but no hosted build or binary deployment is approved. A prominent
 EN/RU Source link to the verified exact-release bundle remains a deployment gate;
 no endpoint or runtime behavior is added here. No production build or deployment
 is approved by this policy. Source availability for applicable distributions must

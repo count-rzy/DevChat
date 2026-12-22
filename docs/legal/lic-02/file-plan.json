@@ -1,0 +1,59 @@
+{
+  "status": "OWNER_APPROVED_IMPLEMENTATION_MERGE_PENDING",
+  "date": "2026-12-06",
+  "license": "AGPL-3.0-only",
+  "owner": "count-rzy",
+  "dev_base": "2f134ffe57f28893472feaa2b6b86f01033bc542",
+  "main_base": "039c486848854bf86796279cf81b35fb0d1c088a",
+  "preserve": [
+    "AGENTS.md",
+    "frontend/AGENTS.md",
+    "third_party/licenses/**",
+    "all dependency versions and integrity fields",
+    "backend/**",
+    "user data",
+    "isolated E2EE labs and evidence"
+  ],
+  "adjustments": [
+    "No AGENTS changes per LIC-02.1",
+    "Existing legal translation values only; Source UI is a pre-deployment gate",
+    "CORRESPONDING_SOURCE.md also included on showcase main",
+    "Publish adopted legal artifacts, not draft/research package"
+  ],
+  "merge": "owner approval required",
+  "dev": {
+    "modify": [
+      "LICENSE",
+      "README.md",
+      "TASK.md",
+      "THIRD_PARTY_NOTICES.md",
+      "docs/security/e2ee/adr-001-protocol-selection.md",
+      "docs/security/e2ee/architecture.md",
+      "docs/security/e2ee/protocol-comparison.md",
+      "docs/security/lic-01-license-review.md",
+      "frontend/app/lib/translations.js",
+      "frontend/package-lock.json",
+      "frontend/package.json",
+      "handoff.md"
+    ],
+    "add": [
+      "COPYRIGHT.md",
+      "CORRESPONDING_SOURCE.md",
+      "TRADEMARK.md",
+      "docs/legal/lic-02/README.md",
+      "docs/legal/lic-02/file-plan.json"
+    ]
+  },
+  "main": {
+    "modify": [
+      "LICENSE",
+      "README.md"
+    ],
+    "add": [
+      "COPYRIGHT.md",
+      "CORRESPONDING_SOURCE.md",
+      "THIRD_PARTY_NOTICES.md",
+      "TRADEMARK.md"
+    ]
+  }
+}
