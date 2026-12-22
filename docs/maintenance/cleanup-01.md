@@ -33,3 +33,9 @@ Audit imports and runtime registrations (Django admin/apps/routes, WebSocket han
 ## December 22 security advisory follow-up
 
 The first cleanup PR revealed [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) in transitive `semver` 6.3.1 and 7.8.5. The npm lockfile has been updated to fixed 6.3.2 and 7.8.6 with recorded SRI hashes; notices and the version inventory were synchronized. This does not change direct runtime dependencies. Registry fetch, full npm audit, OSV/PyPI audit and build must pass before PR merge. Exact patched archive license text should be independently verified before distributing a binary.
+
+## Python advisory triage (2026-12-22)
+
+- Pinned Django 5.2.18 → 5.2.20 and transitive sqlparse 0.6.0 → 0.6.1 using PyPI-published universal wheel hashes; no Django application code or schema changes.
+- Pillow 13.0.0 still triggers GHSA-rr9w-vmjp-9cg9 (ImageMath arithmetic overflow; no confirmed patched release yet). DevChat avatar import uses image opening/verification, not ImageMath; nonetheless record this as **unresolved** without suppressing or allowlisting the fail-closed audit.
+- CI must verify Python hash installation, Django regression tests and all other jobs before merging. No production deployment, no user migration.

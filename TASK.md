@@ -4,6 +4,8 @@
 - [x] Replace the generic frontend starter README with project-specific instructions.
 - [x] Add a current project overview without discarding historical implementation reports.
 - [x] Address newly reported transitive `semver` ReDoS advisory GHSA-rfgr-cjwv-66j6 by patching 6.3.1→6.3.2 and 7.8.5→7.8.6 in npm lock and refreshing version inventory/notices.
+- [x] Patch Django to 5.2.20 and sqlparse to 0.6.1 with official PyPI wheel hashes, preserving direct backend behavior.
+- [ ] Unresolved Pillow GHSA-rr9w-vmjp-9cg9 ImageMath advisory: no known patched package release; record scoped risk and do **not** suppress the audit without separate security decision.
 - [ ] Run a clean install, complete frontend/backend test suites, build and browser checks on the proposed cleanup branch (not available in the connected GitHub-only environment).
 - [ ] Independently review runtime references and test evidence before removing any additional JS/Python, migration, test or security-sensitive files.
 - [ ] Review and merge into `dev` only after CI and owner approval; no main/release/deployment changes.
