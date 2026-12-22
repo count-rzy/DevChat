@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevChat frontend
 
-## Getting Started
+This directory contains the Next.js / React interface for **DevChat**, an invite-only private messenger. This is an **in-development** client; it is not a standalone demo and requires a compatible Django backend for authentication and messages.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js **16.5.0**, React **19.3.0**, JavaScript (no TypeScript)
+- CSS Modules, global CSS, Glisse **1.0.1**
+- English and Russian UI; responsive mobile/desktop views
+
+The authoritative dependency versions are in [package.json](package.json) and [package-lock.json](package-lock.json). Do not edit the lockfile manually.
+
+## Start locally (Windows)
+
+The supported whole-project flow is from the **repository root**:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-DevChat.ps1
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The script expects an existing backend Python environment and locally configured database, checks readiness and starts the application; it **does not apply database migrations**. Review `backend/.env.example`, create a private `backend/.env`, and back up any valuable local data before intentionally applying migrations. Preserve the local development signing key. See the [root README](../README.md) for backend requirements and safety details.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Open **http://localhost:3000**. Using `127.0.0.1` instead can create a separate browser cookie scope. Stop the launcher-owned processes via `scripts/Stop-DevChat.ps1` from the repository root.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For frontend-only development **after** configuring a compatible backend:
 
-## Learn More
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Do not use real user accounts or a production database for browser-regression fixtures.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Local verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+From `frontend/`:
 
-## Deploy on Vercel
+```powershell
+npm ci
+npm test
+npm run lint
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Automated browser tools live in [tools/](tools/) and need separately configured synthetic test services/browser dependencies. They should not run against a real messaging database. Tests on an emulated device are not substitutes for physical-device approval.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scope and status
+
+The UI includes invitation-based auth, private 1:1 messaging, profiles, responsive chat navigation and configurable glass/motion. **Attachments, audited end-to-end encryption and production deployment remain incomplete.** Motion details and limitations: [MOTION-01](../docs/architecture/motion-01.md). Mobile device constraints: [MOB-01](../docs/architecture/mobile-first.md).
+
+The project is licensed under AGPL-3.0-only; see the [repository license](../LICENSE) and third-party notices. This document is not a deployment approval.

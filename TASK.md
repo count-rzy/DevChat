@@ -1,3 +1,14 @@
+## CLEANUP-01 — repository hygiene (2026-12-22)
+
+- [x] Inventory the tracked Git tree and identify the five unused default Next.js starter SVGs.
+- [x] Replace the generic frontend starter README with project-specific instructions.
+- [x] Add a current project overview without discarding historical implementation reports.
+- [ ] Run a clean install, complete frontend/backend test suites, build and browser checks on the proposed cleanup branch (not available in the connected GitHub-only environment).
+- [ ] Independently review runtime references and test evidence before removing any additional JS/Python, migration, test or security-sensitive files.
+- [ ] Review and merge into `dev` only after CI and owner approval; no main/release/deployment changes.
+
+Audit and scope: [docs/maintenance/cleanup-01.md](docs/maintenance/cleanup-01.md).
+
 ## LIC-02.1 — 2026-12-06 / License adoption
 
 Owner count-rzy approved AGPL-3.0-only and confirmed rights over original code and
