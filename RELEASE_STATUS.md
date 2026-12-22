@@ -17,6 +17,10 @@
 - Attachments, real-device verification, production proxy/TLS/Redis setup, E2EE security validation, migration/backup rehearsal on real data and other checklist items remain open.
 - No permission to use real accounts or real user data in synthetic tests.
 
+## Outstanding security advisory
+
+**Known advisory (2026-12-22):** Pillow 13.0.0 remains flagged by GHSA-rr9w-vmjp-9cg9 for an ImageMath integer arithmetic crash. No confirmed patched Pillow release is available. DevChat's inspected runtime code does not invoke ImageMath, but this is not an independent security review. The fail-closed GitHub advisory job remains **red** for this finding. The alpha **source-only** snapshot must not be deployed to real users until the security exception or an upstream fix is separately approved and recorded.
+
 ## Local development and build
 
 See [frontend setup](frontend/README.md), [backend environment template](backend/.env.example), [dependency files](backend/requirements.txt), and [deployment readiness checklist](docs/security/deployment-checklist.md). Run all tools against isolated local/synthetic services. Do **not** automatically apply migrations to a real database.

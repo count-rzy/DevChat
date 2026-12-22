@@ -26,6 +26,7 @@
 
 > **Alpha source snapshot · 2026-12-22**  
 > `main` includes an inspectable frontend/backend application source snapshot, build scripts, tests, third-party notices and documentation. It is **not** a production deployment or a certified secure release. Attachments, E2EE, real-device acceptance, and production infrastructure remain incomplete. Work continues in [`dev`](https://github.com/count-rzy/DevChat/tree/dev).  
+> **Security note:** One unresolved Pillow ImageMath advisory is tracked; [the alpha source gate](RELEASE_STATUS.md) remains open. No real-user deployment is approved.
 > В `main` впервые опубликован исходный код альфа-версии приложения. Это **не** готовый публичный сервис и не подтверждение production-безопасности. Разработка продолжается в `dev`, E2EE и production-проверки ещё не завершены.
 
 ## Experience / Возможности
