@@ -1,0 +1,140 @@
+
+:root {
+  color-scheme: dark;
+  background: #080d19;
+  --bg: #080d19;
+  --panel: #141d30;
+  --surface: #23324b;
+  --surface-hover: #2c3b58;
+  --border: #9bb5dc26;
+  --text: #f3f6ff;
+  --muted: #aab9d0;
+  --accent: #a1b9ff;
+  --accent-fill: #a1b9ff;
+  --accent-secondary: #8ee2d6;
+  --accent-on: #121d3e;
+  --glass: #18243b9e;
+  --glass-soft: #17223a59;
+  --glass-line: #d7e8ff38;
+  --field: #0f1b2db3;
+  --outgoing: #2d426d;
+  --incoming: #25334b;
+  --shadow: #02081780;
+  --lg-fill: #a1b9ff;
+  --lg-on: #8ee2d6;
+  --lg-foreground: #f3f6ff;
+  --lg-glass: #a5c8fa25;
+  --lg-blur: 22px;
+  --lg-glass-dispersion: .7;
+  --lg-rim-shine: .7;
+  --glass-blur: 22px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  background: #eef1f7;
+  --bg: #eef1f7;
+  --panel: #dfe6f0;
+  --surface: #ffffffcc;
+  --surface-hover: #d3e2f4;
+  --border: #7386a438;
+  --text: #1c2b43;
+  --muted: #53637b;
+  --accent: #3764b8;
+  --accent-fill: #305fb5;
+  --accent-secondary: #32a889;
+  --accent-on: #ffffff;
+  --glass: #ffffff99;
+  --glass-soft: #ffffff66;
+  --glass-line: #ffffffed;
+  --field: #f8fbffed;
+  --outgoing: #d3e0fa;
+  --incoming: #fff;
+  --shadow: #415e8030;
+  --lg-fill: #305fb5;
+  --lg-on: #32a889;
+  --lg-foreground: #1c2b43;
+  --lg-glass: #ffffff8c;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    background: #eef1f7;
+    --bg: #eef1f7; --panel: #dfe6f0; --surface: #ffffffcc;
+    --surface-hover: #d3e2f4; --border: #7386a438;
+    --text: #1c2b43; --muted: #53637b; --accent: #3764b8; --accent-fill: #305fb5;
+    --accent-secondary: #32a889; --accent-on: #ffffff; --glass: #ffffff99;
+    --glass-soft: #ffffff66; --glass-line: #ffffffed;
+    --field: #f8fbffed; --outgoing: #d3e0fa; --incoming: #fff;
+    --shadow: #415e8030; --lg-fill: #305fb5;
+    --lg-on: #32a889; --lg-foreground: #1c2b43;
+    --lg-glass: #ffffff8c;
+  }
+}
+
+:root[data-glass-intensity="balanced"] {
+  --glass-blur: 12px;
+  --lg-blur: 12px;
+  --lg-glass-dispersion: .3;
+}
+
+:root[data-glass-intensity="reduced"] {
+  --glass-blur: 0px;
+  --lg-blur: 0px;
+  --lg-glass-dispersion: 0;
+  --lg-press-stretch: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-glass-intensity] { --glass-blur: 0px; --glass: var(--panel); --glass-soft: var(--panel); }
+}
+
+@media (max-width: 767px) {
+  :root[data-glass-intensity="full"] { --glass-blur: 16px; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #8198f8;
+  color: #10162c;
+}
+
+/* MOB-02 material system: all interactive surfaces use stable DOM nodes. */
+:root { --radius-sm: 12px; --radius-md: 20px; --radius-lg: 30px; --space: 8px; --rim: inset 0 1px 0 #ffffff30, inset 0 -1px 0 #ffffff08; --material-shadow: 0 24px 70px #02081630; }
+body { font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font-family: inherit; }
+button, a, input, textarea, select, summary { -webkit-tap-highlight-color: transparent; }
+button { transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+:root[data-glass-intensity="full"] { --glass-blur: 28px; --lg-blur: 28px; --lg-glass-dispersion: .85; --lg-rim-shine: .9; --rim: inset 0 2px 2px #ffffff4a, inset 1px 0 1px #ffffff18, inset 0 -1px 2px #b2c4ff35; }
+:root[data-glass-intensity="reduced"] { --glass: var(--panel); --glass-soft: var(--bg); --rim: inset 0 1px 0 var(--border); }
+@media (prefers-reduced-transparency: reduce) { :root { --glass: var(--panel); --glass-soft: var(--bg); } }

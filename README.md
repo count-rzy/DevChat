@@ -7,12 +7,12 @@
 **A private space for real conversations.**  
 *Свои люди. Своё пространство.*
 
-![Status](https://img.shields.io/badge/Status-Pre--release-7489c5?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Alpha%20Source-7489c5?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Mobile%20First%20Web-526c9d?style=flat-square)
 ![License](https://img.shields.io/badge/License-AGPL--3.0--only-35405a?style=flat-square)
 [![Security CI](https://github.com/count-rzy/DevChat/actions/workflows/security.yml/badge.svg?branch=dev)](https://github.com/count-rzy/DevChat/actions/workflows/security.yml)
 
-[Development source](https://github.com/count-rzy/DevChat/tree/dev) · [Roadmap](https://github.com/count-rzy/DevChat/blob/dev/TASK.md) · [Security](https://github.com/count-rzy/DevChat/blob/dev/SECURITY.md) · [License](LICENSE)
+[Alpha source](https://github.com/count-rzy/DevChat/tree/main) · [Roadmap](https://github.com/count-rzy/DevChat/blob/dev/TASK.md) · [Security](https://github.com/count-rzy/DevChat/blob/dev/SECURITY.md) · [License](LICENSE)
 
 </div>
 
@@ -24,9 +24,9 @@
 
 **DevChat** — закрытый веб-мессенджер для небольшой группы приглашённых пользователей. Личные диалоги, адаптивный интерфейс Liquid Glass и поэтапное усиление безопасности — основные направления проекта.
 
-> **Development snapshot · 2026-12-06**  
-> The default branch is the public project showcase and future stable release branch. The active application source is in [`dev`](https://github.com/count-rzy/DevChat/tree/dev). No stable v1.0 or production deployment has been released yet.  
-> В `main` пока находится витрина проекта. Рабочий код доступен в `dev`. Стабильного релиза и production-развёртывания пока нет.
+> **Alpha source snapshot · 2026-12-22**  
+> `main` includes an inspectable frontend/backend application source snapshot, build scripts, tests, third-party notices and documentation. It is **not** a production deployment or a certified secure release. Attachments, E2EE, real-device acceptance, and production infrastructure remain incomplete. Work continues in [`dev`](https://github.com/count-rzy/DevChat/tree/dev).  
+> В `main` впервые опубликован исходный код альфа-версии приложения. Это **не** готовый публичный сервис и не подтверждение production-безопасности. Разработка продолжается в `dev`, E2EE и production-проверки ещё не завершены.
 
 ## Experience / Возможности
 
@@ -88,7 +88,7 @@ The interface is designed for both desktop and mobile browsers. MOB-02 introduce
 | PQS-01 — Security inventory | Complete |
 | PQS-02 — Security hardening and integration | Complete |
 | LIC-01 — Proprietary licensing (historical) | Superseded by LIC-02 |
-| LIC-02 — AGPL-3.0-only transition | Legal documents adopted in this revision; merge pending |
+| LIC-02 — AGPL-3.0-only transition | Adopted; third-party notices and source policy retained |
 | E2EE-00 — Cryptographic architecture | Documentation complete; implementation blocked |
 | MAINT-01 — Dependency maintenance | Complete |
 | MAINT-02 — Database readiness and backup verification | Complete |
@@ -114,11 +114,11 @@ DevChat uses invite-only access, server-side conversation authorization, HttpOnl
 
 | Branch | Purpose |
 | :--- | :--- |
-| `main` | Project showcase and future stable releases |
+| `main` | Alpha source snapshot and project showcase; not production-ready |
 | [`dev`](https://github.com/count-rzy/DevChat/tree/dev) | Active development, application source and detailed documentation |
 | `feature/*` | Isolated development tasks, reviewed through pull requests |
 
-Setup instructions and the full technical documentation are available in the [development README](https://github.com/count-rzy/DevChat/blob/dev/README.md). The production release remains subject to the security, licensing and deployment gates.
+Start with [frontend setup](frontend/README.md), [backend configuration](backend/.env.example), and [alpha release limitations](RELEASE_STATUS.md). Detailed development history is retained in the [development README](https://github.com/count-rzy/DevChat/blob/dev/README.md). Production remains subject to security, licensing, device and deployment gates.
 
 ## License / Лицензия
 
@@ -128,7 +128,7 @@ Original DevChat code, documentation and cleared original artwork are licensed u
 
 See [copyright and authorship](COPYRIGHT.md), [trademark policy](TRADEMARK.md), [Corresponding Source policy](CORRESPONDING_SOURCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Trademark rights are separate from copyright permissions; this policy adds no restriction to AGPL-covered code. Earlier licenses and valid grants for earlier copies remain historical facts.
 
-This branch contains the project showcase and legal documents only; application source and dependency notices are on [`dev`](https://github.com/count-rzy/DevChat/tree/dev). No application or laboratory files are imported by this transition.
+This branch includes an alpha application source snapshot and versioned [third-party notices](THIRD_PARTY_NOTICES.md), together with their preserved license texts. It does **not** contain the experimental Wire E2EE branch, a user database, secrets or private laboratory artifacts. No hosted service or redistributable binary is being released here.
 
 ---
 
