@@ -2,7 +2,9 @@
 
 Audited2026-12-05 against `2a4630763586ab4e8b5e5038528ab02e88af1b0c`. **Distribute this file together with the referenced `third_party/licenses/` documents whenever a distribution includes the corresponding components.** DevChat’s AGPL-3.0-only LICENSE does not replace or restrict their licenses; no ownership of third-party code, templates or fonts is claimed.
 
-Scope:408 unique npm versions/412 lock paths and36 Python pin entries, including transitive, development and optional platform packages. [Inventory](docs/security/lic-01-components.json) records versioned official archives, integrity/hash receipts, license provenance and embedded native versions. [LIC-01 review](docs/security/lic-01-license-review.md) records method and limitations. These notices are not a corresponding-source offer or a clearance for future binaries.
+Maintenance note (2026-12-22): patched transitive semver 6.3.1 → 6.3.2 and 7.8.5 → 7.8.6 for GHSA-rfgr-cjwv-66j6. License remains ISC; review package archive notices and the exact lockfile before any binary distribution.
+
+Scope:407 unique npm versions/412 lock paths and36 Python pin entries, including transitive, development and optional platform packages. [Inventory](docs/security/lic-01-components.json) records versioned official archives, integrity/hash receipts, license provenance and embedded native versions. [LIC-01 review](docs/security/lic-01-license-review.md) records method and limitations. These notices are not a corresponding-source offer or a clearance for future binaries.
 
 MAINT-01 delta2026-12-05: Next/eslint-config-next16.5.0 and required transitive changes audited from official integrity-verified archives; historical LIC-01 base above retained. [Maintenance review](docs/security/maint-01-next-upgrade.md). Vendor notices include new safe-image native packages; avif-parse2.1.0 is MPL-2.0, analysed in the review. No new binary/container clearance.
 
@@ -2669,17 +2671,10 @@ transition does not certify future browser/WASM/container distributions.
 - [Official exact-version metadata](https://registry.npmjs.org/scheduler/0.28.0).
 - [package/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
 
-### semver@6.3.1
+### semver@6.3.2
 
 - Terms: **ISC**; transitive / development.
-- [Official exact-version metadata](https://registry.npmjs.org/semver/6.3.1).
-- Declared author: GitHub Inc..
-- [package/LICENSE](third_party/licenses/4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b.txt).
-
-### semver@7.8.5
-
-- Terms: **ISC**; transitive / development.
-- [Official exact-version metadata](https://registry.npmjs.org/semver/7.8.5).
+- [Official exact-version metadata](https://registry.npmjs.org/semver/6.3.2).
 - Declared author: GitHub Inc..
 - [package/LICENSE](third_party/licenses/4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b.txt).
 

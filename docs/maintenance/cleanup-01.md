@@ -29,3 +29,7 @@
 ## Next pass — dead code
 
 Audit imports and runtime registrations (Django admin/apps/routes, WebSocket handlers, dynamic imports, JSX usage), then identify unused exports, unreachable code, orphan CSS and dependencies. Delete only confirmed cases after tests. Avoid weakening the E2EE security-review gate, the production-source obligations, or historical migration compatibility.
+
+## December 22 security advisory follow-up
+
+The first cleanup PR revealed [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6) in transitive `semver` 6.3.1 and 7.8.5. The npm lockfile has been updated to fixed 6.3.2 and 7.8.6 with recorded SRI hashes; notices and the version inventory were synchronized. This does not change direct runtime dependencies. Registry fetch, full npm audit, OSV/PyPI audit and build must pass before PR merge. Exact patched archive license text should be independently verified before distributing a binary.
