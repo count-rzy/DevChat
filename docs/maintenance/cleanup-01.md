@@ -11,17 +11,18 @@
 2. Replace `frontend/README.md` starter template with accurate installation, local backend, test and limitation notes.
 3. Add a concise, dated status at the top of the root README, while keeping detailed implementation history accessible below.
 4. Add a tracked CLEANUP-01 checklist to `TASK.md`.
+5. Remove three untouched Django scaffolding placeholders: `backend/core/admin.py`, `backend/core/models.py` and `backend/core/tests.py`. Each only imported a framework symbol and had a generated "register/create here" comment. The `core` app remains installed; `core/apps.py`, `core/views.py`, `core/urls.py`, `core/test_development.py`, and `core/tests_security.py` remain intact. This does **not** remove real models, tests, routes or admin registrations.
 
 ## Intentionally retained
 
 - Historical `handoff.md`, TASK entries and security acceptance reports: audit trail, **not** current release readiness.
 - `backend/requirements.txt`, lockfile, third-party license texts, notices, licenses and legal policy files: hashes/license provenance must not be discarded as "duplicates".
 - All database migrations and test suites: historical/runtime interfaces and verification are not dead code by appearance.
-- Application code and dependencies: code removal beyond the verified starter assets requires full import/reference tracing and runtime tests.
+- Application code and dependencies: removal beyond the verified starter assets and three empty generated Python placeholders requires full import/reference tracing and runtime tests.
 
 ## Verification status
 
-- **Performed:** remote Git tree inspection, file content inspection, examination of the frontend references to removed starter assets, manifest/README cross-check.
+- **Performed:** remote Git tree inspection, file content inspection, examination of the frontend references to removed starter assets, Python placeholder import/use inspection in core/config/accounts/messaging, manifest/README cross-check.
 - **Not performed:** `npm ci`, `npm test`, `npm run lint`, `npm run build`, Django tests, migration checks, real browser QA. The GitHub connector can read/write repository objects but cannot run code from this remote workspace.
 - **Release gate:** run the repository's `Security acceptance` workflow through a PR into `dev`, inspect all jobs, then do local browser/device verification. Do not claim a deploy or merge until separately reviewed.
 
