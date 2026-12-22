@@ -23,7 +23,7 @@
 
 ## Local development and build
 
-See [frontend setup](frontend/README.md), [backend environment template](backend/.env.example), [dependency files](backend/requirements.txt), and [deployment readiness checklist](docs/security/deployment-checklist.md). Run all tools against isolated local/synthetic services. Do **not** automatically apply migrations to a real database.
+See the **[complete local setup / Windows quickstart](QUICKSTART.md)** first, then [frontend details](frontend/README.md), [backend environment template](backend/.env.example), [dependency files](backend/requirements.txt), and [deployment readiness checklist](docs/security/deployment-checklist.md). Run all tools against isolated local/synthetic services. Do **not** automatically apply migrations to a real database.
 
 Typical frontend checks in `frontend/`:
 
