@@ -2,7 +2,7 @@
 
 Audited2026-12-05 against `2a4630763586ab4e8b5e5038528ab02e88af1b0c`. **Distribute this file together with the referenced `third_party/licenses/` documents whenever a distribution includes the corresponding components.** DevChat’s AGPL-3.0-only LICENSE does not replace or restrict their licenses; no ownership of third-party code, templates or fonts is claimed.
 
-Maintenance note (2026-12-22): patched transitive semver 6.3.1 → 6.3.2 and 7.8.5 → 7.8.6 for GHSA-rfgr-cjwv-66j6. License remains ISC; review package archive notices and the exact lockfile before any binary distribution.
+Maintenance note (2026-12-22): Django 5.2.18 → 5.2.20 and sqlparse 0.6.0 → 0.6.1 are updated in the hash lock using official PyPI wheel hashes; previous release-specific license text references remain audit history, and exact patched archives require independent notice verification before binary distribution. Pillow GHSA-rr9w-vmjp-9cg9 remains open. Also  patched transitive semver 6.3.1 → 6.3.2 and 7.8.5 → 7.8.6 for GHSA-rfgr-cjwv-66j6. License remains ISC; review package archive notices and the exact lockfile before any binary distribution.
 
 Scope:407 unique npm versions/412 lock paths and36 Python pin entries, including transitive, development and optional platform packages. [Inventory](docs/security/lic-01-components.json) records versioned official archives, integrity/hash receipts, license provenance and embedded native versions. [LIC-01 review](docs/security/lic-01-license-review.md) records method and limitations. These notices are not a corresponding-source offer or a clearance for future binaries.
 

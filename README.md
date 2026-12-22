@@ -7,7 +7,7 @@
 **DevChat — приватный веб-мессенджер для небольшой группы пользователей, ещё в разработке.** Уже реализованы приглашения, профили, личные диалоги, история сообщений, WebSocket-обновления, набор текста, статусы прочтения, редактирование, ответы, реакции и адаптивный EN/RU интерфейс. Вложения, проверки реальных устройств и готовность к продакшену ещё не закрыты. **Сквозное шифрование пока не реализовано.**
 
 - **Frontend:** Next.js **16.5.0**, React **19.3.0**, JavaScript, Glisse **1.0.1** (see `frontend/package.json`).
-- **Backend:** Django **5.2.18**, DRF **3.18.3**, Django Channels (see `backend/requirements.in` and hash-locked `backend/requirements.txt`).
+- **Backend:** Django **5.2.20**, DRF **3.18.3**, Django Channels (see `backend/requirements.in` and hash-locked `backend/requirements.txt`).
 - **Database/infrastructure:** PostgreSQL 18; Redis for shared cache/channel deployment.
 - **Local start:** [frontend guide](frontend/README.md) and [Windows launch instructions](#10-local-setup--локальный-запуск).
 - **Tracked work:** [TASK.md](TASK.md); security and release boundaries: [SECURITY.md](SECURITY.md), [deployment checklist](docs/security/deployment-checklist.md), [E2EE architecture](docs/security/e2ee/architecture.md).
