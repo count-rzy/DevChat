@@ -1,5 +1,7 @@
 # DevChat frontend
 
+> **First installation / Первый запуск:** follow **[QUICKSTART.md](../QUICKSTART.md)** for PostgreSQL, `backend/.env`, virtualenv, migrations, Django admin and the Windows launcher. The command below is **not** a one-click installer.
+
 This directory contains the Next.js / React interface for **DevChat**, an invite-only private messenger. This is an **in-development** client; it is not a standalone demo and requires a compatible Django backend for authentication and messages.
 
 ## Stack

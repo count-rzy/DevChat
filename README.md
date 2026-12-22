@@ -12,9 +12,29 @@
 ![License](https://img.shields.io/badge/License-AGPL--3.0--only-35405a?style=flat-square)
 [![Security CI](https://github.com/count-rzy/DevChat/actions/workflows/security.yml/badge.svg?branch=dev)](https://github.com/count-rzy/DevChat/actions/workflows/security.yml)
 
-[Alpha source](https://github.com/count-rzy/DevChat/tree/main) · [Roadmap](https://github.com/count-rzy/DevChat/blob/dev/TASK.md) · [Security](https://github.com/count-rzy/DevChat/blob/dev/SECURITY.md) · [License](LICENSE)
+**[🚀 LOCAL SETUP / ЗАПУСК](QUICKSTART.md)** · [Alpha source](https://github.com/count-rzy/DevChat/tree/main) · [Roadmap](https://github.com/count-rzy/DevChat/blob/dev/TASK.md) · [Security](https://github.com/count-rzy/DevChat/blob/dev/SECURITY.md) · [License](LICENSE)
 
 </div>
+
+---
+
+## 🚀 Run locally / Быстрый запуск
+
+**Want to try DevChat on your own computer? / Хочешь запустить DevChat локально?**
+
+### **[→ OPEN THE STEP-BY-STEP SETUP GUIDE / ПОЛНАЯ ИНСТРУКЦИЯ](QUICKSTART.md)**
+
+**Windows 11 · Python 3.14 · Node.js 24.14.1 · PostgreSQL 18.** First-time setup requires dependency installation, an **isolated local** PostgreSQL database, private `backend/.env`, and explicit migrations. The launcher does **not** perform these steps automatically.
+
+**После первоначальной настройки** запуск из корня репозитория:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-DevChat.ps1
+```
+
+**Open:** http://localhost:3000 · **Stop:** `scripts/Stop-DevChat.ps1`
+
+> ⚠️ Alpha **local development only** — no production approval or audited E2EE. An unresolved Pillow security advisory is documented in [Release status](RELEASE_STATUS.md). Do not deploy to real users.
 
 ---
 
@@ -119,7 +139,7 @@ DevChat uses invite-only access, server-side conversation authorization, HttpOnl
 | [`dev`](https://github.com/count-rzy/DevChat/tree/dev) | Active development, application source and detailed documentation |
 | `feature/*` | Isolated development tasks, reviewed through pull requests |
 
-Start with [frontend setup](frontend/README.md), [backend configuration](backend/.env.example), and [alpha release limitations](RELEASE_STATUS.md). Detailed development history is retained in the [development README](https://github.com/count-rzy/DevChat/blob/dev/README.md). Production remains subject to security, licensing, device and deployment gates.
+Start with the **[complete Windows local setup guide](QUICKSTART.md)**, [frontend details](frontend/README.md), [backend configuration](backend/.env.example), and [alpha release limitations](RELEASE_STATUS.md). Detailed development history is retained in the [development README](https://github.com/count-rzy/DevChat/blob/dev/README.md). Production remains subject to security, licensing, device and deployment gates.
 
 ## License / Лицензия
 
