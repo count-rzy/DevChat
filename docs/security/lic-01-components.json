@@ -14718,16 +14718,16 @@
     {
       "ecosystem": "npm",
       "name": "semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "license": "ISC",
       "lock_licenses": [
         "ISC"
       ],
       "dependency_kind": "development",
       "optional": false,
-      "source": "https://registry.npmjs.org/semver/6.3.1",
-      "archive": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "source": "https://registry.npmjs.org/semver/6.3.2",
+      "archive": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
       "notices": [
         {
           "path": "package/LICENSE",
@@ -14743,37 +14743,6 @@
       "license_display": "ISC",
       "lock_paths": [
         "node_modules/semver"
-      ],
-      "declared_author": "GitHub Inc."
-    },
-    {
-      "ecosystem": "npm",
-      "name": "semver",
-      "version": "7.8.5",
-      "license": "ISC",
-      "lock_licenses": [
-        "ISC"
-      ],
-      "dependency_kind": "development",
-      "optional": false,
-      "source": "https://registry.npmjs.org/semver/7.8.5",
-      "archive": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-      "notices": [
-        {
-          "path": "package/LICENSE",
-          "file": "third_party/licenses/4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b.txt",
-          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
-        }
-      ],
-      "repository": {
-        "url": "git+https://github.com/npm/node-semver.git",
-        "type": "git"
-      },
-      "direct": false,
-      "license_display": "ISC",
-      "lock_paths": [
-        "node_modules/is-bun-module/node_modules/semver"
       ],
       "declared_author": "GitHub Inc."
     },
@@ -14805,6 +14774,7 @@
       "license_display": "ISC",
       "lock_paths": [
         "node_modules/@typescript-eslint/typescript-estree/node_modules/semver",
+        "node_modules/is-bun-module/node_modules/semver",
         "node_modules/sharp/node_modules/semver"
       ],
       "declared_author": "GitHub Inc."
@@ -16847,5 +16817,27 @@
       "@next/safe-image-optimization-win32-x64-msvc"
     ]
   },
-  "observed_windows_native_versions_maint01": "Windows x64 sharp0.35.6 runtime; other architecture manifests retained per component"
+  "observed_windows_native_versions_maint01": "Windows x64 sharp0.35.6 runtime; other architecture manifests retained per component",
+  "security_delta_2026_12_22": {
+    "advisory": "GHSA-rfgr-cjwv-66j6",
+    "reason": "Patch semver major lines 6 and 7 in transitive npm lock",
+    "changes": [
+      {
+        "package": "semver",
+        "from": "6.3.1",
+        "to": "6.3.2",
+        "path": "node_modules/semver",
+        "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ=="
+      },
+      {
+        "package": "semver",
+        "from": "7.8.5",
+        "to": "7.8.6",
+        "path": "node_modules/is-bun-module/node_modules/semver",
+        "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="
+      }
+    ],
+    "provenance": "SRI hashes cross-checked with publicly available versioned npm lockfiles; install and live registry hash verification required in CI",
+    "license_scope": "ISC retained; original archived licence notice reused pending exact patch archive verification"
+  }
 }
