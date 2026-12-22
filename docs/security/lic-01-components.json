@@ -658,20 +658,15 @@
     {
       "ecosystem": "PyPI",
       "name": "django",
-      "version": "5.2.18",
+      "version": "5.2.20",
       "license": "BSD-3-Clause",
       "classifiers": [],
-      "source": "https://pypi.org/pypi/django/5.2.18/json",
+      "source": "https://pypi.org/pypi/django/5.2.20/json",
       "archives": [
         {
-          "url": "https://files.pythonhosted.org/packages/85/fe/79e692b430c7721bf4b812c328bfe687e73e3f28f56611a6a18a97e887cc/django-5.2.18.tar.gz",
-          "filename": "django-5.2.18.tar.gz",
-          "sha256": "461c5dd06d2ea16bd5ca37d3f46e4def1d6b0fe7588c6f4e2119517bb0af8b2d"
-        },
-        {
-          "url": "https://files.pythonhosted.org/packages/d6/01/6568ec52b26548ca1b83d33249f7274db3bf74698f42c0da42ec9db1a24a/django-5.2.18-py3-none-any.whl",
-          "filename": "django-5.2.18-py3-none-any.whl",
-          "sha256": "92ed81d500be6408ecd704d7bd1366c534f30427bffcc63c5fefb129561aec7c"
+          "filename": "django-5.2.20-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/57/23/f91e3911198229e639be6984c690dba7aef21c05f72390ebc5d517c01f8b/django-5.2.20-py3-none-any.whl",
+          "sha256": "3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0"
         }
       ],
       "notices": [
@@ -1586,22 +1581,17 @@
     {
       "ecosystem": "PyPI",
       "name": "sqlparse",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "license": null,
       "classifiers": [
         "License :: OSI Approved :: BSD License"
       ],
-      "source": "https://pypi.org/pypi/sqlparse/0.6.0/json",
+      "source": "https://pypi.org/pypi/sqlparse/0.6.1/json",
       "archives": [
         {
-          "url": "https://files.pythonhosted.org/packages/5f/d3/3f06a1006f2261d1342aefb3c71eed02f5d4ca5bdbecd86ebc12ad38306e/sqlparse-0.6.0.tar.gz",
-          "filename": "sqlparse-0.6.0.tar.gz",
-          "sha256": "113c35c75365ab9cc9c7231d68c6428fb11c085fc8e9eb1ad659b7ddbf6cd2b9"
-        },
-        {
-          "url": "https://files.pythonhosted.org/packages/d9/50/f00935da0ec7cbf325f8dc4f772ae46fbc7b672dd62876e73f0a94adda57/sqlparse-0.6.0-py3-none-any.whl",
-          "filename": "sqlparse-0.6.0-py3-none-any.whl",
-          "sha256": "b861c0288ce2fa56209a9a6412d2e066ac664b3873b89c26c9d8415e8e32996f"
+          "filename": "sqlparse-0.6.1-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/df/ff/2fee788e82e75be8f210c65c5d103bf44c880e3769c884652a4cd911b8ba/sqlparse-0.6.1-py3-none-any.whl",
+          "sha256": "3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f"
         }
       ],
       "notices": [
@@ -14718,16 +14708,16 @@
     {
       "ecosystem": "npm",
       "name": "semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "license": "ISC",
       "lock_licenses": [
         "ISC"
       ],
       "dependency_kind": "development",
       "optional": false,
-      "source": "https://registry.npmjs.org/semver/6.3.1",
-      "archive": "https://registry.npmjs.org/semver/-/semver-6.3.1.tgz",
-      "integrity": "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==",
+      "source": "https://registry.npmjs.org/semver/6.3.2",
+      "archive": "https://registry.npmjs.org/semver/-/semver-6.3.2.tgz",
+      "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
       "notices": [
         {
           "path": "package/LICENSE",
@@ -14743,37 +14733,6 @@
       "license_display": "ISC",
       "lock_paths": [
         "node_modules/semver"
-      ],
-      "declared_author": "GitHub Inc."
-    },
-    {
-      "ecosystem": "npm",
-      "name": "semver",
-      "version": "7.8.5",
-      "license": "ISC",
-      "lock_licenses": [
-        "ISC"
-      ],
-      "dependency_kind": "development",
-      "optional": false,
-      "source": "https://registry.npmjs.org/semver/7.8.5",
-      "archive": "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz",
-      "integrity": "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==",
-      "notices": [
-        {
-          "path": "package/LICENSE",
-          "file": "third_party/licenses/4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b.txt",
-          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
-        }
-      ],
-      "repository": {
-        "url": "git+https://github.com/npm/node-semver.git",
-        "type": "git"
-      },
-      "direct": false,
-      "license_display": "ISC",
-      "lock_paths": [
-        "node_modules/is-bun-module/node_modules/semver"
       ],
       "declared_author": "GitHub Inc."
     },
@@ -14805,6 +14764,7 @@
       "license_display": "ISC",
       "lock_paths": [
         "node_modules/@typescript-eslint/typescript-estree/node_modules/semver",
+        "node_modules/is-bun-module/node_modules/semver",
         "node_modules/sharp/node_modules/semver"
       ],
       "declared_author": "GitHub Inc."
@@ -16847,5 +16807,47 @@
       "@next/safe-image-optimization-win32-x64-msvc"
     ]
   },
-  "observed_windows_native_versions_maint01": "Windows x64 sharp0.35.6 runtime; other architecture manifests retained per component"
+  "observed_windows_native_versions_maint01": "Windows x64 sharp0.35.6 runtime; other architecture manifests retained per component",
+  "security_delta_2026_12_22": {
+    "advisory": "GHSA-rfgr-cjwv-66j6",
+    "reason": "Patch semver major lines 6 and 7 in transitive npm lock",
+    "changes": [
+      {
+        "package": "semver",
+        "from": "6.3.1",
+        "to": "6.3.2",
+        "path": "node_modules/semver",
+        "integrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ=="
+      },
+      {
+        "package": "semver",
+        "from": "7.8.5",
+        "to": "7.8.6",
+        "path": "node_modules/is-bun-module/node_modules/semver",
+        "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw=="
+      }
+    ],
+    "provenance": "SRI hashes cross-checked with publicly available versioned npm lockfiles; install and live registry hash verification required in CI",
+    "license_scope": "ISC retained; original archived licence notice reused pending exact patch archive verification"
+  },
+  "security_delta_2026_12_22_py": {
+    "reason": "Security updates from PyPI before alpha source promotion",
+    "dependencies": [
+      {
+        "name": "django",
+        "from": "5.2.18",
+        "to": "5.2.20",
+        "wheel_sha256": "3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0"
+      },
+      {
+        "name": "sqlparse",
+        "from": "0.6.0",
+        "to": "0.6.1",
+        "wheel_sha256": "3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f"
+      }
+    ],
+    "source": "Official PyPI release-file pages, 2026-12-22",
+    "remaining": "Pillow 13.0.0 GHSA-rr9w-vmjp-9cg9: no confirmed patched version as of 2026-12-22; ImageMath not used by DevChat; continue to flag in vulnerability audit",
+    "licensing": "Historical license notices reused; verify exact patch artifacts before distributing a binary"
+  }
 }

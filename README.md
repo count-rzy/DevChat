@@ -1,5 +1,22 @@
 # DevChat
 
+## Current status / Текущий статус (22 December 2026)
+
+**DevChat is an invite-only, small-group web messenger in active development, not a production release.** The `dev` snapshot includes account registration by invitation, profiles, 1:1 conversations, message history, authenticated WebSocket updates, typing/read indicators, edits, replies, reactions and responsive EN/RU UI. File attachments, deployment/security acceptance and physical-device review remain open. **Do not claim E2EE:** the E2EE material is architectural research only.
+
+**DevChat — приватный веб-мессенджер для небольшой группы пользователей, ещё в разработке.** Уже реализованы приглашения, профили, личные диалоги, история сообщений, WebSocket-обновления, набор текста, статусы прочтения, редактирование, ответы, реакции и адаптивный EN/RU интерфейс. Вложения, проверки реальных устройств и готовность к продакшену ещё не закрыты. **Сквозное шифрование пока не реализовано.**
+
+- **Frontend:** Next.js **16.5.0**, React **19.3.0**, JavaScript, Glisse **1.0.1** (see `frontend/package.json`).
+- **Backend:** Django **5.2.20**, DRF **3.18.3**, Django Channels (see `backend/requirements.in` and hash-locked `backend/requirements.txt`).
+- **Database/infrastructure:** PostgreSQL 18; Redis for shared cache/channel deployment.
+- **Local start:** [frontend guide](frontend/README.md) and [Windows launch instructions](#10-local-setup--локальный-запуск).
+- **Tracked work:** [TASK.md](TASK.md); security and release boundaries: [SECURITY.md](SECURITY.md), [deployment checklist](docs/security/deployment-checklist.md), [E2EE architecture](docs/security/e2ee/architecture.md).
+- **Maintenance:** [CLEANUP-01 review](docs/maintenance/cleanup-01.md).
+
+> The detailed sections below also retain historical, date-specific implementation and verification notes. Where a historic version or status conflicts with the current manifest or source, check the current code and tests rather than treating an older report as a release claim.
+
+---
+
 ### MOTION-01 / Living Liquid Glass
 
 Motion tokens, animated navigation/settings, message arrivals, native-scroll
