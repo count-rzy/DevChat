@@ -43,6 +43,8 @@ async function connect(sdk, api, vault, conversation, peer) {
   let db;
   try {
     db = await sdk.Database.open("devchat-v1-" + device.identity, new sdk.DatabaseKey(vault.dbKey));
+  } catch (error) {
+    throw new Error("storage", { cause: error });
   } finally {
     vault.dbKey.fill(0);
   }
@@ -65,7 +67,13 @@ async function connect(sdk, api, vault, conversation, peer) {
   async function read(ctx) {
     const data = await ctx.getData();
     if (!data) return null;
-    const state = JSON.parse(decode.decode(data));
+    let state;
+    try {
+      state = JSON.parse(decode.decode(data));
+      check(state && typeof state === "object" && !Array.isArray(state), "storage");
+    } catch (error) {
+      throw new Error("storage", { cause: error });
+    }
     check(state.version === 1 && same(state.device, device) && state.conversation === conversation &&
       state.peer === peer, "device_loss");
     assertAuthority(state.authority, auth.authority);

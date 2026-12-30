@@ -11,13 +11,13 @@ async function openStorage(account) {
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
-  });
+  }).catch(error => { throw new Error("storage", { cause: error }); });
   return (store, mode, run) => new Promise((resolve, reject) => {
     const tx = db.transaction(store, mode, { durability: "strict" });
     const query = run(tx.objectStore(store));
     tx.oncomplete = () => resolve(query.result);
     tx.onabort = () => reject(tx.error);
-  });
+  }).catch(error => { throw new Error("storage", { cause: error }); });
 }
 
 async function seal(key, binding, value) {
@@ -51,7 +51,13 @@ export async function unlock({ account, passphrase, password, register }, api) {
     await db("vault", "readwrite", store => store.put({ salt, ...box }, 1));
   };
   if (record) {
-    secret = await unseal(wrapping, aad, record);
+    try {
+      secret = await unseal(wrapping, aad, record);
+    } catch (error) {
+      // A wrong passphrase and an unreadable wrapper are indistinguishable.
+      // Keep the original wrapper; neither condition authorizes enrollment.
+      throw new Error("unlock", { cause: error });
+    }
     assertAuthority(secret.authority, remote.authority);
   } else {
     check(register && !remote.active && remote.previous === 0, "device_loss");

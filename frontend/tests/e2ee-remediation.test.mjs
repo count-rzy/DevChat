@@ -35,7 +35,7 @@ function fixture() {
     toString() { return this.value; }
   }
   const cc = {
-    findCredentials: async () => [{}],
+    findCredentials: async () => sim.credentials ?? [{}],
     conversationEpoch: async () => BigInt(state.epoch),
     conversationExists: async () => true,
     async transaction(fn) {
@@ -48,11 +48,12 @@ function fixture() {
           return { ref: () => ({ isValid: () => true, credentialType: () => 1, cipherSuite: () => 1 }),
             serialize: () => new Uint8Array([2]) };
         },
-        getData: () => journal,
+        getData: () => sim.journal === undefined ? journal : sim.journal,
         setData: data => { journal = data; },
         getClientIds: () => [new Id(device.identity), new Id(partner.identity)],
         getDeviceIdentities: (_, ids) => ids.map((clientId, i) => ({
-          clientId, thumbprint: i ? (changed ? "new" : "known") : "local", credentialType: 1, status: 1,
+          clientId, thumbprint: i ? (sim.peerThumbprint ?? (changed ? "new" : "known")) : "local",
+          credentialType: i ? (sim.peerCredentialType ?? 1) : 1, status: i ? (sim.peerStatus ?? 1) : 1,
         })),
         encryptMessage() { sim.encrypted++; return new Uint8Array([1]); },
         decryptMessage() { changed = true; return { tag: "Commit" }; },
@@ -64,7 +65,7 @@ function fixture() {
   };
   const sdk = {
     ClientId: Id, Uuid: Id, DeviceId: Id, ConversationId: Id, DatabaseKey: Id,
-    Database: { open() {} }, CoreCrypto: { new: () => cc },
+    Database: { open() { if (sim.databaseError) throw sim.databaseError; } }, CoreCrypto: { new: () => cc },
     CipherSuite: { Mls128Dhkemx25519Aes128gcmSha256Ed25519: 1 },
     CredentialType: { Basic: 1 }, DeviceStatus: { Valid: 1 },
   };
@@ -80,6 +81,7 @@ function fixture() {
       throw Error("unexpected_device_action");
     },
     async chat(_, action) {
+      if (sim.networkError) throw new TypeError("Failed to fetch");
       if (action === "directory") return { group, initiator: device, peer: partner, current: 1 };
       if (action === "events") return {
         events: sim.events, head: 1 + sim.events.length, current: 1 + sim.events.length, through: 1,
@@ -89,7 +91,8 @@ function fixture() {
     },
   };
   const vault = { device, auth: { authority: 1 }, history: { page: () => [] },
-    dbKey: new Uint8Array(32), ready() {} };
+    dbKey: new Uint8Array(32).fill(7), ready() {} };
+  sim.dbKey = vault.dbKey;
   sim.history = vault.history;
   sim.open = () => connect(sdk, api, vault, 7, 2);
   sim.event = async () => {
@@ -98,6 +101,78 @@ function fixture() {
       kind: "commit", base: 1, epoch: 2, state: "published", payload, digest: await digest(payload) });
   };
   return sim;
+}
+
+test("unavailable SDK database reports storage and clears the temporary key", async () => {
+  const sim = fixture();
+  sim.databaseError = new Error("synthetic OPFS failure");
+  await assert.rejects(sim.open(), /storage/);
+  assert.ok(sim.dbKey.every(byte => byte === 0));
+  assert.equal(sim.generated, 0);
+  assert.equal(sim.writes, 0);
+  const state = structuredClone(sim.state);
+  sim.databaseError = null;
+  // A real reopen receives a fresh key from the still-preserved vault.
+  assert.equal((await (await sim.open()).view()).verified, false);
+  assert.deepEqual(sim.state, state);
+});
+
+for (const invalid of ["{", "null", "[]", '"invalid"']) {
+  test("unreadable SDK checkpoint fails closed without re-enrollment: " + invalid, async () => {
+    const sim = fixture();
+    const state = structuredClone(sim.state);
+    sim.journal = new TextEncoder().encode(invalid);
+    for (let n = 0; n < 2; n++) await assert.rejects(sim.open(), /storage/);
+    assert.deepEqual(sim.state, state);
+    assert.equal(sim.generated, 0);
+    assert.equal(sim.writes, 0);
+  });
+}
+
+test("missing credential with an existing checkpoint never creates a replacement", async () => {
+  const sim = fixture();
+  const state = structuredClone(sim.state);
+  sim.credentials = [];
+  for (let n = 0; n < 2; n++) await assert.rejects(sim.open(), /device_loss/);
+  assert.deepEqual(sim.state, state);
+  assert.equal(sim.generated, 0);
+  assert.equal(sim.writes, 0);
+});
+
+test("transient synchronization failure requires reconciliation and preserves identity and pins", async () => {
+  const sim = fixture();
+  const client = await sim.open();
+  await client.resume();
+  const state = structuredClone(sim.state);
+  sim.networkError = true;
+  await assert.rejects(client.resume(), /Failed to fetch/);
+  assert.equal((await client.view()).verified, false);
+  await assert.rejects(client.send("synthetic"), /reconcile/);
+  assert.deepEqual(sim.state, state);
+  sim.networkError = false;
+  const view = await client.resume();
+  assert.equal(view.verified, true);
+  assert.deepEqual(sim.state, state);
+  assert.equal(sim.encrypted, 0);
+  assert.equal(sim.writes, 0);
+});
+
+for (const [field, value, reason] of [["peerThumbprint", "replacement", "pin_changed"],
+  ["peerStatus", 2, "membership"], ["peerCredentialType", 2, "membership"]]) {
+  test("SDK-reported identity state requires an approved recovery flow: " + field, async () => {
+    const sim = fixture();
+    const client = await sim.open();
+    await client.resume();
+    sim[field] = value;
+    await assert.rejects(client.resume(), new RegExp(reason));
+    assert.deepEqual(sim.state.pins, ["local", "known"]);
+    const reopened = await sim.open();
+    assert.equal((await reopened.view()).blockReason, reason);
+    await assert.rejects(reopened.verify("replacement"), new RegExp(reason));
+    await assert.rejects(reopened.send("synthetic"), new RegExp(reason));
+    assert.equal(sim.encrypted, 0);
+    assert.equal(sim.writes, 0);
+  });
 }
 
 for (const [finding, reason] of [["F01", "conflict"], ["F02", "pin_changed"]]) {

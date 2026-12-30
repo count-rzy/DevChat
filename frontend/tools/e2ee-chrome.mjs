@@ -52,7 +52,7 @@ async function login(context, username) {
   assert.equal(r.status(), 200);
 }
 
-async function open(username, fresh, otherTab, expectedError = null) {
+async function open(username, fresh, otherTab, expectedError = null, passphrase = phrase) {
   const context = otherTab || await chromium.launchPersistentContext(join(config.state, username), {
     headless: true, channel: "chrome", locale: username === "hp" ? "en-US" : "ru-RU",
   });
@@ -80,7 +80,7 @@ async function open(username, fresh, otherTab, expectedError = null) {
   });
   if (!otherTab) await login(context, username);
   await page.goto(origin + "/encrypted?conversation=" + config.cid, { waitUntil: "domcontentloaded", timeout: 120000 });
-  await page.fill("[name=passphrase]", phrase);
+  await page.fill("[name=passphrase]", passphrase);
   if (fresh) {
     await page.fill("[name=password]", config.password);
     await page.check("[name=register]");
@@ -173,6 +173,14 @@ try {
   b = await open("second", false);
   check("activation recovery and receiver identity", await fingerprint(b) === two &&
     await b.page.locator('[data-epoch="2"]').count() && (await texts(b))[0] === tests[0]);
+  const lostPrepare = await loseResponse(b, "prepare");
+  await act(b, "rotate");
+  regression("lost prepare response retains recovery intent and stops sending", lostPrepare() &&
+    !await b.page.locator("#send").count());
+  await close(b);
+  b = await open("second", false);
+  regression("restart aborts uncommitted reservation without advancing epoch", await fingerprint(b) === two &&
+    await b.page.locator('[data-epoch="2"]').count() && await b.page.locator("#verified").count());
   await act(a, "resume");
   await act(b, "send", tests[1]);
   await a.page.route("**/conversations/" + config.cid + "/events/", async route => {
@@ -215,6 +223,7 @@ try {
   check("server ciphertext only and no legacy writes", stored.only_ciphertext && !stored.plaintext &&
     !report.plaintext && stored.legacy === 0 && stored.messages === 3);
   check("one publication per operation, both cursors durable", stored.events === 5 && stored.ack.every(n => n === 5));
+  regression("aborted prepare remains a tombstone without a pending reservation", stored.aborted === 1 && stored.prepared === 0);
   const sealed = await b.page.evaluate(async () => {
     const db = await new Promise((resolve, reject) => {
       const r = indexedDB.open("devchat-mls-v1-2");
@@ -234,6 +243,20 @@ try {
       Object.keys(row).every(k => ["iv", "data", "semantic", "salt"].includes(k)));
   });
   check("encrypted local history and wrapped vault", sealed);
+  await a.page.reload({ waitUntil: "domcontentloaded" });
+  await a.page.fill("[name=passphrase]", phrase);
+  await a.page.click("#unlock");
+  await a.page.locator("#verified").waitFor();
+  regression("application reload retains fingerprint and exactly-once history", await fingerprint(a) === one &&
+    JSON.stringify(await texts(a)) === JSON.stringify(tests));
+  await close(a);
+  a = await open("hp", false, null, "unlock", "synthetic-wrong-passphrase");
+  regression("wrong passphrase exposes a clear error without an enrollment request", !await a.page.locator("#send, #initialize").count() &&
+    (await query(tests)).devices === 2);
+  await close(a);
+  a = await open("hp", false);
+  regression("correct passphrase after failure retains identity and history", await fingerprint(a) === one &&
+    JSON.stringify(await texts(a)) === JSON.stringify(tests));
   // Compiling the legacy route in next dev can reload already open pages.
   // End the partner session before that transition and restore it explicitly.
   await close(b);
@@ -250,6 +273,36 @@ try {
   b = await open("second", false);
   regression("partner restored before generation change", await fingerprint(b) === two &&
     await b.page.locator("#resume").isEnabled() && (await texts(b)).length === 3);
+  // Ordinary synthetic storage corruption. Never repair, delete or re-enroll.
+  await a.page.evaluate(async () => {
+    const db = await new Promise((resolve, reject) => {
+      const request = indexedDB.open("devchat-mls-v1-1");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("history", "readwrite", { durability: "strict" });
+      const store = tx.objectStore("history");
+      const request = store.openCursor();
+      request.onsuccess = () => {
+        const cursor = request.result;
+        if (!cursor) { tx.abort(); return; }
+        const row = cursor.value;
+        new Uint8Array(row.data)[0] ^= 1;
+        cursor.update(row);
+      };
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+    });
+    db.close();
+  });
+  await close(a);
+  a = await open("hp", false, null, "storage");
+  regression("unreadable encrypted archive stops after restart", !await a.page.locator("#send, #verified").count());
+  await close(a);
+  a = await open("hp", false, null, "storage");
+  regression("storage failure persists without replacement identity or server writes", !await a.page.locator("#send").count() &&
+    (await query(tests)).devices === 2 && (await query(tests)).messages === 3);
   await query("quarantine");
   await act(b, "resume");
   check("external generation mismatch stops recovery", await alert(b) === "restore" && !await b.page.locator("#send").count() && await b.page.locator("#resume").isDisabled());

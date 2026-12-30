@@ -65,6 +65,19 @@ Publication/CI results are reported on the PRs, not assumed in this document.
 
 # Статус задач DevChat
 
+## E2EE-05R — Functional recovery / Функциональное восстановление
+
+- [x] Проверены remote dev/experimental/PR #13 HEAD; создан отдельный worktree.
+- [x] Уточнены ошибки IndexedDB/SDK database/checkpoint и локальной разблокировки, без замены identity.
+- [x] Добавлены тесты отказов хранилища и SDK-reported identity state на тестовом двойнике.
+- [x] Backend 101/101, frontend 39/39, real SDK Chrome 34/34, lint/build, migration drift и сохранность 13 других worktree — PASS; [точные результаты и ограничения](docs/security/e2ee/E2EE-05R-TEST-MATRIX.md).
+- [ ] Устранены dependency findings, включая Pillow; advisory не подавляются.
+- [ ] Одобрены восстановление после замены identity, expired claim/new incarnation и независимое review.
+
+English: narrow application error handling and regression coverage; ordinary users
+remain outside experimental E2EE. [Recovery contract](docs/security/e2ee/E2EE-05R-RECOVERY.md).
+No real-data migration, merge, deployment or release.
+
 Отмечены только пункты, наличие которых подтверждено текущей реализацией. Ручная проверка в браузере остаётся отдельным незавершённым пунктом.
 
 ## Реализовано
