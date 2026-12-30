@@ -1,5 +1,12 @@
 # Third-Party Notices — DevChat
 
+RETURN-02 (2026-12-30): exact Next/ESLint 16.5.3 and compatible minimatch closure
+tarballs verified against lock SRI; current notices/inventory refreshed. Existing
+Django 5.2.20/sqlparse 0.6.1 archive notices now replace stale version references.
+Python dependency locks are unchanged. See [verification and remaining source
+obligations](docs/security/RETURN-02-VERIFICATION-v1.md). Historical audit notes below
+retain their dates and do not override this delta or authorize binary distribution.
+
 Audited2026-12-05 against `2a4630763586ab4e8b5e5038528ab02e88af1b0c`. **Distribute this file together with the referenced `third_party/licenses/` documents whenever a distribution includes the corresponding components.** DevChat’s AGPL-3.0-only LICENSE does not replace or restrict their licenses; no ownership of third-party code, templates or fonts is claimed.
 
 Maintenance note (2026-12-22): Django 5.2.18 → 5.2.20 and sqlparse 0.6.0 → 0.6.1 are updated in the hash lock using official PyPI wheel hashes; previous release-specific license text references remain audit history, and exact patched archives require independent notice verification before binary distribution. Pillow GHSA-rr9w-vmjp-9cg9 remains open. Also  patched transitive semver 6.3.1 → 6.3.2 and 7.8.5 → 7.8.6 for GHSA-rfgr-cjwv-66j6. License remains ISC; review package archive notices and the exact lockfile before any binary distribution.
@@ -42,6 +49,230 @@ transition does not certify future browser/WASM/container distributions.
 **Release blocker:** this repository does not vendor node_modules, wheels, native libraries or Docker images. Before distributing a specific standalone build/container, complete its architecture-specific native/vendor notices and source/relinking obligations. These documents alone do not clear every binary configuration. No dependency was replaced.
 
 ## npm components
+
+<!-- RETURN-02 exact-version security delta; preserved notices below. -->
+
+### @isaacs/nonrecursive-glob-match@1.1.14
+
+- Terms: **BlueOak-1.0.0**; transitive / development.
+- [Official exact-version metadata](https://registry.npmjs.org/%40isaacs%2Fnonrecursive-glob-match/1.1.14).
+- [package/LICENSE.md](third_party/licenses/8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004.txt).
+
+### @next/env@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fenv/16.5.3).
+- Declared author: Next.js Team <support@vercel.com>.
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/eslint-plugin-next@16.5.3
+
+- Terms: **MIT**; transitive / development.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Feslint-plugin-next/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-darwin-arm64@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-darwin-arm64/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-darwin-x64@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-darwin-x64/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-linux-arm64-gnu@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-arm64-gnu/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-linux-arm64-musl@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-arm64-musl/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-linux-x64-gnu@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-x64-gnu/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-linux-x64-musl@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-x64-musl/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-win32-arm64-msvc@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-win32-arm64-msvc/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### @next/swc-win32-x64-msvc@16.5.3
+
+- Terms: **MIT**; transitive / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-win32-x64-msvc/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### brace-expansion@5.1.6
+
+- Terms: **MIT**; transitive / development.
+- [Official exact-version metadata](https://registry.npmjs.org/brace-expansion/5.1.6).
+- [package/LICENSE](third_party/licenses/9c63a23124d68cd30cd316a94a1a0bca34f032786df6df69fc4b5f136bac8d2e.txt).
+
+### eslint-config-next@16.5.3
+
+- Terms: **MIT**; direct / development.
+- [Official exact-version metadata](https://registry.npmjs.org/eslint-config-next/16.5.3).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
+
+### minimatch@11.0.31
+
+- Terms: **BlueOak-1.0.0**; transitive / development.
+- [Official exact-version metadata](https://registry.npmjs.org/minimatch/11.0.31).
+- Declared author: Isaac Z. Schlueter (http://blog.izs.me).
+- [package/LICENSE.md](third_party/licenses/2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901.txt).
+
+### next@16.5.3
+
+- Terms: **MIT**; direct / runtime.
+- [Official exact-version metadata](https://registry.npmjs.org/next/16.5.3).
+- [package/dist/compiled/@babel/runtime/LICENSE](third_party/licenses/117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76.txt).
+- [package/dist/compiled/@hapi/accept/LICENSE](third_party/licenses/ff96bbd6a7408c166f16dbed7f2c87a8061e5a21289ec8f2d3069f8d3b15fc0a.txt).
+- [package/dist/compiled/@mswjs/interceptors/ClientRequest/LICENSE](third_party/licenses/bb3a5cb8fb224f632970e31425348f556f7a83b165d5384ea5e142575f5c412e.txt).
+- [package/dist/compiled/@napi-rs/triples/LICENSE](third_party/licenses/7b34e99bc43641767fded49f7f03563ffd50c689b1f3b0d50700b4727bc4ae24.txt).
+- [package/dist/compiled/@opentelemetry/api/LICENSE](third_party/licenses/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt).
+- [package/dist/compiled/@vercel/blob/LICENSE](third_party/licenses/2b6fc3f4a995e6ad29f4e2ed8881a32979058b8d6557efaa6d86b7e985849f40.txt).
+- [package/dist/compiled/@vercel/detect-agent/LICENSE](third_party/licenses/b070d77bfb2c52a1dd6996de0ce5f64c49a0ca55c889b163a963ddf5cb001ee2.txt).
+- [package/dist/compiled/@vercel/nft/LICENSE](third_party/licenses/0b31f3a6ab66b272b7de451df39835f310a309a06b1a8aafb3a2fdab20adc166.txt).
+- [package/dist/compiled/@vercel/og/LICENSE](third_party/licenses/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt).
+- [package/dist/compiled/@vercel/og/satori/LICENSE](third_party/licenses/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt).
+- [package/dist/compiled/@vercel/routing-utils/LICENSE](third_party/licenses/b070d77bfb2c52a1dd6996de0ce5f64c49a0ca55c889b163a963ddf5cb001ee2.txt).
+- [package/dist/compiled/acorn/LICENSE](third_party/licenses/76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7.txt).
+- [package/dist/compiled/anser/LICENSE](third_party/licenses/6d2abc90a426cf65bbf84f7cedf9487f7ff86a3daf0e130b335a45c112f040d0.txt).
+- [package/dist/compiled/assert/LICENSE](third_party/licenses/6239c6144c31e58cf925c34483606969c555574d64ffa96518ab5d7f45c75d43.txt).
+- [package/dist/compiled/async-retry/LICENSE](third_party/licenses/8cec82f7beeab8459fa6165c973f5cd6f89aceea7a07de0aa8fc30a9dd339a05.txt).
+- [package/dist/compiled/async-sema/LICENSE](third_party/licenses/291ff3e2bd22891edef553930da53ba64adf79d83f0bd1c5b7f6fe9727526b37.txt).
+- [package/dist/compiled/babel/LICENSE](third_party/licenses/117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76.txt).
+- [package/dist/compiled/browserify-zlib/LICENSE](third_party/licenses/ddd770379e07bf0574dfaa4485be80a23b3248b36d09f33ec79276c09b829daf.txt).
+- [package/dist/compiled/browserslist/LICENSE](third_party/licenses/f25bf9bf3ae8984bcd43bf7fb8f78e7eec8d577081fb8d0989cfa7c67ecebb8e.txt).
+- [package/dist/compiled/buffer/LICENSE](third_party/licenses/06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6.txt).
+- [package/dist/compiled/busboy/LICENSE](third_party/licenses/d06b5d27bbbbe22c36b1fd88406b1208876e2d37d795f5b8eaed951a459a3111.txt).
+- [package/dist/compiled/bytes/LICENSE](third_party/licenses/e3b44af066615de2ea48d18d852d0762f18c0b2efcea714fa48a6f729d405b85.txt).
+- [package/dist/compiled/ci-info/LICENSE](third_party/licenses/25bd22427e27b0d3f1c3da2670bb44b622bcced22ebdf4777d5488ac129370a1.txt).
+- [package/dist/compiled/cli-select/LICENSE](third_party/licenses/a8e260b5b60eb27746ff2c5967489e6878c5a6ba99400cbec84c89a9b49a46ca.txt).
+- [package/dist/compiled/commander/LICENSE](third_party/licenses/04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b.txt).
+- [package/dist/compiled/comment-json/LICENSE](third_party/licenses/9dbd86998d3cdafc1d8c298aea636146568d05d429b81386e60cfce11e6cedb6.txt).
+- [package/dist/compiled/compression/LICENSE](third_party/licenses/23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68.txt).
+- [package/dist/compiled/conf/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
+- [package/dist/compiled/content-disposition/LICENSE](third_party/licenses/bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400.txt).
+- [package/dist/compiled/content-type/LICENSE](third_party/licenses/257aed98914108e91a337912727b6a802eef218248507f74b76faffaff517a38.txt).
+- [package/dist/compiled/cookie/LICENSE](third_party/licenses/c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858.txt).
+- [package/dist/compiled/cross-spawn/LICENSE](third_party/licenses/aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1.txt).
+- [package/dist/compiled/crypto-browserify/LICENSE](third_party/licenses/6134c69bc22c8289252e70de3af20bd67071233459055be74d83acfcc4865e7e.txt).
+- [package/dist/compiled/debug/LICENSE](third_party/licenses/98c970de440dcfc77471610aec2377c9d9b0db2b3be6d1add524a586e1d7f422.txt).
+- [package/dist/compiled/devalue/LICENSE](third_party/licenses/e399db7e952e45cae84f1b53d72ba8dbad2daaa7ab8cd1f0ab72fea5ab73b225.txt).
+- [package/dist/compiled/domain-browser/LICENSE](third_party/licenses/fc06db8dd5e7840db84ab328d9f58bdb91a56fbbf045bb977c11fcd07e2d8e3e.txt).
+- [package/dist/compiled/edge-runtime/LICENSE](third_party/licenses/e4f76a7a19ef2989dd79339bd3abf8afcf1d6f065e5a10c76c19415ffd727eb3.txt).
+- [package/dist/compiled/events/LICENSE](third_party/licenses/631987b7616a325a5b97566c232418481ddf7dbb5ecadefb991e791876cc2599.txt).
+- [package/dist/compiled/fast-jwt/LICENSE](third_party/licenses/9592377807fad09c3c1d7210d2e36db54c55e1e4cf2077497063c78e0b9a218b.txt).
+- [package/dist/compiled/find-up/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
+- [package/dist/compiled/fresh/LICENSE](third_party/licenses/a0ec0dab16b3666f24950f86d257930ac2ad475557b4bfe245620e0817d8a45d.txt).
+- [package/dist/compiled/glob/LICENSE](third_party/licenses/6236fa0b88a4a0cce3dda0367979491b2052b3c8d6b1c10b3668de083e86a7f0.txt).
+- [package/dist/compiled/gzip-size/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
+- [package/dist/compiled/hash.js/sha256/LICENSE](third_party/licenses/7261b3ab93df04c6d8f3398f87275d28f0e87d88cbd0033b788fb50402de03c5.txt).
+- [package/dist/compiled/https-browserify/LICENSE](third_party/licenses/ff151c00207c908581639851dd8504ce4255be0650b2b236edec2aa90342b0cd.txt).
+- [package/dist/compiled/httpxy/LICENSE](third_party/licenses/4249bd020d1b5c503d20a196c1b686b3bdebcd1c7ac06909c546d9624c64f79b.txt).
+- [package/dist/compiled/icss-utils/LICENSE](third_party/licenses/b2b54c738525e98cc42d4a1c239c9d8421507816acce98950e81d0943daae68e.txt).
+- [package/dist/compiled/ignore-loader/LICENSE](third_party/licenses/62ba766e9b50f9b175b0229f4ea03e93730c9180408acec50dd617e9ae1fa059.txt).
+- [package/dist/compiled/image-size/LICENSE](third_party/licenses/3109783dad7527b490aabc49c3cb148573c19b41b843e70cf9388a93f3d7fccd.txt).
+- [package/dist/compiled/ipaddr.js/LICENSE](third_party/licenses/62568a2d1337b77171ecca9db10579163446de1ba6151678e81f06cdc199971b.txt).
+- [package/dist/compiled/is-animated/LICENSE](third_party/licenses/cf44b6617904cbdfb4938b2096eed5250297d9b5f6ecb472274a9ae7e746d0a2.txt).
+- [package/dist/compiled/is-docker/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
+- [package/dist/compiled/is-wsl/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
+- [package/dist/compiled/json5/LICENSE](third_party/licenses/53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927.txt).
+- [package/dist/compiled/loader-runner/LICENSE](third_party/licenses/498d39c83164cf8de195090f5564fc0308ab271344ca2f95484a7f1020952d00.txt).
+- [package/dist/compiled/loader-utils2/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
+- [package/dist/compiled/loader-utils3/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
+- [package/dist/compiled/lodash.curry/LICENSE](third_party/licenses/ffd8b33b354585f4ce119f19c53728281e48a97b074491eb6bf6d5c5ff305272.txt).
+- [package/dist/compiled/lru-cache/LICENSE](third_party/licenses/451ec07eeb9c4e1b86de9abdaa426462a8be48f887ec7421cf0bbb9c769555ab.txt).
+- [package/dist/compiled/mini-css-extract-plugin/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
+- [package/dist/compiled/nanoid/LICENSE](third_party/licenses/da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987.txt).
+- [package/dist/compiled/native-url/LICENSE](third_party/licenses/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt).
+- [package/dist/compiled/neo-async/LICENSE](third_party/licenses/811238ba7d85f6fe6b820703a32f92705bcf77bc352ddc3476783491c64a129a.txt).
+- [package/dist/compiled/node-html-parser/LICENSE](third_party/licenses/ea75e9321945b7f0bc4644da1e404ad76ce55e9bc05cae3b2f5f2d973aede83b.txt).
+- [package/dist/compiled/ora/LICENSE](third_party/licenses/5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3.txt).
+- [package/dist/compiled/os-browserify/LICENSE](third_party/licenses/d25d1d6d28c35cb6f358e2833e405c4e53fec2fa24d156323ddea5cd438d3407.txt).
+- [package/dist/compiled/p-limit/LICENSE](third_party/licenses/5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3.txt).
+- [package/dist/compiled/p-queue/LICENSE](third_party/licenses/5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3.txt).
+- [package/dist/compiled/path-browserify/LICENSE](third_party/licenses/a22b9d5763f574e5db347c30acc0b33eaf4846767c03d2e27d012e864e79a824.txt).
+- [package/dist/compiled/path-to-regexp/LICENSE](third_party/licenses/4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25.txt).
+- [package/dist/compiled/picomatch/LICENSE](third_party/licenses/d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9.txt).
+- [package/dist/compiled/postcss-flexbugs-fixes/LICENSE](third_party/licenses/f26c92c1c16e78c6b1f7474792f7195b7abc851caccb4a73dcc5b3c31efc7321.txt).
+- [package/dist/compiled/postcss-modules-extract-imports/LICENSE](third_party/licenses/9e534cfb7f7ae1300e16fe1ee7d203fdfe707dc932429c37246f747c3699ee14.txt).
+- [package/dist/compiled/postcss-modules-local-by-default/LICENSE](third_party/licenses/dd40f37957ddcb6a6157f40b677d6f43697583f956144fbce25443e35630453e.txt).
+- [package/dist/compiled/postcss-modules-scope/LICENSE](third_party/licenses/7774c8c4a3f750b294b416818062201a404fc2d6c8756d8b89a1688e24b5d5a7.txt).
+- [package/dist/compiled/postcss-modules-values/LICENSE](third_party/licenses/655287aefbf8e292057318c385d77767b1dd9819c87709fd26730b7090efe4d9.txt).
+- [package/dist/compiled/postcss-preset-env/LICENSE](third_party/licenses/597756adcb51f243ef4fb386920377f61d012ace0904364e1a8ee9aaec6afc84.txt).
+- [package/dist/compiled/postcss-safe-parser/LICENSE](third_party/licenses/c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b.txt).
+- [package/dist/compiled/postcss-scss/LICENSE](third_party/licenses/c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b.txt).
+- [package/dist/compiled/postcss-value-parser/LICENSE](third_party/licenses/3687447039151857a6ba378db062172c7f33d4aa70a615c87a43a9c50e990485.txt).
+- [package/dist/compiled/process/LICENSE](third_party/licenses/59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b.txt).
+- [package/dist/compiled/querystring-es3/LICENSE](third_party/licenses/cb72d9714ddc21e758d63f423be0caddf909d23ccbb10a2f5201a870818e4f57.txt).
+- [package/dist/compiled/raw-body/LICENSE](third_party/licenses/c8e6bca7230689d536a3bd7158f66e9c4f89f95d0748743a0370ac229e9023ad.txt).
+- [package/dist/compiled/react-dom-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/react-dom/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/react-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/react-is/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/react-refresh/LICENSE](third_party/licenses/52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85.txt).
+- [package/dist/compiled/react-server-dom-turbopack-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/react-server-dom-turbopack/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/react-server-dom-webpack-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/react-server-dom-webpack/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/react/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/regenerator-runtime/LICENSE](third_party/licenses/51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd.txt).
+- [package/dist/compiled/safe-stable-stringify/LICENSE](third_party/licenses/3a6d6de49d284a36c5d271ef0e62eca1838cc460dd7630e3f2c347c8f5b2232a.txt).
+- [package/dist/compiled/sass-loader/LICENSE](third_party/licenses/2af12ca8b612a22e6659ae68e0e59ee7ac792718c45524a989b512c49c5f5879.txt).
+- [package/dist/compiled/scheduler-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/scheduler/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
+- [package/dist/compiled/schema-utils2/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
+- [package/dist/compiled/schema-utils3/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
+- [package/dist/compiled/semver/LICENSE](third_party/licenses/4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b.txt).
+- [package/dist/compiled/send/LICENSE](third_party/licenses/25a328069fe771f8ed5b6f983ed4b0e6c84b3312ac0f69b28c3d52dc277962c9.txt).
+- [package/dist/compiled/serve-handler/LICENSE](third_party/licenses/be8ba42db3b7c3dbb064bcdc1bbbb191c0a39c8851c2a53564e97c7eea301bca.txt).
+- [package/dist/compiled/shell-quote/LICENSE](third_party/licenses/8bb16db1b047019e4395965f2cf3611b06c34bf86dc2d0210b3c3f91b53c21fe.txt).
+- [package/dist/compiled/source-map/LICENSE](third_party/licenses/6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd.txt).
+- [package/dist/compiled/source-map08/LICENSE](third_party/licenses/6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd.txt).
+- [package/dist/compiled/stacktrace-parser/LICENSE](third_party/licenses/e1898814043cb5500483d9c8517edda824b352f696d35e5043fcfb537c221531.txt).
+- [package/dist/compiled/stream-browserify/LICENSE](third_party/licenses/96e5193183476a03da6667d217ce14110191d26ee105338086e94339edf40d5a.txt).
+- [package/dist/compiled/stream-http/LICENSE](third_party/licenses/a0e6357a5e8ea65827addeb383e0948a1874d2f46bc7feaf6349b7a376ed6e98.txt).
+- [package/dist/compiled/string_decoder/LICENSE](third_party/licenses/11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b.txt).
+- [package/dist/compiled/strip-ansi/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
+- [package/dist/compiled/superstruct/LICENSE](third_party/licenses/0f644bc01d85e4b1958bdfe5a851704bd886404c78188d4d6fba43dc8293bc91.txt).
+- [package/dist/compiled/tar/LICENSE](third_party/licenses/8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004.txt).
+- [package/dist/compiled/terser/LICENSE](third_party/licenses/901d0a7fcaccaae9917d165039c0473c354e5da2e0e94140dde67aad9ffb19da.txt).
+- [package/dist/compiled/text-table/LICENSE](third_party/licenses/435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b.txt).
+- [package/dist/compiled/timers-browserify/LICENSE](third_party/licenses/d5f14c3258420dfe5a3b641a143d6e6dd90eabb5962244d937e25699c3a45ec9.txt).
+- [package/dist/compiled/tty-browserify/LICENSE](third_party/licenses/435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b.txt).
+- [package/dist/compiled/ua-parser-js/LICENSE](third_party/licenses/fb9548e36708f09ae0cc1047ebd8153928bfe5bed67e4051f0ace552bdcbf0b3.txt).
+- [package/dist/compiled/util/LICENSE](third_party/licenses/6239c6144c31e58cf925c34483606969c555574d64ffa96518ab5d7f45c75d43.txt).
+- [package/dist/compiled/vm-browserify/LICENSE](third_party/licenses/3a62887f73cd035ac1068bc0127ce94291f7a03843391f56df3520e2ca2037f8.txt).
+- [package/dist/compiled/watchpack/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
+- [package/dist/compiled/web-vitals-attribution/LICENSE](third_party/licenses/bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff.txt).
+- [package/dist/compiled/web-vitals/LICENSE](third_party/licenses/bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff.txt).
+- [package/dist/compiled/webpack-sources1/LICENSE](third_party/licenses/214d0ac13edb475ec426df1979d96fd46b443debc466c0fb592e32152ae5a940.txt).
+- [package/dist/compiled/webpack-sources3/LICENSE](third_party/licenses/214d0ac13edb475ec426df1979d96fd46b443debc466c0fb592e32152ae5a940.txt).
+- [package/dist/compiled/webpack/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
+- [package/dist/compiled/write-file-atomic/LICENSE](third_party/licenses/ea7f376fe7a1fc28572b83ac8f806d92effb31852b9981bc9ba9d5266caa6b28.txt).
+- [package/dist/compiled/ws/LICENSE](third_party/licenses/dcd0a622a3a2c94fe3aa6238b76363f87df442afe788cbad966afe943ed62281.txt).
+- [package/dist/compiled/zod-validation-error/LICENSE](third_party/licenses/03cc9a630489a2544b799548a0e8b134f382fe09fa06dc22b339091b28b8f4a8.txt).
+- [package/dist/compiled/zod/LICENSE](third_party/licenses/3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8.txt).
+- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
 ### @babel/code-frame@7.29.7
 
@@ -496,12 +727,6 @@ transition does not certify future browser/WASM/container distributions.
 - Declared author: Lovell Fuller.
 - [package/LICENSE](third_party/licenses/73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68.txt).
 
-### @isaacs/nonrecursive-glob-match@1.1.0
-
-- Terms: **BlueOak-1.0.0**; transitive / development.
-- [Official exact-version metadata](https://registry.npmjs.org/%40isaacs%2Fnonrecursive-glob-match/1.1.0).
-- [package/LICENSE.md](third_party/licenses/8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004.txt).
-
 ### @jridgewell/gen-mapping@0.3.13
 
 - Terms: **MIT**; transitive / development.
@@ -545,19 +770,6 @@ transition does not certify future browser/WASM/container distributions.
 - [package/README.md](third_party/licenses/3eaa7ce7f1df69723b82a4dda99a7213e2e26faedfe976d72b44d189ac0325f4.txt) — release attribution/readme.
 - [LICENSE](third_party/licenses/3f1ce66533302df3a32edbfdfc0b78f0dd34659e4c1f5817162e5ea3c2297215.txt) — upstream license supplemental.
 - Provenance: registry gitHead or documented upstream reference.
-
-### @next/env@16.5.0
-
-- Terms: **MIT**; transitive / runtime.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fenv/16.5.0).
-- Declared author: Next.js Team <support@vercel.com>.
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
-
-### @next/eslint-plugin-next@16.5.0
-
-- Terms: **MIT**; transitive / development.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Feslint-plugin-next/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
 ### @next/safe-image-optimization@0.0.5
 
@@ -641,54 +853,6 @@ transition does not certify future browser/WASM/container distributions.
 - [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fsafe-image-optimization-win32-x64-msvc/0.0.5).
 - [package/license.md](third_party/licenses/592702a2a974fdaf3f43acb336275c4b8ab0a7cfcbeb248f897848f96954c5ed.txt).
 - [package/THIRD-PARTY-NOTICES.txt](third_party/licenses/06fdee18a925b9d0e0ca30a2ad50c9fc990c8c776c1a227ecb2def7e042a76f8.txt).
-
-### @next/swc-darwin-arm64@16.5.0
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-darwin-arm64/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
-
-### @next/swc-darwin-x64@16.5.0
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-darwin-x64/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
-
-### @next/swc-linux-arm64-gnu@16.5.0
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-arm64-gnu/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
-
-### @next/swc-linux-arm64-musl@16.5.0
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-arm64-musl/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
-
-### @next/swc-linux-x64-gnu@16.5.0
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-x64-gnu/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
-
-### @next/swc-linux-x64-musl@16.5.0
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-linux-x64-musl/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
-
-### @next/swc-win32-arm64-msvc@16.5.0
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-win32-arm64-msvc/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
-
-### @next/swc-win32-x64-msvc@16.5.0
-
-- Terms: **MIT**; transitive / runtime; optional.
-- [Official exact-version metadata](https://registry.npmjs.org/%40next%2Fswc-win32-x64-msvc/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
 ### @nodelib/fs.scandir@2.1.5
 
@@ -1148,12 +1312,6 @@ transition does not certify future browser/WASM/container distributions.
 - Declared author: Julian Gruber.
 - [package/LICENSE](third_party/licenses/68f12f6e2c33688699249c01d8f9623c534da20aa71989c57b061b7bc1676d14.txt).
 
-### brace-expansion@5.1.2
-
-- Terms: **MIT**; transitive / development.
-- [Official exact-version metadata](https://registry.npmjs.org/brace-expansion/5.1.2).
-- [package/LICENSE](third_party/licenses/9c63a23124d68cd30cd316a94a1a0bca34f032786df6df69fc4b5f136bac8d2e.txt).
-
 ### braces@3.0.3
 
 - Terms: **MIT**; transitive / development.
@@ -1433,12 +1591,6 @@ transition does not certify future browser/WASM/container distributions.
 - [Official exact-version metadata](https://registry.npmjs.org/eslint/9.39.5).
 - Declared author: Nicholas C. Zakas.
 - [package/LICENSE](third_party/licenses/3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c.txt).
-
-### eslint-config-next@16.5.0
-
-- Terms: **MIT**; direct / development.
-- [Official exact-version metadata](https://registry.npmjs.org/eslint-config-next/16.5.0).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
 ### eslint-import-resolver-node@0.3.10
 
@@ -2202,13 +2354,6 @@ transition does not certify future browser/WASM/container distributions.
 - Declared author: Jon Schlinkert.
 - [package/LICENSE](third_party/licenses/35bdd8a44339719441900fb50fbefc5e2dca1ca662cbaed7a687de842c8b70f2.txt).
 
-### minimatch@11.0.10
-
-- Terms: **BlueOak-1.0.0**; transitive / development.
-- [Official exact-version metadata](https://registry.npmjs.org/minimatch/11.0.10).
-- Declared author: Isaac Z. Schlueter.
-- [package/LICENSE.md](third_party/licenses/2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901.txt).
-
 ### minimatch@3.1.5
 
 - Terms: **ISC**; transitive / development.
@@ -2252,142 +2397,6 @@ transition does not certify future browser/WASM/container distributions.
 - [MIT-reference](third_party/licenses/b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5.txt) — standard text reference; release declaration retained.
 - [package/index.js (license/attribution header)](third_party/licenses/377291299f02236e817059fffcc70b8f2b0bb7bdeacf2cbc6db11cabf37fe2f9.txt) — exact release code header.
 - Provenance: release README declaration; upstream license file absent at release ref.
-
-### next@16.5.0
-
-- Terms: **MIT**; direct / runtime.
-- [Official exact-version metadata](https://registry.npmjs.org/next/16.5.0).
-- [package/dist/compiled/@babel/runtime/LICENSE](third_party/licenses/117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76.txt).
-- [package/dist/compiled/@hapi/accept/LICENSE](third_party/licenses/1ec1b2be10575c4edcd1130bfbc9a410d7a77b4b9756f2471f7f54f8d507f9d6.txt).
-- [package/dist/compiled/@mswjs/interceptors/ClientRequest/LICENSE](third_party/licenses/bb3a5cb8fb224f632970e31425348f556f7a83b165d5384ea5e142575f5c412e.txt).
-- [package/dist/compiled/@napi-rs/triples/LICENSE](third_party/licenses/7b34e99bc43641767fded49f7f03563ffd50c689b1f3b0d50700b4727bc4ae24.txt).
-- [package/dist/compiled/@opentelemetry/api/LICENSE](third_party/licenses/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt).
-- [package/dist/compiled/@vercel/blob/LICENSE](third_party/licenses/2b6fc3f4a995e6ad29f4e2ed8881a32979058b8d6557efaa6d86b7e985849f40.txt).
-- [package/dist/compiled/@vercel/detect-agent/LICENSE](third_party/licenses/b070d77bfb2c52a1dd6996de0ce5f64c49a0ca55c889b163a963ddf5cb001ee2.txt).
-- [package/dist/compiled/@vercel/nft/LICENSE](third_party/licenses/795bc7e48204c9c50d6c3f03484bb9ce6472164ba86ee6342d4c88e4591970ce.txt).
-- [package/dist/compiled/@vercel/og/LICENSE](third_party/licenses/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt).
-- [package/dist/compiled/@vercel/og/satori/LICENSE](third_party/licenses/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt).
-- [package/dist/compiled/@vercel/routing-utils/LICENSE](third_party/licenses/b070d77bfb2c52a1dd6996de0ce5f64c49a0ca55c889b163a963ddf5cb001ee2.txt).
-- [package/dist/compiled/acorn/LICENSE](third_party/licenses/76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7.txt).
-- [package/dist/compiled/anser/LICENSE](third_party/licenses/6d2abc90a426cf65bbf84f7cedf9487f7ff86a3daf0e130b335a45c112f040d0.txt).
-- [package/dist/compiled/assert/LICENSE](third_party/licenses/6239c6144c31e58cf925c34483606969c555574d64ffa96518ab5d7f45c75d43.txt).
-- [package/dist/compiled/async-retry/LICENSE](third_party/licenses/8cec82f7beeab8459fa6165c973f5cd6f89aceea7a07de0aa8fc30a9dd339a05.txt).
-- [package/dist/compiled/async-sema/LICENSE](third_party/licenses/291ff3e2bd22891edef553930da53ba64adf79d83f0bd1c5b7f6fe9727526b37.txt).
-- [package/dist/compiled/babel/LICENSE](third_party/licenses/117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76.txt).
-- [package/dist/compiled/browserify-zlib/LICENSE](third_party/licenses/ddd770379e07bf0574dfaa4485be80a23b3248b36d09f33ec79276c09b829daf.txt).
-- [package/dist/compiled/browserslist/LICENSE](third_party/licenses/f25bf9bf3ae8984bcd43bf7fb8f78e7eec8d577081fb8d0989cfa7c67ecebb8e.txt).
-- [package/dist/compiled/buffer/LICENSE](third_party/licenses/06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6.txt).
-- [package/dist/compiled/busboy/LICENSE](third_party/licenses/9f75981e6039d13bf2e591c59e9c89a2641ca605fde59ba78974b11553f6c148.txt).
-- [package/dist/compiled/bytes/LICENSE](third_party/licenses/e3b44af066615de2ea48d18d852d0762f18c0b2efcea714fa48a6f729d405b85.txt).
-- [package/dist/compiled/ci-info/LICENSE](third_party/licenses/25bd22427e27b0d3f1c3da2670bb44b622bcced22ebdf4777d5488ac129370a1.txt).
-- [package/dist/compiled/cli-select/LICENSE](third_party/licenses/a8e260b5b60eb27746ff2c5967489e6878c5a6ba99400cbec84c89a9b49a46ca.txt).
-- [package/dist/compiled/commander/LICENSE](third_party/licenses/04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b.txt).
-- [package/dist/compiled/comment-json/LICENSE](third_party/licenses/9dbd86998d3cdafc1d8c298aea636146568d05d429b81386e60cfce11e6cedb6.txt).
-- [package/dist/compiled/compression/LICENSE](third_party/licenses/23d466b1b134b415b66fa50c6526b4cf3e7b9258554da88d3abb371721e7ce68.txt).
-- [package/dist/compiled/conf/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
-- [package/dist/compiled/content-disposition/LICENSE](third_party/licenses/bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400.txt).
-- [package/dist/compiled/content-type/LICENSE](third_party/licenses/257aed98914108e91a337912727b6a802eef218248507f74b76faffaff517a38.txt).
-- [package/dist/compiled/cookie/LICENSE](third_party/licenses/fe9538ec27e7fb9bfbcc05c97bc5087a2a25a7caf4ad7e6bc99fbcbf1a37e6ce.txt).
-- [package/dist/compiled/cross-spawn/LICENSE](third_party/licenses/aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1.txt).
-- [package/dist/compiled/crypto-browserify/LICENSE](third_party/licenses/85ffe14f4e9faba3d71dd8344d41e823624545598d6d6b987aa01dc32e231686.txt).
-- [package/dist/compiled/debug/LICENSE](third_party/licenses/60d39459b26bab58e93f7f859e9709b5cfc50e7542293a0b94af5fd63fb58bdf.txt).
-- [package/dist/compiled/devalue/LICENSE](third_party/licenses/e399db7e952e45cae84f1b53d72ba8dbad2daaa7ab8cd1f0ab72fea5ab73b225.txt).
-- [package/dist/compiled/domain-browser/LICENSE](third_party/licenses/fc06db8dd5e7840db84ab328d9f58bdb91a56fbbf045bb977c11fcd07e2d8e3e.txt).
-- [package/dist/compiled/edge-runtime/LICENSE](third_party/licenses/e4f76a7a19ef2989dd79339bd3abf8afcf1d6f065e5a10c76c19415ffd727eb3.txt).
-- [package/dist/compiled/events/LICENSE](third_party/licenses/631987b7616a325a5b97566c232418481ddf7dbb5ecadefb991e791876cc2599.txt).
-- [package/dist/compiled/fast-jwt/LICENSE](third_party/licenses/9592377807fad09c3c1d7210d2e36db54c55e1e4cf2077497063c78e0b9a218b.txt).
-- [package/dist/compiled/find-up/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
-- [package/dist/compiled/fresh/LICENSE](third_party/licenses/a0ec0dab16b3666f24950f86d257930ac2ad475557b4bfe245620e0817d8a45d.txt).
-- [package/dist/compiled/glob/LICENSE](third_party/licenses/6236fa0b88a4a0cce3dda0367979491b2052b3c8d6b1c10b3668de083e86a7f0.txt).
-- [package/dist/compiled/gzip-size/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
-- [package/dist/compiled/hash.js/sha256/LICENSE](third_party/licenses/7261b3ab93df04c6d8f3398f87275d28f0e87d88cbd0033b788fb50402de03c5.txt).
-- [package/dist/compiled/https-browserify/LICENSE](third_party/licenses/ff151c00207c908581639851dd8504ce4255be0650b2b236edec2aa90342b0cd.txt).
-- [package/dist/compiled/httpxy/LICENSE](third_party/licenses/4249bd020d1b5c503d20a196c1b686b3bdebcd1c7ac06909c546d9624c64f79b.txt).
-- [package/dist/compiled/icss-utils/LICENSE](third_party/licenses/b2b54c738525e98cc42d4a1c239c9d8421507816acce98950e81d0943daae68e.txt).
-- [package/dist/compiled/ignore-loader/LICENSE](third_party/licenses/62ba766e9b50f9b175b0229f4ea03e93730c9180408acec50dd617e9ae1fa059.txt).
-- [package/dist/compiled/image-size/LICENSE](third_party/licenses/3109783dad7527b490aabc49c3cb148573c19b41b843e70cf9388a93f3d7fccd.txt).
-- [package/dist/compiled/ipaddr.js/LICENSE](third_party/licenses/62568a2d1337b77171ecca9db10579163446de1ba6151678e81f06cdc199971b.txt).
-- [package/dist/compiled/is-animated/LICENSE](third_party/licenses/cf44b6617904cbdfb4938b2096eed5250297d9b5f6ecb472274a9ae7e746d0a2.txt).
-- [package/dist/compiled/is-docker/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
-- [package/dist/compiled/is-wsl/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
-- [package/dist/compiled/json5/LICENSE](third_party/licenses/53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927.txt).
-- [package/dist/compiled/loader-runner/LICENSE](third_party/licenses/498d39c83164cf8de195090f5564fc0308ab271344ca2f95484a7f1020952d00.txt).
-- [package/dist/compiled/loader-utils2/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
-- [package/dist/compiled/loader-utils3/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
-- [package/dist/compiled/lodash.curry/LICENSE](third_party/licenses/ffd8b33b354585f4ce119f19c53728281e48a97b074491eb6bf6d5c5ff305272.txt).
-- [package/dist/compiled/lru-cache/LICENSE](third_party/licenses/451ec07eeb9c4e1b86de9abdaa426462a8be48f887ec7421cf0bbb9c769555ab.txt).
-- [package/dist/compiled/mini-css-extract-plugin/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
-- [package/dist/compiled/nanoid/LICENSE](third_party/licenses/da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987.txt).
-- [package/dist/compiled/native-url/LICENSE](third_party/licenses/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt).
-- [package/dist/compiled/neo-async/LICENSE](third_party/licenses/811238ba7d85f6fe6b820703a32f92705bcf77bc352ddc3476783491c64a129a.txt).
-- [package/dist/compiled/node-html-parser/LICENSE](third_party/licenses/0ead0447803ff6309295e79c4068d21917d476e856e7e368c44885d9d3af17dd.txt).
-- [package/dist/compiled/ora/LICENSE](third_party/licenses/5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3.txt).
-- [package/dist/compiled/os-browserify/LICENSE](third_party/licenses/d25d1d6d28c35cb6f358e2833e405c4e53fec2fa24d156323ddea5cd438d3407.txt).
-- [package/dist/compiled/p-limit/LICENSE](third_party/licenses/5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3.txt).
-- [package/dist/compiled/p-queue/LICENSE](third_party/licenses/5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3.txt).
-- [package/dist/compiled/path-browserify/LICENSE](third_party/licenses/a22b9d5763f574e5db347c30acc0b33eaf4846767c03d2e27d012e864e79a824.txt).
-- [package/dist/compiled/path-to-regexp/LICENSE](third_party/licenses/4eeb3271453a891df609e5a9f4ee79a68307f730c13417a3bfeffa604ac8cf25.txt).
-- [package/dist/compiled/picomatch/LICENSE](third_party/licenses/d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9.txt).
-- [package/dist/compiled/postcss-flexbugs-fixes/LICENSE](third_party/licenses/f26c92c1c16e78c6b1f7474792f7195b7abc851caccb4a73dcc5b3c31efc7321.txt).
-- [package/dist/compiled/postcss-modules-extract-imports/LICENSE](third_party/licenses/9e534cfb7f7ae1300e16fe1ee7d203fdfe707dc932429c37246f747c3699ee14.txt).
-- [package/dist/compiled/postcss-modules-local-by-default/LICENSE](third_party/licenses/dd40f37957ddcb6a6157f40b677d6f43697583f956144fbce25443e35630453e.txt).
-- [package/dist/compiled/postcss-modules-scope/LICENSE](third_party/licenses/7774c8c4a3f750b294b416818062201a404fc2d6c8756d8b89a1688e24b5d5a7.txt).
-- [package/dist/compiled/postcss-modules-values/LICENSE](third_party/licenses/7774c8c4a3f750b294b416818062201a404fc2d6c8756d8b89a1688e24b5d5a7.txt).
-- [package/dist/compiled/postcss-preset-env/LICENSE](third_party/licenses/597756adcb51f243ef4fb386920377f61d012ace0904364e1a8ee9aaec6afc84.txt).
-- [package/dist/compiled/postcss-safe-parser/LICENSE](third_party/licenses/c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b.txt).
-- [package/dist/compiled/postcss-scss/LICENSE](third_party/licenses/c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b.txt).
-- [package/dist/compiled/postcss-value-parser/LICENSE](third_party/licenses/3687447039151857a6ba378db062172c7f33d4aa70a615c87a43a9c50e990485.txt).
-- [package/dist/compiled/process/LICENSE](third_party/licenses/59a400d04c5078579acc27ddd6452c1bdf763f9506e01364700935fbb1a7c91b.txt).
-- [package/dist/compiled/querystring-es3/LICENSE](third_party/licenses/cb72d9714ddc21e758d63f423be0caddf909d23ccbb10a2f5201a870818e4f57.txt).
-- [package/dist/compiled/raw-body/LICENSE](third_party/licenses/c8e6bca7230689d536a3bd7158f66e9c4f89f95d0748743a0370ac229e9023ad.txt).
-- [package/dist/compiled/react-dom-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/react-dom/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/react-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/react-is/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/react-refresh/LICENSE](third_party/licenses/52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85.txt).
-- [package/dist/compiled/react-server-dom-turbopack-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/react-server-dom-turbopack/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/react-server-dom-webpack-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/react-server-dom-webpack/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/react/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/regenerator-runtime/LICENSE](third_party/licenses/51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd.txt).
-- [package/dist/compiled/safe-stable-stringify/LICENSE](third_party/licenses/3a6d6de49d284a36c5d271ef0e62eca1838cc460dd7630e3f2c347c8f5b2232a.txt).
-- [package/dist/compiled/sass-loader/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
-- [package/dist/compiled/scheduler-experimental/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/scheduler/LICENSE](third_party/licenses/da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93.txt).
-- [package/dist/compiled/schema-utils2/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
-- [package/dist/compiled/schema-utils3/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
-- [package/dist/compiled/semver/LICENSE](third_party/licenses/4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b.txt).
-- [package/dist/compiled/send/LICENSE](third_party/licenses/25a328069fe771f8ed5b6f983ed4b0e6c84b3312ac0f69b28c3d52dc277962c9.txt).
-- [package/dist/compiled/serve-handler/LICENSE](third_party/licenses/be8ba42db3b7c3dbb064bcdc1bbbb191c0a39c8851c2a53564e97c7eea301bca.txt).
-- [package/dist/compiled/shell-quote/LICENSE](third_party/licenses/70c16160f829d86ee9d71bd01b7362842f2c098b95e01521ec6b28d4397deccf.txt).
-- [package/dist/compiled/source-map/LICENSE](third_party/licenses/6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd.txt).
-- [package/dist/compiled/source-map08/LICENSE](third_party/licenses/6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd.txt).
-- [package/dist/compiled/stacktrace-parser/LICENSE](third_party/licenses/e1898814043cb5500483d9c8517edda824b352f696d35e5043fcfb537c221531.txt).
-- [package/dist/compiled/stream-browserify/LICENSE](third_party/licenses/96e5193183476a03da6667d217ce14110191d26ee105338086e94339edf40d5a.txt).
-- [package/dist/compiled/stream-http/LICENSE](third_party/licenses/1817e94a991d5d6d219e5ee61b3b4d560b73567feed78d546f31769572d73887.txt).
-- [package/dist/compiled/string_decoder/LICENSE](third_party/licenses/ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54.txt).
-- [package/dist/compiled/strip-ansi/LICENSE](third_party/licenses/48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0.txt).
-- [package/dist/compiled/superstruct/LICENSE](third_party/licenses/0f644bc01d85e4b1958bdfe5a851704bd886404c78188d4d6fba43dc8293bc91.txt).
-- [package/dist/compiled/tar/LICENSE](third_party/licenses/8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004.txt).
-- [package/dist/compiled/terser/LICENSE](third_party/licenses/901d0a7fcaccaae9917d165039c0473c354e5da2e0e94140dde67aad9ffb19da.txt).
-- [package/dist/compiled/text-table/LICENSE](third_party/licenses/435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b.txt).
-- [package/dist/compiled/timers-browserify/LICENSE](third_party/licenses/d5f14c3258420dfe5a3b641a143d6e6dd90eabb5962244d937e25699c3a45ec9.txt).
-- [package/dist/compiled/tty-browserify/LICENSE](third_party/licenses/435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b.txt).
-- [package/dist/compiled/ua-parser-js/LICENSE](third_party/licenses/fb9548e36708f09ae0cc1047ebd8153928bfe5bed67e4051f0ace552bdcbf0b3.txt).
-- [package/dist/compiled/util/LICENSE](third_party/licenses/6239c6144c31e58cf925c34483606969c555574d64ffa96518ab5d7f45c75d43.txt).
-- [package/dist/compiled/vm-browserify/LICENSE](third_party/licenses/3a62887f73cd035ac1068bc0127ce94291f7a03843391f56df3520e2ca2037f8.txt).
-- [package/dist/compiled/watchpack/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
-- [package/dist/compiled/web-vitals-attribution/LICENSE](third_party/licenses/bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff.txt).
-- [package/dist/compiled/web-vitals/LICENSE](third_party/licenses/bfdeded4040e05da31ca9b6239dc83bd23fa26ac8db87342a7ca4363f68916ff.txt).
-- [package/dist/compiled/webpack-sources1/LICENSE](third_party/licenses/214d0ac13edb475ec426df1979d96fd46b443debc466c0fb592e32152ae5a940.txt).
-- [package/dist/compiled/webpack-sources3/LICENSE](third_party/licenses/214d0ac13edb475ec426df1979d96fd46b443debc466c0fb592e32152ae5a940.txt).
-- [package/dist/compiled/webpack/LICENSE](third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt).
-- [package/dist/compiled/write-file-atomic/LICENSE](third_party/licenses/ff75aaa5aaf56005eeea7723b287f9df3dd45b33b310a7eb347d3ab28ea26593.txt).
-- [package/dist/compiled/ws/LICENSE](third_party/licenses/dcd0a622a3a2c94fe3aa6238b76363f87df442afe788cbad966afe943ed62281.txt).
-- [package/dist/compiled/zod-validation-error/LICENSE](third_party/licenses/03cc9a630489a2544b799548a0e8b134f382fe09fa06dc22b339091b28b8f4a8.txt).
-- [package/dist/compiled/zod/LICENSE](third_party/licenses/3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8.txt).
-- [package/license.md](third_party/licenses/ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224.txt).
 
 ### node-exports-info@1.6.2
 
@@ -3137,33 +3146,33 @@ Both marker-selected cbor2 versions are included; inspected archives include sou
 - [daphne-4.2.3/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt).
 - [daphne-4.2.3.dist-info/licenses/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt).
 
-### django@5.2.18
+### django@5.2.20
 
 - Terms: **BSD-3-Clause**; direct.
-- [Official exact-version metadata](https://pypi.org/pypi/django/5.2.18/json).
-- [django-5.2.18/AUTHORS](third_party/licenses/cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629.txt).
-- [django-5.2.18/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt).
-- [django-5.2.18/LICENSE.python](third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt).
-- [django-5.2.18/django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt).
-- [django-5.2.18/django/contrib/admin/static/admin/img/LICENSE](third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt).
-- [django-5.2.18/django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt](third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt).
-- [django-5.2.18/django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt).
-- [django-5.2.18/django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt](third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt).
-- [django-5.2.18/django/contrib/gis/gdal/LICENSE](third_party/licenses/03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee.txt).
-- [django-5.2.18/django/contrib/gis/geos/LICENSE](third_party/licenses/effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182.txt).
-- [django-5.2.18/django/dispatch/license.txt](third_party/licenses/9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4.txt).
-- [django-5.2.18/docs/_theme/djangodocs/static/fontawesome/LICENSE.txt](third_party/licenses/36da482ce181814f21b7063ae8b19c9be725fa5758a7f0a29157ff86eaf5ec84.txt).
+- [Official exact-version metadata](https://pypi.org/pypi/django/5.2.20/json).
 - [django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt).
 - [django/contrib/admin/static/admin/img/LICENSE](third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt).
 - [django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt](third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt).
 - [django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt).
 - [django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt](third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt).
-- [django/contrib/gis/gdal/LICENSE](third_party/licenses/03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee.txt).
-- [django/contrib/gis/geos/LICENSE](third_party/licenses/effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182.txt).
-- [django/dispatch/license.txt](third_party/licenses/9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4.txt).
-- [django-5.2.18.dist-info/licenses/AUTHORS](third_party/licenses/cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629.txt).
-- [django-5.2.18.dist-info/licenses/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt).
-- [django-5.2.18.dist-info/licenses/LICENSE.python](third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt).
+- [django/contrib/gis/gdal/LICENSE](third_party/licenses/570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.txt).
+- [django/contrib/gis/geos/LICENSE](third_party/licenses/08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.txt).
+- [django/dispatch/license.txt](third_party/licenses/54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.txt).
+- [django-5.2.20.dist-info/licenses/AUTHORS](third_party/licenses/32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.txt).
+- [django-5.2.20.dist-info/licenses/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt).
+- [django-5.2.20.dist-info/licenses/LICENSE.python](third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt).
+- [django-5.2.20/AUTHORS](third_party/licenses/32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.txt).
+- [django-5.2.20/LICENSE](third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt).
+- [django-5.2.20/LICENSE.python](third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt).
+- [django-5.2.20/django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt).
+- [django-5.2.20/django/contrib/admin/static/admin/img/LICENSE](third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt).
+- [django-5.2.20/django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt](third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt).
+- [django-5.2.20/django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md](third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt).
+- [django-5.2.20/django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt](third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt).
+- [django-5.2.20/django/contrib/gis/gdal/LICENSE](third_party/licenses/570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.txt).
+- [django-5.2.20/django/contrib/gis/geos/LICENSE](third_party/licenses/08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.txt).
+- [django-5.2.20/django/dispatch/license.txt](third_party/licenses/54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.txt).
+- [django-5.2.20/docs/_theme/djangodocs/static/fontawesome/LICENSE.txt](third_party/licenses/6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b.txt).
 
 ### django-cors-headers@4.9.0
 
@@ -3286,15 +3295,15 @@ Both marker-selected cbor2 versions are included; inspected archives include sou
 - [service_identity-26.1.0/LICENSE](third_party/licenses/24bd0a9ba7d0eae08a3a6e32a1b09f8e6871fa0325520a2fcb00e1539eaa602a.txt).
 - [service_identity-26.1.0.dist-info/licenses/LICENSE](third_party/licenses/24bd0a9ba7d0eae08a3a6e32a1b09f8e6871fa0325520a2fcb00e1539eaa602a.txt).
 
-### sqlparse@0.6.0
+### sqlparse@0.6.1
 
 - Terms: **BSD-3-Clause**; transitive.
-- [Official exact-version metadata](https://pypi.org/pypi/sqlparse/0.6.0/json).
-- [sqlparse-0.6.0/docs/source/license.rst](third_party/licenses/3eedcbb298ec873b65dc97b6116c997974d2b4d9f38ddf51b7ada37f5e15770c.txt).
-- [sqlparse-0.6.0/AUTHORS](third_party/licenses/fee330a5b516ad49a8453b0ea6813c89cb8ec4e0f34007946f6efabd0271e399.txt).
-- [sqlparse-0.6.0/LICENSE](third_party/licenses/c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310.txt).
-- [sqlparse-0.6.0.dist-info/licenses/AUTHORS](third_party/licenses/fee330a5b516ad49a8453b0ea6813c89cb8ec4e0f34007946f6efabd0271e399.txt).
-- [sqlparse-0.6.0.dist-info/licenses/LICENSE](third_party/licenses/c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310.txt).
+- [Official exact-version metadata](https://pypi.org/pypi/sqlparse/0.6.1/json).
+- [sqlparse-0.6.1.dist-info/licenses/AUTHORS](third_party/licenses/fee330a5b516ad49a8453b0ea6813c89cb8ec4e0f34007946f6efabd0271e399.txt).
+- [sqlparse-0.6.1.dist-info/licenses/LICENSE](third_party/licenses/c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310.txt).
+- [sqlparse-0.6.1/docs/source/license.rst](third_party/licenses/051d547e8c41b896e26c7235a7843c0669df0249adac4f0efa9883f34e12e6ff.txt).
+- [sqlparse-0.6.1/AUTHORS](third_party/licenses/fee330a5b516ad49a8453b0ea6813c89cb8ec4e0f34007946f6efabd0271e399.txt).
+- [sqlparse-0.6.1/LICENSE](third_party/licenses/c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310.txt).
 
 ### twisted@26.10.0
 

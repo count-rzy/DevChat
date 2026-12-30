@@ -1,3 +1,16 @@
+## RETURN-02 — Dependency security / Зависимости (2026-12-30)
+
+- [x] Confirm unchanged origin/dev and isolate feature/return-02-security; preserve other worktrees.
+- [x] Upgrade matching Next/ESLint to 16.5.3 and compatible nested minimatch to 11.0.31 without overrides; retain React/Glisse and Python hash lock.
+- [x] Review official advisories; npm audit clean, OSV/PyPI still fails for unpatched Pillow, without suppression.
+- [x] Verify 80 backend tests with isolated PG/Redis, 15 frontend tests, lint/build/tree/lock/vendor checks and Chromium real HTTP/WS core regression.
+- [x] Add complete backend discovery, separately scoped experimental delivery workflow and six vendor-guard regressions; refresh exact-version notices/inventory.
+- [x] Publish implementation 9cec067 in [Draft PR #17](https://github.com/count-rzy/DevChat/pull/17); exact-SHA CI: five jobs PASS, advisories FAIL for Pillow only. [CI receipt](docs/security/RETURN-02-CI-RECEIPT.md), [versioned report](docs/security/RETURN-02-VERIFICATION-v1.md).
+- [ ] Upstream Pillow fix and release/production gates; no hidden exception or E2EE acceptance.
+
+Русский: проверяемый security-пакет для Draft PR; Pillow остаётся открытым.
+Merge, deployment, release и миграции реальных данных не разрешены.
+
 ## CLEANUP-01 — repository hygiene (2026-12-22)
 
 - [x] Inventory the tracked Git tree and identify the five unused default Next.js starter SVGs.

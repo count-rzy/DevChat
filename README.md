@@ -1,12 +1,20 @@
 # DevChat
 
+> **RETURN-02 / 2026-12-30:** Next/eslint-config-next 16.5.3 and compatible
+> minimatch security updates are verified in the isolated feature branch.
+> Pillow remains unresolved; production is **NO-GO**. See the
+> [versioned security report](docs/security/RETURN-02-VERIFICATION-v1.md).
+>
+> **RU:** Проверены обновления Next/ESLint и minimatch. Pillow остаётся blocker;
+> production запрещён. [Проверки и ограничения](docs/security/RETURN-02-VERIFICATION-v1.md).
+
 ## Current status / Текущий статус (22 December 2026)
 
 **DevChat is an invite-only, small-group web messenger in active development, not a production release.** The `dev` snapshot includes account registration by invitation, profiles, 1:1 conversations, message history, authenticated WebSocket updates, typing/read indicators, edits, replies, reactions and responsive EN/RU UI. File attachments, deployment/security acceptance and physical-device review remain open. **Do not claim E2EE:** the E2EE material is architectural research only.
 
 **DevChat — приватный веб-мессенджер для небольшой группы пользователей, ещё в разработке.** Уже реализованы приглашения, профили, личные диалоги, история сообщений, WebSocket-обновления, набор текста, статусы прочтения, редактирование, ответы, реакции и адаптивный EN/RU интерфейс. Вложения, проверки реальных устройств и готовность к продакшену ещё не закрыты. **Сквозное шифрование пока не реализовано.**
 
-- **Frontend:** Next.js **16.5.0**, React **19.3.0**, JavaScript, Glisse **1.0.1** (see `frontend/package.json`).
+- **Frontend:** Next.js **16.5.3**, React **19.3.0**, JavaScript, Glisse **1.0.1** (see `frontend/package.json`).
 - **Backend:** Django **5.2.20**, DRF **3.18.3**, Django Channels (see `backend/requirements.in` and hash-locked `backend/requirements.txt`).
 - **Database/infrastructure:** PostgreSQL 18; Redis for shared cache/channel deployment.
 - **Local start:** [frontend guide](frontend/README.md) and [Windows launch instructions](#10-local-setup--локальный-запуск).

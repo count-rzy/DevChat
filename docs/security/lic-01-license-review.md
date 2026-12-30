@@ -2,6 +2,18 @@
 
 # LIC-01 — Proprietary licensing review, 2026-12-05
 
+## RETURN-02 exact-version follow-up / 2026-12-30
+
+The current AGPL adoption remains unchanged. RETURN-02 verified official SRI
+tarballs/notices for 15 changed npm versions (Next/ESLint 16.5.3 and compatible
+minimatch closure), retaining historical license files. It also verified exact
+Django 5.2.20/sqlparse 0.6.1 sdist and universal-wheel notices to correct stale
+references, without changing Python pins/hashes. Full scope, results and continuing
+native/source-delivery gates: [RETURN-02 v1](RETURN-02-VERIFICATION-v1.md).
+
+Русский: обновлены точные notices/inventory; лицензия DevChat и Python lock не
+менялись. Source/binary clearance и deployment не заявляются.
+
 ## Scope and finding
 
 Base: PR #2 HEAD `2a4630763586ab4e8b5e5038528ab02e88af1b0c`; work only in the permanent integration worktree. Original dirty checkout remains read-only. LICENSE introduces **DevChat Proprietary Software License v1.0**, Copyright(c)2026 count-rzy, All Rights Reserved, for original materials only to the extent count-rzy owns/controls the rights. It is custom proprietary licensing, not an OSI-approved license.
