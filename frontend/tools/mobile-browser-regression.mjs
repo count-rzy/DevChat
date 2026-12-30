@@ -84,7 +84,8 @@ async function postMessage(context,text) {
 try {
 for(const [engine,type] of Object.entries(engines)) {
   if(process.env.MOB_ENGINES&&!process.env.MOB_ENGINES.split(",").includes(engine)) continue;
-  const browser=await type.launch({headless:true,...(engine==="chromium"&&process.env.MOB_CHROMIUM_EXECUTABLE?{executablePath:process.env.MOB_CHROMIUM_EXECUTABLE}:{})});
+  const executablePath = process.env[`MOB_${engine.toUpperCase()}_EXECUTABLE`];
+  const browser=await type.launch({headless:true,...(executablePath?{executablePath}:{})});
   try {
     result.versions[engine]=browser.version();
     const auth=await configuredContext(browser);

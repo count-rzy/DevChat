@@ -1,5 +1,14 @@
 # DevChat
 
+> **RETURN-03:** targeted messaging recovery fixes and synthetic browser checks:
+> [reliability report](docs/qa/RETURN-03-RELIABILITY.md),
+> [browser matrix / Android checklist](docs/qa/RETURN-03-DEVICE-MATRIX.md).
+> Physical Android QA remains NOT RUN; Pillow and production gates remain open.
+>
+> **RU:** Узкие исправления recovery, [проверки](docs/qa/RETURN-03-RELIABILITY.md)
+> и [матрица / Android checklist](docs/qa/RETURN-03-DEVICE-MATRIX.md).
+> Физическая Android-приёмка не выполнялась; production — NO-GO.
+
 > **RETURN-02 / 2026-12-30:** Next/eslint-config-next 16.5.3 and compatible
 > minimatch security updates are verified in the isolated feature branch.
 > Pillow remains unresolved; production is **NO-GO**. See the

@@ -143,7 +143,9 @@ def deployment_settings(env):
         cache_options = {"socket_connect_timeout": 3, "socket_timeout": 3}
         if cache_url.startswith("rediss:"):
             cache_options.update(ssl_cert_reqs="required", ssl_check_hostname=True)
-        channel_host = {"address": channel_url, "socket_connect_timeout": 3, "socket_timeout": 3}
+        # Channels blocks in BZPOPMIN for up to 5s even on a healthy idle connection.
+        # Keep connection/cache bounds short, but let the blocking read finish.
+        channel_host = {"address": channel_url, "socket_connect_timeout": 3, "socket_timeout": 10}
         if channel_url.startswith("rediss:"):
             channel_host.update(ssl_cert_reqs="required", ssl_check_hostname=True)
         if env.get("REDIS_SSL_CA_CERTS"):

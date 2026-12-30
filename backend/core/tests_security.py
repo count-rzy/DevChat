@@ -32,6 +32,17 @@ class DeploymentSettingsTests(SimpleTestCase):
         self.assertEqual(settings["CACHES"]["default"]["OPTIONS"]["ssl_cert_reqs"], "required")
         self.assertTrue(settings["CHANNEL_LAYERS"]["default"]["CONFIG"]["hosts"][0]["ssl_check_hostname"])
 
+    def test_channel_read_timeout_exceeds_blocking_receive_without_weakening_cache_limits(self):
+        from channels_redis.core import RedisChannelLayer
+
+        settings = deployment_settings(production_env())
+        host = settings["CHANNEL_LAYERS"]["default"]["CONFIG"]["hosts"][0]
+        self.assertGreater(host["socket_timeout"], RedisChannelLayer.brpop_timeout)
+        self.assertEqual(host["socket_connect_timeout"], 3)
+        self.assertEqual(settings["CACHES"]["default"]["OPTIONS"]["socket_timeout"], 3)
+        self.assertTrue(host["ssl_check_hostname"])
+        self.assertEqual(host["ssl_cert_reqs"], "required")
+
     def test_invalid_production_inputs(self):
         cases = [
             ("DJANGO_DEBUG","true"), ("DJANGO_HSTS_SECONDS","0"),
