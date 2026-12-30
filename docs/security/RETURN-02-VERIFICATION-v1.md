@@ -203,12 +203,12 @@ React/Glisse version, user data or unrelated worktree content changed.
 
 Final local verification: preservation receipts for all 11 other worktrees match;
 scope/strict UTF-8/private-key-token pattern scans and local Markdown links pass
-for the 32 publish files; inventory and staged notice blob hashes pass.
+for the 32 implementation publish files; inventory and staged notice blob hashes pass.
 First-party whitespace checks pass. Full staged diff-check reports only the
 unmodified upstream notice formatting described above; no check was disabled
 and no third-party notice was silently rewritten to obtain a green result.
 Windows checkout CRLF is accounted for when validating existing Git text notices.
-Dedicated service shutdown is recorded in the publication receipt.
+Dedicated service shutdown is recorded in the [publication receipt](RETURN-02-CI-RECEIPT.md).
 
 ## Publication and remaining gates
 
@@ -216,10 +216,12 @@ Publication is explicitly authorized by RETURN-02, overriding the standing
 no-publication default for this isolated feature branch only. Keep the PR Draft.
 No merge into dev/main, release, deployment or #13 enablement is authorized.
 
-The exact published SHA, Draft PR URL and remote run/job outcomes are recorded
-in the publication receipt and PR evidence table after publication. At this
-local-report stage, new remote CI is **NOT RUN**; no future SHA is called green.
-Expected advisory result remains failure for Pillow, not permission to suppress it.
+Implementation **9cec067c9c742cc5d80eef8bd0de30fb38f6d4cf** is published in
+[Draft PR #17](https://github.com/count-rzy/DevChat/pull/17). Remote CI completed:
+five jobs PASS, advisory job FAIL for Pillow only. Exact workflow/job links,
+source distinction and subsequent documentation-only HEAD handling are in the
+[CI receipt](RETURN-02-CI-RECEIPT.md) and PR evidence table. No future SHA is
+called green. The advisory failure is not permission to suppress it.
 
 Next owner decision: review dependency/CI changes and the remaining Pillow blocker.
 E2EE readiness F02/F04, recovery, source/device/independent-review gates from

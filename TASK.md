@@ -5,7 +5,7 @@
 - [x] Review official advisories; npm audit clean, OSV/PyPI still fails for unpatched Pillow, without suppression.
 - [x] Verify 80 backend tests with isolated PG/Redis, 15 frontend tests, lint/build/tree/lock/vendor checks and Chromium real HTTP/WS core regression.
 - [x] Add complete backend discovery, separately scoped experimental delivery workflow and six vendor-guard regressions; refresh exact-version notices/inventory.
-- [ ] Final exact-SHA Draft PR and CI receipt; see [versioned verification report](docs/security/RETURN-02-VERIFICATION-v1.md).
+- [x] Publish implementation 9cec067 in [Draft PR #17](https://github.com/count-rzy/DevChat/pull/17); exact-SHA CI: five jobs PASS, advisories FAIL for Pillow only. [CI receipt](docs/security/RETURN-02-CI-RECEIPT.md), [versioned report](docs/security/RETURN-02-VERIFICATION-v1.md).
 - [ ] Upstream Pillow fix and release/production gates; no hidden exception or E2EE acceptance.
 
 Русский: проверяемый security-пакет для Draft PR; Pillow остаётся открытым.
