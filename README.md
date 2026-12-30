@@ -1,5 +1,17 @@
 # DevChat
 
+### E2EE-05R / Functional recovery review
+
+The experimental client reports local storage/unlock failures without replacing
+identity or discarding state. Recovery checks and unresolved gates are recorded in
+[recovery behavior](docs/security/e2ee/E2EE-05R-RECOVERY.md) and the
+[test matrix](docs/security/e2ee/E2EE-05R-TEST-MATRIX.md).
+E2EE stays off for ordinary users; dependency findings and independent review remain open.
+
+Русский: уточнены ошибки локального хранилища и разблокировки, добавлены проверки
+восстановления. Автоматическая замена identity отсутствует. E2EE остаётся
+экспериментальным; найденные advisory не подавляются. Production NO-GO.
+
 ### E2EE-04AB-FIX / 2026-12-13
 
 [Правила восстановления и ограничения](docs/security/e2ee/e2ee-04b-api.md).

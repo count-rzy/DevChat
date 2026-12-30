@@ -76,7 +76,10 @@ def start():
             encoded = json.dumps([row.payload for row in rows]).encode()
             frames = [base64.b64decode(row.payload["ciphertext"]) for row in messages]
             clear = any(value.encode() in blob for blob in [encoded, *frames] for value in cmd)
-            print(json.dumps(dict(plaintext=clear, messages=len(messages), events=len(rows),
+            print(json.dumps(dict(plaintext=clear, messages=len(messages),
+                                  events=sum(row.state == "published" for row in rows),
+                                  aborted=sum(row.state == "aborted" for row in rows),
+                                  prepared=sum(row.state == "prepared" for row in rows),
                                   only_ciphertext=all(set(row.payload) == {"ciphertext"} for row in messages),
                                   legacy=Message.objects.count(), groups=Group.objects.count(),
                                   claims=Claim.objects.count(), devices=Device.objects.count(),
