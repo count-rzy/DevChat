@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-05",
-  "base_sha": "d7b343f97d597cc9037d113929ff4e8e259a5d19",
-  "scope": "npm/Python lock versions; no clearance for future packaged native redistribution",
+  "date": "2026-12-30",
+  "base_sha": "6da002c19ed9d176b02a2a21b271305972a4cd6b",
+  "scope": "RETURN-02 npm security delta; exact tarball SRI and notice texts verified; unchanged Python lock; native distribution/source obligations remain open",
   "components": [
     {
       "ecosystem": "PyPI",
@@ -664,149 +664,154 @@
       "source": "https://pypi.org/pypi/django/5.2.20/json",
       "archives": [
         {
-          "filename": "django-5.2.20-py3-none-any.whl",
           "url": "https://files.pythonhosted.org/packages/57/23/f91e3911198229e639be6984c690dba7aef21c05f72390ebc5d517c01f8b/django-5.2.20-py3-none-any.whl",
+          "filename": "django-5.2.20-py3-none-any.whl",
           "sha256": "3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/f3/8d/6acf296dc3bbc421d0f6b763aea6921083ae531e1c9a2b6840c1c8f3ce21/django-5.2.20.tar.gz",
+          "filename": "django-5.2.20.tar.gz",
+          "sha256": "37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57"
         }
       ],
       "notices": [
         {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/AUTHORS",
-          "file": "third_party/licenses/cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629.txt",
-          "sha256": "cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/LICENSE",
-          "file": "third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt",
-          "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/LICENSE.python",
-          "file": "third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt",
-          "sha256": "765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md",
-          "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
-          "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/img/LICENSE",
-          "file": "third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt",
-          "sha256": "d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt",
-          "file": "third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt",
-          "sha256": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md",
-          "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
-          "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt",
-          "file": "third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt",
-          "sha256": "73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/gis/gdal/LICENSE",
-          "file": "third_party/licenses/03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee.txt",
-          "sha256": "03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/contrib/gis/geos/LICENSE",
-          "file": "third_party/licenses/effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182.txt",
-          "sha256": "effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/django/dispatch/license.txt",
-          "file": "third_party/licenses/9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4.txt",
-          "sha256": "9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4"
-        },
-        {
-          "archive": "django-5.2.18.tar.gz",
-          "path": "django-5.2.18/docs/_theme/djangodocs/static/fontawesome/LICENSE.txt",
-          "file": "third_party/licenses/36da482ce181814f21b7063ae8b19c9be725fa5758a7f0a29157ff86eaf5ec84.txt",
-          "sha256": "36da482ce181814f21b7063ae8b19c9be725fa5758a7f0a29157ff86eaf5ec84"
-        },
-        {
-          "archive": "django-5.2.18-py3-none-any.whl",
+          "archive": "django-5.2.20-py3-none-any.whl",
           "path": "django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md",
           "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
           "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
+          "archive": "django-5.2.20-py3-none-any.whl",
           "path": "django/contrib/admin/static/admin/img/LICENSE",
           "file": "third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt",
           "sha256": "d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
+          "archive": "django-5.2.20-py3-none-any.whl",
           "path": "django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt",
           "file": "third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt",
           "sha256": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
+          "archive": "django-5.2.20-py3-none-any.whl",
           "path": "django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md",
           "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
           "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
+          "archive": "django-5.2.20-py3-none-any.whl",
           "path": "django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt",
           "file": "third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt",
           "sha256": "73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
+          "archive": "django-5.2.20-py3-none-any.whl",
           "path": "django/contrib/gis/gdal/LICENSE",
-          "file": "third_party/licenses/03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee.txt",
-          "sha256": "03af8bf672c368e0cc5a87b9bae5da1254091ee54b44a191710f11b1771cf5ee"
+          "file": "third_party/licenses/570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.txt",
+          "sha256": "570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
+          "archive": "django-5.2.20-py3-none-any.whl",
           "path": "django/contrib/gis/geos/LICENSE",
-          "file": "third_party/licenses/effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182.txt",
-          "sha256": "effee3e1a9b4e92de4a000a5944cec019575ee2b0b5b4d24921260fb02fa3182"
+          "file": "third_party/licenses/08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.txt",
+          "sha256": "08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
+          "archive": "django-5.2.20-py3-none-any.whl",
           "path": "django/dispatch/license.txt",
-          "file": "third_party/licenses/9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4.txt",
-          "sha256": "9c173c7295873fd2e7e4c4d6b4b65c612b55a037fccbe7ade638ab46807ba7b4"
+          "file": "third_party/licenses/54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.txt",
+          "sha256": "54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django-5.2.18.dist-info/licenses/AUTHORS",
-          "file": "third_party/licenses/cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629.txt",
-          "sha256": "cd00119a418a78ef201aae1fbda4747658568a264bb145ebc1deb41521212629"
+          "archive": "django-5.2.20-py3-none-any.whl",
+          "path": "django-5.2.20.dist-info/licenses/AUTHORS",
+          "file": "third_party/licenses/32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.txt",
+          "sha256": "32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django-5.2.18.dist-info/licenses/LICENSE",
+          "archive": "django-5.2.20-py3-none-any.whl",
+          "path": "django-5.2.20.dist-info/licenses/LICENSE",
           "file": "third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt",
           "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
         },
         {
-          "archive": "django-5.2.18-py3-none-any.whl",
-          "path": "django-5.2.18.dist-info/licenses/LICENSE.python",
+          "archive": "django-5.2.20-py3-none-any.whl",
+          "path": "django-5.2.20.dist-info/licenses/LICENSE.python",
           "file": "third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt",
           "sha256": "765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/AUTHORS",
+          "file": "third_party/licenses/32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546.txt",
+          "sha256": "32769bcf330ea05f48578d28e005ee69b8d2ddb1bf76457fd579726d6f5d4546"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/LICENSE",
+          "file": "third_party/licenses/b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669.txt",
+          "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/LICENSE.python",
+          "file": "third_party/licenses/765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4.txt",
+          "sha256": "765e2b1e339fef8d3e9f12892e7e072a8be309996a0be43ffc5796398ec4e7d4"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/django/contrib/admin/static/admin/css/vendor/select2/LICENSE-SELECT2.md",
+          "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
+          "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/django/contrib/admin/static/admin/img/LICENSE",
+          "file": "third_party/licenses/d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004.txt",
+          "sha256": "d114faff3488c16c319b3235dc41f90239d3d63d9853733033d8f7535f5c0004"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/django/contrib/admin/static/admin/js/vendor/jquery/LICENSE.txt",
+          "file": "third_party/licenses/d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d.txt",
+          "sha256": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/django/contrib/admin/static/admin/js/vendor/select2/LICENSE.md",
+          "file": "third_party/licenses/4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39.txt",
+          "sha256": "4ee0cbc51370afde358652a0f977972053729ed578b6a42f5e2a037d114f0b39"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/django/contrib/admin/static/admin/js/vendor/xregexp/LICENSE.txt",
+          "file": "third_party/licenses/73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29.txt",
+          "sha256": "73af2949bff9296cb0f816c3be19a4da4e95adc94c1f924796e8bad3f03f2f29"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/django/contrib/gis/gdal/LICENSE",
+          "file": "third_party/licenses/570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb.txt",
+          "sha256": "570a045a8372b6cd6a00e30ebafe8e3e8dfc0a7fe3d4ef2cc5f16d419eb63aeb"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/django/contrib/gis/geos/LICENSE",
+          "file": "third_party/licenses/08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045.txt",
+          "sha256": "08bf24b7551238ae325295245425b1caeb9ad0f42f9e2d303c7b353502632045"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/django/dispatch/license.txt",
+          "file": "third_party/licenses/54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f.txt",
+          "sha256": "54004c4b606964ebc163af16d04607c16e428f8a78a026fecb53f70c09f4a94f"
+        },
+        {
+          "archive": "django-5.2.20.tar.gz",
+          "path": "django-5.2.20/docs/_theme/djangodocs/static/fontawesome/LICENSE.txt",
+          "file": "third_party/licenses/6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b.txt",
+          "sha256": "6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b"
         }
       ],
       "repository": {
@@ -1589,39 +1594,44 @@
       "source": "https://pypi.org/pypi/sqlparse/0.6.1/json",
       "archives": [
         {
-          "filename": "sqlparse-0.6.1-py3-none-any.whl",
           "url": "https://files.pythonhosted.org/packages/df/ff/2fee788e82e75be8f210c65c5d103bf44c880e3769c884652a4cd911b8ba/sqlparse-0.6.1-py3-none-any.whl",
+          "filename": "sqlparse-0.6.1-py3-none-any.whl",
           "sha256": "3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/7e/e0/361c764ea58cc1a75f7b4b424a74b08449db8bfa5e9199c7275999fdd1b9/sqlparse-0.6.1.tar.gz",
+          "filename": "sqlparse-0.6.1.tar.gz",
+          "sha256": "ca722573f848ff2d30e40ea30f53a104b7dea7635ea9285891263eb2c58fb6e7"
         }
       ],
       "notices": [
         {
-          "archive": "sqlparse-0.6.0.tar.gz",
-          "path": "sqlparse-0.6.0/docs/source/license.rst",
-          "file": "third_party/licenses/3eedcbb298ec873b65dc97b6116c997974d2b4d9f38ddf51b7ada37f5e15770c.txt",
-          "sha256": "3eedcbb298ec873b65dc97b6116c997974d2b4d9f38ddf51b7ada37f5e15770c"
-        },
-        {
-          "archive": "sqlparse-0.6.0.tar.gz",
-          "path": "sqlparse-0.6.0/AUTHORS",
+          "archive": "sqlparse-0.6.1-py3-none-any.whl",
+          "path": "sqlparse-0.6.1.dist-info/licenses/AUTHORS",
           "file": "third_party/licenses/fee330a5b516ad49a8453b0ea6813c89cb8ec4e0f34007946f6efabd0271e399.txt",
           "sha256": "fee330a5b516ad49a8453b0ea6813c89cb8ec4e0f34007946f6efabd0271e399"
         },
         {
-          "archive": "sqlparse-0.6.0.tar.gz",
-          "path": "sqlparse-0.6.0/LICENSE",
+          "archive": "sqlparse-0.6.1-py3-none-any.whl",
+          "path": "sqlparse-0.6.1.dist-info/licenses/LICENSE",
           "file": "third_party/licenses/c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310.txt",
           "sha256": "c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310"
         },
         {
-          "archive": "sqlparse-0.6.0-py3-none-any.whl",
-          "path": "sqlparse-0.6.0.dist-info/licenses/AUTHORS",
+          "archive": "sqlparse-0.6.1.tar.gz",
+          "path": "sqlparse-0.6.1/docs/source/license.rst",
+          "file": "third_party/licenses/051d547e8c41b896e26c7235a7843c0669df0249adac4f0efa9883f34e12e6ff.txt",
+          "sha256": "051d547e8c41b896e26c7235a7843c0669df0249adac4f0efa9883f34e12e6ff"
+        },
+        {
+          "archive": "sqlparse-0.6.1.tar.gz",
+          "path": "sqlparse-0.6.1/AUTHORS",
           "file": "third_party/licenses/fee330a5b516ad49a8453b0ea6813c89cb8ec4e0f34007946f6efabd0271e399.txt",
           "sha256": "fee330a5b516ad49a8453b0ea6813c89cb8ec4e0f34007946f6efabd0271e399"
         },
         {
-          "archive": "sqlparse-0.6.0-py3-none-any.whl",
-          "path": "sqlparse-0.6.0.dist-info/licenses/LICENSE",
+          "archive": "sqlparse-0.6.1.tar.gz",
+          "path": "sqlparse-0.6.1/LICENSE",
           "file": "third_party/licenses/c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310.txt",
           "sha256": "c1938235b80d39e93138eae89edc3af67e18ecbc40d266529fa57b2dce426310"
         }
@@ -4559,16 +4569,16 @@
     {
       "ecosystem": "npm",
       "name": "@isaacs/nonrecursive-glob-match",
-      "version": "1.1.0",
+      "version": "1.1.14",
       "license": "BlueOak-1.0.0",
       "lock_licenses": [
         "BlueOak-1.0.0"
       ],
       "dependency_kind": "development",
       "optional": false,
-      "source": "https://registry.npmjs.org/%40isaacs%2Fnonrecursive-glob-match/1.1.0",
-      "archive": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+      "source": "https://registry.npmjs.org/%40isaacs%2Fnonrecursive-glob-match/1.1.14",
+      "archive": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
       "notices": [
         {
           "path": "package/LICENSE.md",
@@ -4576,7 +4586,10 @@
           "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
         }
       ],
-      "repository": null,
+      "repository": {
+        "url": "git+https://github.com/isaacs/nonrecursive-glob-match.git",
+        "type": "git"
+      },
       "direct": false,
       "license_display": "BlueOak-1.0.0",
       "lock_paths": [
@@ -4787,7 +4800,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/env",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -4795,9 +4808,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": false,
-      "source": "https://registry.npmjs.org/%40next%2Fenv/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/env/-/env-16.5.0.tgz",
-      "integrity": "sha512-OjJ76ZNpTqioAHu8DI2MEx5J0hmHwaRHq/rN7KHb0HkjNiryFwvcQ+6hg3WrrFaIBrA7CyyeYm0Sbsy2FQw5uA==",
+      "source": "https://registry.npmjs.org/%40next%2Fenv/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/env/-/env-16.5.3.tgz",
+      "integrity": "sha512-nbG6LWUHzmaOmclRdHMWDlSUXqnCcYGlnDjSWCWt5YeuKNsRec3GQaBuG6mdK1lDYPnGTm6eurl7qbI4rwadwA==",
       "notices": [
         {
           "path": "package/license.md",
@@ -4819,7 +4832,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/eslint-plugin-next",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -4827,9 +4840,9 @@
       ],
       "dependency_kind": "development",
       "optional": false,
-      "source": "https://registry.npmjs.org/%40next%2Feslint-plugin-next/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/eslint-plugin-next/-/eslint-plugin-next-16.5.0.tgz",
-      "integrity": "sha512-WpkNiHa3W2b04siR9xO6cqeR93bn5KKxEL8Rilm2XY5Gd6+XPM9jewGhAbXknYlnehQ87nhbTDsbkcJcYXoCtw==",
+      "source": "https://registry.npmjs.org/%40next%2Feslint-plugin-next/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/eslint-plugin-next/-/eslint-plugin-next-16.5.3.tgz",
+      "integrity": "sha512-n4h3UnNTOGCuab2o9msLmXKU/mWU8dkUeNzsVdq0tgRBgY3vvhR1W01vE3TfUkqvZdDnLQPd9WW4WjVgGRiqpw==",
       "notices": [
         {
           "path": "package/license.md",
@@ -5277,7 +5290,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/swc-darwin-arm64",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -5285,9 +5298,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": true,
-      "source": "https://registry.npmjs.org/%40next%2Fswc-darwin-arm64/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.5.0.tgz",
-      "integrity": "sha512-Bi33Vc53rj+ufWkp6cNQJZF0ipyBgSytN1+Be7DMO0z1XQndl51W8t2gVbxAMQCebpaVLbDvUKDSRIkJ+mT96Q==",
+      "source": "https://registry.npmjs.org/%40next%2Fswc-darwin-arm64/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.5.3.tgz",
+      "integrity": "sha512-xo53+fVGnnL/jeFeLj0UvT9b1DV7g7MMok5prtyeyfZTITRXwEJCTZbD1i1GMB/imHrhgdRHoPyo7fZKxmIb4w==",
       "notices": [
         {
           "path": "package/license.md",
@@ -5309,7 +5322,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/swc-darwin-x64",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -5317,9 +5330,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": true,
-      "source": "https://registry.npmjs.org/%40next%2Fswc-darwin-x64/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.5.0.tgz",
-      "integrity": "sha512-FRX4oVXdMblWYQNhJF3/tSd4yDtDIcJs4Kogt50kFoSbz/DnU9QGOAw4Imtv25SPs9o33rP7xcFwRG2o9LlnzQ==",
+      "source": "https://registry.npmjs.org/%40next%2Fswc-darwin-x64/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.5.3.tgz",
+      "integrity": "sha512-UvvF2wy1pJ/wWflVN5JyfGv2LZjJis9DkubPA3sEtEs6VQ6iYYycmCo4E90BluPY18QVm6cBgRShrpMAKpzzkA==",
       "notices": [
         {
           "path": "package/license.md",
@@ -5341,7 +5354,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/swc-linux-arm64-gnu",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -5349,9 +5362,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": true,
-      "source": "https://registry.npmjs.org/%40next%2Fswc-linux-arm64-gnu/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.5.0.tgz",
-      "integrity": "sha512-brm9ei8qi+z3LyWsdZOSjOLxdhq0ohUYL1aDG7ERwawJECCPeejMzVGEVrG6L40A5JHpkARq4gl/PBUzaRizmw==",
+      "source": "https://registry.npmjs.org/%40next%2Fswc-linux-arm64-gnu/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.5.3.tgz",
+      "integrity": "sha512-WkT2WuWhFtTstXYxzg+v3tHkZb/+9ju4+ymnkUfcVGEFq7/gMFHTkgytLeirT8H9F3sHPvruCqIvrjfDoK2zTg==",
       "notices": [
         {
           "path": "package/license.md",
@@ -5373,7 +5386,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/swc-linux-arm64-musl",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -5381,9 +5394,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": true,
-      "source": "https://registry.npmjs.org/%40next%2Fswc-linux-arm64-musl/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.5.0.tgz",
-      "integrity": "sha512-FflgsUED69t0wt5+Iu0nnQXEvRYum9A8KvJgZCelvILYMke4W/XkZ/uVBcGvLw29kan/n0jCEhCQ7qsUBovXLg==",
+      "source": "https://registry.npmjs.org/%40next%2Fswc-linux-arm64-musl/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.5.3.tgz",
+      "integrity": "sha512-SE6N1V+VNpyubI5A0ubBsFs2KLqyUoGLWdR79Wbm5K1xyzOO/37LbYREyQ+8DZtkZajTqDd0trj/9WMV7NNb7g==",
       "notices": [
         {
           "path": "package/license.md",
@@ -5405,7 +5418,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/swc-linux-x64-gnu",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -5413,9 +5426,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": true,
-      "source": "https://registry.npmjs.org/%40next%2Fswc-linux-x64-gnu/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.5.0.tgz",
-      "integrity": "sha512-v7d+ytOVCwFs4cFUwkpl0naczJw1WeML23JUUPf5Db7Q0bqGAAh5bmdQJTDyYmCUMkH3x8YY9wVkJCQR35Wmww==",
+      "source": "https://registry.npmjs.org/%40next%2Fswc-linux-x64-gnu/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.5.3.tgz",
+      "integrity": "sha512-a4NaZ57dpkNJdm82l+tzHht5LzPuM5zlHQ1dQfBAP2WMNSREJc9DGI34QHCHuKb6i5CrrvtG0nyaeTTdZoMLMA==",
       "notices": [
         {
           "path": "package/license.md",
@@ -5437,7 +5450,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/swc-linux-x64-musl",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -5445,9 +5458,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": true,
-      "source": "https://registry.npmjs.org/%40next%2Fswc-linux-x64-musl/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.5.0.tgz",
-      "integrity": "sha512-WPirUqmwM9WcBn7J1hVNrr4/Gfm0XOw1Lgbir2xGYOPEJXSOgIGMdDCIfoQr90VL65SwIZcx3ms+IqJO4xf5Gg==",
+      "source": "https://registry.npmjs.org/%40next%2Fswc-linux-x64-musl/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.5.3.tgz",
+      "integrity": "sha512-fTRp3ylpYTflgPS0mK5JI0zQVpux2wO8plcuXA/NUb1QsvfGejG4uQREWtiGLwYePQy12UL/QbtUEUXPEbCC1Q==",
       "notices": [
         {
           "path": "package/license.md",
@@ -5469,7 +5482,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/swc-win32-arm64-msvc",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -5477,9 +5490,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": true,
-      "source": "https://registry.npmjs.org/%40next%2Fswc-win32-arm64-msvc/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.5.0.tgz",
-      "integrity": "sha512-xVIZ30JBomw8NbR4EYAAUNtgA62AAvrYA1R4f280tcC/tXspirpg2v/Gj8Q9NPnC5vARwJsC2uGjqTNds2Q8cw==",
+      "source": "https://registry.npmjs.org/%40next%2Fswc-win32-arm64-msvc/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.5.3.tgz",
+      "integrity": "sha512-zcyCKbHd5ICLWYVSxZlbexmkMsnMk0p+1n7/ZU2YiVOQ1A/hYBuxcJJxNBzb+DyTn09hxSpFiO7psgbBT0dxNg==",
       "notices": [
         {
           "path": "package/license.md",
@@ -5501,7 +5514,7 @@
     {
       "ecosystem": "npm",
       "name": "@next/swc-win32-x64-msvc",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -5509,9 +5522,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": true,
-      "source": "https://registry.npmjs.org/%40next%2Fswc-win32-x64-msvc/16.5.0",
-      "archive": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.5.0.tgz",
-      "integrity": "sha512-oYw8PhjiF/vs0EMowkzmCvkZ906dNI3rnTLt2NipsDVJLBtytyvexUQMHc0koRaSNcteSlMuaiRXhU8y6TZvBw==",
+      "source": "https://registry.npmjs.org/%40next%2Fswc-win32-x64-msvc/16.5.3",
+      "archive": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.5.3.tgz",
+      "integrity": "sha512-TwnpMTU8jLdN/bPCQpCebVV/8piHpVtp8hbKWoowMWNJnclFgWAgO9kfdqiFTes8E7CofNZSgOL6rgHh8NodUA==",
       "notices": [
         {
           "path": "package/license.md",
@@ -7780,16 +7793,16 @@
     {
       "ecosystem": "npm",
       "name": "brace-expansion",
-      "version": "5.1.2",
+      "version": "5.1.6",
       "license": "MIT",
       "lock_licenses": [
         "MIT"
       ],
       "dependency_kind": "development",
       "optional": false,
-      "source": "https://registry.npmjs.org/brace-expansion/5.1.2",
-      "archive": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.2.tgz",
-      "integrity": "sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==",
+      "source": "https://registry.npmjs.org/brace-expansion/5.1.6",
+      "archive": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
+      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
       "notices": [
         {
           "path": "package/LICENSE",
@@ -9063,7 +9076,7 @@
     {
       "ecosystem": "npm",
       "name": "eslint-config-next",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -9071,9 +9084,9 @@
       ],
       "dependency_kind": "development",
       "optional": false,
-      "source": "https://registry.npmjs.org/eslint-config-next/16.5.0",
-      "archive": "https://registry.npmjs.org/eslint-config-next/-/eslint-config-next-16.5.0.tgz",
-      "integrity": "sha512-pbRlBDIGWDWhvE2FoWTHB/HfcHpFH9Jku5+JA7YWQyXlQ0dWoNt72tMx4gTgbN9s4fwY8qmxjLtRg+Jph6+Jvw==",
+      "source": "https://registry.npmjs.org/eslint-config-next/16.5.3",
+      "archive": "https://registry.npmjs.org/eslint-config-next/-/eslint-config-next-16.5.3.tgz",
+      "integrity": "sha512-MItL1xNBNFF9dakKh/m9JVb6vq767G7nN3YgpWSZ2zohvj6ihlXSrz94r0GUMBGuohEgyM1MxxUgDLNHM96ySA==",
       "notices": [
         {
           "path": "package/license.md",
@@ -12523,16 +12536,16 @@
     {
       "ecosystem": "npm",
       "name": "minimatch",
-      "version": "11.0.10",
+      "version": "11.0.31",
       "license": "BlueOak-1.0.0",
       "lock_licenses": [
         "BlueOak-1.0.0"
       ],
       "dependency_kind": "development",
       "optional": false,
-      "source": "https://registry.npmjs.org/minimatch/11.0.10",
-      "archive": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+      "source": "https://registry.npmjs.org/minimatch/11.0.31",
+      "archive": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
+      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
       "notices": [
         {
           "path": "package/LICENSE.md",
@@ -12549,7 +12562,11 @@
       "lock_paths": [
         "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
       ],
-      "declared_author": "Isaac Z. Schlueter"
+      "declared_author": {
+        "url": "http://blog.izs.me",
+        "name": "Isaac Z. Schlueter",
+        "email": "i@izs.me"
+      }
     },
     {
       "ecosystem": "npm",
@@ -12752,7 +12769,7 @@
     {
       "ecosystem": "npm",
       "name": "next",
-      "version": "16.5.0",
+      "version": "16.5.3",
       "license": "MIT",
       "license_display": "MIT",
       "lock_licenses": [
@@ -12760,9 +12777,9 @@
       ],
       "dependency_kind": "runtime",
       "optional": false,
-      "source": "https://registry.npmjs.org/next/16.5.0",
-      "archive": "https://registry.npmjs.org/next/-/next-16.5.0.tgz",
-      "integrity": "sha512-L3GsRCRxyxzQS7TSkr/rHY65hUg7v/GdHEhyHuXJ0SSFkCTbL492gk2OUUVZc6+2hIUIdn6WTaFuTH+LogRFNw==",
+      "source": "https://registry.npmjs.org/next/16.5.3",
+      "archive": "https://registry.npmjs.org/next/-/next-16.5.3.tgz",
+      "integrity": "sha512-B70cRnJcU6bYtTNOp3dA2kQypTQ1hLvqUvKqK/nsuRDXOj6dMpsC3KLk2AFCE3ZAM22/9ZRRbnOkuonQN4k1tA==",
       "notices": [
         {
           "path": "package/dist/compiled/@babel/runtime/LICENSE",
@@ -12771,8 +12788,8 @@
         },
         {
           "path": "package/dist/compiled/@hapi/accept/LICENSE",
-          "file": "third_party/licenses/1ec1b2be10575c4edcd1130bfbc9a410d7a77b4b9756f2471f7f54f8d507f9d6.txt",
-          "sha256": "1ec1b2be10575c4edcd1130bfbc9a410d7a77b4b9756f2471f7f54f8d507f9d6"
+          "file": "third_party/licenses/ff96bbd6a7408c166f16dbed7f2c87a8061e5a21289ec8f2d3069f8d3b15fc0a.txt",
+          "sha256": "ff96bbd6a7408c166f16dbed7f2c87a8061e5a21289ec8f2d3069f8d3b15fc0a"
         },
         {
           "path": "package/dist/compiled/@mswjs/interceptors/ClientRequest/LICENSE",
@@ -12801,8 +12818,8 @@
         },
         {
           "path": "package/dist/compiled/@vercel/nft/LICENSE",
-          "file": "third_party/licenses/795bc7e48204c9c50d6c3f03484bb9ce6472164ba86ee6342d4c88e4591970ce.txt",
-          "sha256": "795bc7e48204c9c50d6c3f03484bb9ce6472164ba86ee6342d4c88e4591970ce"
+          "file": "third_party/licenses/0b31f3a6ab66b272b7de451df39835f310a309a06b1a8aafb3a2fdab20adc166.txt",
+          "sha256": "0b31f3a6ab66b272b7de451df39835f310a309a06b1a8aafb3a2fdab20adc166"
         },
         {
           "path": "package/dist/compiled/@vercel/og/LICENSE",
@@ -12866,8 +12883,8 @@
         },
         {
           "path": "package/dist/compiled/busboy/LICENSE",
-          "file": "third_party/licenses/9f75981e6039d13bf2e591c59e9c89a2641ca605fde59ba78974b11553f6c148.txt",
-          "sha256": "9f75981e6039d13bf2e591c59e9c89a2641ca605fde59ba78974b11553f6c148"
+          "file": "third_party/licenses/d06b5d27bbbbe22c36b1fd88406b1208876e2d37d795f5b8eaed951a459a3111.txt",
+          "sha256": "d06b5d27bbbbe22c36b1fd88406b1208876e2d37d795f5b8eaed951a459a3111"
         },
         {
           "path": "package/dist/compiled/bytes/LICENSE",
@@ -12916,8 +12933,8 @@
         },
         {
           "path": "package/dist/compiled/cookie/LICENSE",
-          "file": "third_party/licenses/fe9538ec27e7fb9bfbcc05c97bc5087a2a25a7caf4ad7e6bc99fbcbf1a37e6ce.txt",
-          "sha256": "fe9538ec27e7fb9bfbcc05c97bc5087a2a25a7caf4ad7e6bc99fbcbf1a37e6ce"
+          "file": "third_party/licenses/c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858.txt",
+          "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858"
         },
         {
           "path": "package/dist/compiled/cross-spawn/LICENSE",
@@ -12926,13 +12943,13 @@
         },
         {
           "path": "package/dist/compiled/crypto-browserify/LICENSE",
-          "file": "third_party/licenses/85ffe14f4e9faba3d71dd8344d41e823624545598d6d6b987aa01dc32e231686.txt",
-          "sha256": "85ffe14f4e9faba3d71dd8344d41e823624545598d6d6b987aa01dc32e231686"
+          "file": "third_party/licenses/6134c69bc22c8289252e70de3af20bd67071233459055be74d83acfcc4865e7e.txt",
+          "sha256": "6134c69bc22c8289252e70de3af20bd67071233459055be74d83acfcc4865e7e"
         },
         {
           "path": "package/dist/compiled/debug/LICENSE",
-          "file": "third_party/licenses/60d39459b26bab58e93f7f859e9709b5cfc50e7542293a0b94af5fd63fb58bdf.txt",
-          "sha256": "60d39459b26bab58e93f7f859e9709b5cfc50e7542293a0b94af5fd63fb58bdf"
+          "file": "third_party/licenses/98c970de440dcfc77471610aec2377c9d9b0db2b3be6d1add524a586e1d7f422.txt",
+          "sha256": "98c970de440dcfc77471610aec2377c9d9b0db2b3be6d1add524a586e1d7f422"
         },
         {
           "path": "package/dist/compiled/devalue/LICENSE",
@@ -13081,8 +13098,8 @@
         },
         {
           "path": "package/dist/compiled/node-html-parser/LICENSE",
-          "file": "third_party/licenses/0ead0447803ff6309295e79c4068d21917d476e856e7e368c44885d9d3af17dd.txt",
-          "sha256": "0ead0447803ff6309295e79c4068d21917d476e856e7e368c44885d9d3af17dd"
+          "file": "third_party/licenses/ea75e9321945b7f0bc4644da1e404ad76ce55e9bc05cae3b2f5f2d973aede83b.txt",
+          "sha256": "ea75e9321945b7f0bc4644da1e404ad76ce55e9bc05cae3b2f5f2d973aede83b"
         },
         {
           "path": "package/dist/compiled/ora/LICENSE",
@@ -13141,8 +13158,8 @@
         },
         {
           "path": "package/dist/compiled/postcss-modules-values/LICENSE",
-          "file": "third_party/licenses/7774c8c4a3f750b294b416818062201a404fc2d6c8756d8b89a1688e24b5d5a7.txt",
-          "sha256": "7774c8c4a3f750b294b416818062201a404fc2d6c8756d8b89a1688e24b5d5a7"
+          "file": "third_party/licenses/655287aefbf8e292057318c385d77767b1dd9819c87709fd26730b7090efe4d9.txt",
+          "sha256": "655287aefbf8e292057318c385d77767b1dd9819c87709fd26730b7090efe4d9"
         },
         {
           "path": "package/dist/compiled/postcss-preset-env/LICENSE",
@@ -13241,8 +13258,8 @@
         },
         {
           "path": "package/dist/compiled/sass-loader/LICENSE",
-          "file": "third_party/licenses/9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e.txt",
-          "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
+          "file": "third_party/licenses/2af12ca8b612a22e6659ae68e0e59ee7ac792718c45524a989b512c49c5f5879.txt",
+          "sha256": "2af12ca8b612a22e6659ae68e0e59ee7ac792718c45524a989b512c49c5f5879"
         },
         {
           "path": "package/dist/compiled/scheduler-experimental/LICENSE",
@@ -13281,8 +13298,8 @@
         },
         {
           "path": "package/dist/compiled/shell-quote/LICENSE",
-          "file": "third_party/licenses/70c16160f829d86ee9d71bd01b7362842f2c098b95e01521ec6b28d4397deccf.txt",
-          "sha256": "70c16160f829d86ee9d71bd01b7362842f2c098b95e01521ec6b28d4397deccf"
+          "file": "third_party/licenses/8bb16db1b047019e4395965f2cf3611b06c34bf86dc2d0210b3c3f91b53c21fe.txt",
+          "sha256": "8bb16db1b047019e4395965f2cf3611b06c34bf86dc2d0210b3c3f91b53c21fe"
         },
         {
           "path": "package/dist/compiled/source-map/LICENSE",
@@ -13306,13 +13323,13 @@
         },
         {
           "path": "package/dist/compiled/stream-http/LICENSE",
-          "file": "third_party/licenses/1817e94a991d5d6d219e5ee61b3b4d560b73567feed78d546f31769572d73887.txt",
-          "sha256": "1817e94a991d5d6d219e5ee61b3b4d560b73567feed78d546f31769572d73887"
+          "file": "third_party/licenses/a0e6357a5e8ea65827addeb383e0948a1874d2f46bc7feaf6349b7a376ed6e98.txt",
+          "sha256": "a0e6357a5e8ea65827addeb383e0948a1874d2f46bc7feaf6349b7a376ed6e98"
         },
         {
           "path": "package/dist/compiled/string_decoder/LICENSE",
-          "file": "third_party/licenses/ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54.txt",
-          "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54"
+          "file": "third_party/licenses/11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b.txt",
+          "sha256": "11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b"
         },
         {
           "path": "package/dist/compiled/strip-ansi/LICENSE",
@@ -13396,8 +13413,8 @@
         },
         {
           "path": "package/dist/compiled/write-file-atomic/LICENSE",
-          "file": "third_party/licenses/ff75aaa5aaf56005eeea7723b287f9df3dd45b33b310a7eb347d3ab28ea26593.txt",
-          "sha256": "ff75aaa5aaf56005eeea7723b287f9df3dd45b33b310a7eb347d3ab28ea26593"
+          "file": "third_party/licenses/ea7f376fe7a1fc28572b83ac8f806d92effb31852b9981bc9ba9d5266caa6b28.txt",
+          "sha256": "ea7f376fe7a1fc28572b83ac8f806d92effb31852b9981bc9ba9d5266caa6b28"
         },
         {
           "path": "package/dist/compiled/ws/LICENSE",
