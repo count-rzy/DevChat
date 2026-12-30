@@ -1,3 +1,16 @@
+## RETURN-03 — Reliability / Надёжность
+
+- [x] Continue the preserved feature/return-03-reliability worktree from verified dev234ab2f; retain all dirty files and private artifacts.
+- [x] Correct confirmed Redis idle timeout, stale/tombstone merges, latest preview, transient history-cache loss, pending edit-context clearing and hidden/ambiguous send feedback.
+- [x] Resume full backend81/81 with isolated PostgreSQL/Redis; frontend20/20, lint/build, schema/lock/deploy checks; retain completed Chromium28/28 and Firefox28/28 matrix evidence.
+- [x] Complete focused Chromium13/13 and Firefox13/13 final per-scenario results, retaining initial harness failures and targeted-repeat provenance.
+- [x] Publish implementation e667c06 in [Draft PR #18](https://github.com/count-rzy/DevChat/pull/18); exact-SHA CI: four PASS, Pillow advisory FAIL, experimental job SKIPPED. [Receipt](docs/qa/RETURN-03-RELIABILITY.md#exact-implementation-ci-receipt); no merge.
+- [ ] Physical Android Chrome/Firefox acceptance; remains NOT RUN. Pillow/production gates remain open, without suppression.
+
+Reports: [reliability](docs/qa/RETURN-03-RELIABILITY.md), [device matrix](docs/qa/RETURN-03-DEVICE-MATRIX.md).
+Русский: работа продолжена без пересоздания; данные и остальные worktrees сохранены.
+Commit/push/Draft PR разрешены только для этой ветки; merge/deployment/release запрещены.
+
 ## RETURN-02 — Dependency security / Зависимости (2026-12-30)
 
 - [x] Confirm unchanged origin/dev and isolate feature/return-02-security; preserve other worktrees.

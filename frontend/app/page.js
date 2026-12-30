@@ -31,7 +31,7 @@ import {
   updateMyProfile,
 } from "./lib/chat";
 import { getMessageReadStatus } from "./lib/message-status.mjs";
-import { mergeMessage } from "./lib/messages.mjs";
+import { mergeMessage, messagePreview } from "./lib/messages.mjs";
 import { getCurrentUser } from "./lib/auth";
 import { conversationIdFromSearch, conversationUrl, nearHistoryBottom, reconnectDelay } from "./lib/mobile-chat.mjs";
 import { useChatViewport } from "./lib/use-chat-viewport";
@@ -217,12 +217,16 @@ export default function Home() {
   const currentConversationRef = useRef(null);
   const navigationInitializedRef = useRef(false);
   const latestMessagesRef = useRef([]);
+  const composerStateRef = useRef(null);
   const longPressOriginRef = useRef(null);
   const longPressCanceledRef = useRef(false);
   const touchPressActiveRef = useRef(false);
   const [historyAtBottom, setHistoryAtBottom] = useState(true);
 
   useEffect(() => { latestMessagesRef.current = messages; }, [messages]);
+  useLayoutEffect(() => {
+    composerStateRef.current = { draft, replyTarget, editingMessageId };
+  }, [draft, replyTarget, editingMessageId]);
 
   useEffect(() => {
     const previous = window.history.scrollRestoration;
@@ -409,13 +413,19 @@ export default function Home() {
         setMessages((previous) => page.messages.reduce(mergeMessage, previous));
         setNextBefore(cached ? cached.nextBefore : page.next_before);
         setLoadedConversationId(activeConversationId);
+        setError((previous) => previous === t.loadFailed ? "" : previous);
         const newest = page.messages.at(-1);
         if (newest) markReadThrough(activeConversationId, newest.id);
       })
       .catch((requestError) => {
         if (!active) return;
         if (!handleUnauthorized(requestError)) setError(t.loadFailed);
-        setMessages([]);
+        // Keep cached history on transient failure, never after an access denial.
+        if ([401, 403, 404].includes(requestError.status)) {
+          conversationCacheRef.current.delete(activeConversationId);
+          setMessages([]);
+          setNextBefore(null);
+        }
         setLoadedConversationId(activeConversationId);
       });
     return () => { active = false; };
@@ -457,6 +467,7 @@ export default function Home() {
         if (disposed) return;
         const liveUpdates = [...liveDuringSync.values()];
         setMessages((previous) => liveUpdates.reduce(mergeMessage, recovered.reduce(mergeMessage, previous)));
+        setError((previous) => previous === t.loadFailed ? "" : previous);
         if (!oldestKnownId) setNextBefore(page.next_before);
         const newestMessage = recovered.reduce((latest, item) => !latest || item.id > latest.id ? item : latest, null);
         if (newestMessage) await markReadThrough(activeConversationId, newestMessage.id);
@@ -488,13 +499,7 @@ export default function Home() {
           conversation.id === activeConversationId
             ? {
               ...conversation,
-              last_message: {
-                id: message.id,
-                content: message.content,
-                sender_id: message.sender.id,
-                created_at: message.created_at,
-                is_deleted: Boolean(message.deleted_at),
-              },
+              last_message: messagePreview(conversation.last_message, message),
               unread_count: (
                 message.sender.id !== user?.id
                 && document.visibilityState !== "visible"
@@ -784,6 +789,9 @@ export default function Home() {
       setError(t.messageTooLong);
       return;
     }
+    const sameComposer = (state) => state && state.draft === draft
+      && state.editingMessageId === editingMessageId
+      && (state.replyTarget?.id ?? null) === (replyTarget?.id ?? null);
 
     setSending(true);
     setError("");
@@ -802,22 +810,26 @@ export default function Home() {
       } else {
         const cached = conversationCacheRef.current.get(activeConversation.id);
         if (cached) conversationCacheRef.current.set(activeConversation.id, {
-          ...cached, draft: "", messages: mergeMessage(cached.messages, sent),
+          ...cached,
+          ...(sameComposer(cached) ? { draft: "", replyTarget: null, editingMessageId: null } : {}),
+          messages: mergeMessage(cached.messages, sent),
         });
       }
       setConversations((previous) => {
         const updated = previous.map((conversation) => conversation.id === activeConversation.id
-          ? { ...conversation, last_message: { id: sent.id, content: sent.content, sender_id: sent.sender.id, created_at: sent.created_at, is_deleted: Boolean(sent.deleted_at) } }
+          ? { ...conversation, last_message: messagePreview(conversation.last_message, sent) }
           : conversation);
         return updated.sort((left, right) => new Date(right.last_message?.created_at || right.created_at) - new Date(left.last_message?.created_at || left.created_at));
       });
-      if (currentConversationRef.current === activeConversation.id) {
+      if (currentConversationRef.current === activeConversation.id && sameComposer(composerStateRef.current)) {
         setDraft("");
         setReplyTarget(null);
         setEditingMessageId(null);
       }
     } catch (requestError) {
-      if (!handleUnauthorized(requestError)) setError(editingMessageId ? t.messageOperationFailed : t.sendFailed);
+      if (!handleUnauthorized(requestError)) {
+        setError(!requestError.status ? t.sendUnconfirmed : editingMessageId ? t.messageOperationFailed : t.sendFailed);
+      }
     } finally {
       setSending(false);
     }
@@ -1242,6 +1254,7 @@ export default function Home() {
                 <button type="button" aria-label={t.cancel} onClick={() => { setReplyTarget(null); setEditingMessageId(null); setDraft(""); }}>{t.cancel}</button>
               </div>
             )}
+            {error && <p className={`${styles.inlineError} ${styles.composerError}`} role="alert">{error}</p>}
             <form className={styles.composer} onSubmit={submitMessage}>
               <textarea ref={composerRef} rows={1} value={draft} onChange={changeDraft} onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing && !window.matchMedia("(pointer: coarse)").matches) {
@@ -1266,7 +1279,7 @@ export default function Home() {
         <div className={styles.encryptionNote}>
           <span>◆</span> DevChat · {t.persistentMessages}
           <span title={t.proprietaryNotice}> · {t.copyrightNotice}</span>
-          {error && <span className={styles.inlineError} role="alert"> · {error}</span>}
+          {!contact && error && <span className={styles.inlineError} role="alert"> · {error}</span>}
         </div>
       </section>
 
