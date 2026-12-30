@@ -234,10 +234,40 @@ E2EE readiness and PR #13 are outside this sprint and unchanged.
 ## Publication and next step
 
 The owner explicitly authorizes feature commit/push and a **Draft PR to dev**.
-Published SHA, CI run links/results and final browser receipt are added after
-verification; no future SHA is called green. Stop for owner review before merge.
+Published implementation: **`e667c06e07f6c9eab59a5ded954695e7b01fa039`**,
+[Draft PR #18 → dev](https://github.com/count-rzy/DevChat/pull/18), **14 changed files**.
+No future SHA is called green. Stop for owner review before merge.
 User data, credentials and unrelated worktrees must remain preserved; synthetic
 services must be stopped, and private evidence must not be staged.
+
+### Exact implementation CI receipt
+
+[Security acceptance run52840797852](https://github.com/count-rzy/DevChat/actions/runs/52840797852)
+is associated with event head **e667c06e07f6c9eab59a5ded954695e7b01fa039**.
+GitHub checked out generated test-merge **5749c751fe38bb89ba66b29b1c1b62e6cbda8a6d**;
+its tree and the feature tree were independently compared and are identical:
+**58f7c49b3ff3042d698c4ff761bec313e739912a**. This is read-only CI-ref inspection,
+not a merge into dev/main.
+
+| Job / ID | Actual result | Scope |
+|---|---|---|
+| backend /163573648658 | **PASS** | **81 tests in29.329s**, synthetic PG/Redis; system/drift checks; no watcher leaks |
+| frontend /163573647977 | **PASS** | Clean install, unit20/20, lint/build, unchanged lock |
+| Hash install Windows /163573648458 | **PASS** | Exact hash lock, compatibility/lock/vendor guard/synthetic deploy checks |
+| Hash install Ubuntu /163573650786 | **PASS** | Same gate on Linux |
+| advisories /163573648625 | **FAIL** | npm0; OSV/PyPI exit1, **Pillow GHSA-rr9w-vmjp-9cg9 only**; lock hashes verified |
+| [Experimental delivery run52840797786](https://github.com/count-rzy/DevChat/actions/runs/52840797786) /163573649959 | **SKIPPED / NOT RUN** | Existing workflow is scoped to PR#13/RETURN-02; not counted as E2EE acceptance or modified to broaden this sprint |
+
+This is **four PASS and one known advisory FAIL**, not an all-green security
+claim. The following documentation-only commit records the observed evidence;
+its exact HEAD and new CI outcomes are recorded separately in the Draft PR body
+after completion. Runtime/locks/workflow bytes remain those verified above.
+
+Final source/private-artifact checks: first-party staged diff-check, strict UTF-8,
+local links, conflict/secret-pattern scans PASS. Twelve other-worktree preservation
+receipts match after publication; locks, AGENTS and workflows remain unchanged.
+Browser application processes exited; dedicated Redis and PostgreSQL logs confirm
+shutdown. Synthetic directories/artifacts were retained, not deleted or published.
 
 Merge recommendation for owner review: **CONDITIONAL GO to dev only**, contingent
 on accepting the scoped reliability change with its explicitly open Pillow and
